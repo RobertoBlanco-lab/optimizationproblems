@@ -1,0 +1,1150 @@
+diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/LEEME_RIGIDO.md lean_rigido/LEEME_RIGIDO.md
+--- terceros/keller/LEEME_RIGIDO.md	1970-01-01 00:00:00.000000000 +0000
++++ lean_rigido/LEEME_RIGIDO.md	2026-12-16 05:11:59.786926158 +0000
+@@ -0,0 +1,55 @@
++# Cota alta del 13a en Lean: versión rígida (sin reflexiones) del proyecto de Keller
++
++Autor: Roberto Blanco Gómez, con su motor matemático SyntheticMind (creado por él). Claude: solo asistente.
++Base: Keller, «Moser's worm problem», arXiv:2609.21968, código MoserWorm (commit 9a33941), Lean 4.33.1 + Mathlib v4.33.1.
++
++## Qué demuestra
++`MoserWorm.upper_bound : IsConvexRigidUniversalCover Kquad ∧ volume Kquad = ENNReal.ofReal areaK`
++- `IsConvexRigidUniversalCover K`: K convexo y todo arco de longitud 1 cabe en K con un MOVIMIENTO RÍGIDO
++  `z ↦ u * z + t`, `‖u‖ = 1` (giro + traslación, sin reflexiones): la definición de la constante 13a de la tabla de Tao.
++- `Kquad`: el cuadrilátero de la vuelta 4 del bucle 3 (área fija), t = (−27625/1993, −1, 141/350, 966/1825),
++  h = (0, 0, 248277/500000, 496333/1000000), área exacta `areaK` ≈ 0,257000237.
++- `optimalArea_upper_bound : optimalRigidArea ≤ areaK`.
++
++## Cambios frente a Keller (todo lo demás es su código, sin tocar)
++- `Common/Defs.lean`: nuevas definiciones `IsRigidMotion`, `CoversRigid`, `IsRigidUniversalCover`,
++  `IsConvexRigidUniversalCover`, `optimalRigidArea` (las de Keller, con reflexiones, se mantienen para su cota baja).
++- `UpperBound/Rigid.lean` (nuevo): composición, inversa, traslaciones y giros son rígidos; `rigidMotionOf`.
++- `UpperBound/FiniteWitness.lean`: `CoversSet` pasa a movimientos rígidos; la compacidad se hace con los parámetros
++  `(u, t)` en `esfera unidad × K`; `exists_isometry_map_pair` da un movimiento rígido; camino al revés
++  `ShortestVertexPath.reverse` (misma longitud, `pathLen_natExt_rev`).
++- `UpperBound/NormalForm.lean`: `normal_form_exists_rigid`, `normal_form_exists_extreme_rigid`,
++  `floorPolygon_exists_rigid`, `FloorPolygon.revIdx`. Donde Keller compone con `verticalReflection`, aquí se
++  intercambian los dos vértices de suelo y luego se recorre el camino al revés. `normalized_witness_exists` usa esto.
++- `UpperBound/Escape.lean`, `Shape.lean`: el escape se exige solo para giros (`isDetOne`: determinante 1);
++  `matrixLinear_rot`: una matriz ortogonal de determinante 1 es multiplicar por un complejo unitario.
++- `Certificate/Spec.lean`: `isDetOne`; constantes nuevas `tLit`, `hLit`, `rayA`, `rayB`. `Shape.lean`: `vK`, `areaK`.
++- `Certificate/RealSound.lean`, `GeometricSound.lean`, `Main.lean`: hipótesis nueva `hrot` (todas las colocaciones
++  del certificado son giros), comprobada por el núcleo en `Generated/Orientations.lean` (`rotOK_list`).
++- `scripts/upper/exact.py`, `export.py`: constantes nuevas; el exportador genera `rotOK_list` y `rotOK`.
++
++## Cómo se comprueba
++```
++cd lean_rigido
++lake build MoserWorm.UpperBound.Main      # compila la prueba y comprueba el certificado con decide +kernel
++```
++El certificado exportado está en `MoserWorm/UpperBound/Certificate/Generated/` (166 trozos de 8 hojas, 1.323 hojas),
++sacado de `certificates/upper_rigido/` (= `cota_alta/bucle1/certificado_v07`).
++
++## Comprobación hecha en la nube (15 dic 2026), máquina de 2 núcleos y 8 GB
++- Lean 4.33.1 bajado de GitHub; Mathlib v4.33.1 compilada desde las fuentes (2.594 módulos), porque su caché está
++  en dominios bloqueados.
++- Toda la cadena de solidez en versión rígida compila sin errores (`GeometricSound`, 2.642 módulos).
++- Certificado: con trozos de 8 hojas (lo de Keller) un trozo pide 5,5–6 GB; aquí se exportó con `SHARD_SIZE = 2`
++  (662 trozos, unos 2,9 GB y 20 s cada uno) y se comprobó con `scripts/upper/verifica_rigido.py CERT 2`
++  (filas de uno en uno, trozos de dos en dos, los que fallen se repiten de uno en uno). En una máquina con más memoria
++  vale el `SHARD_SIZE = 8` original y `verify.py`.
++- Registros de cada módulo en `.lake/logs/upper_rigido/`.
++
++## Actualización del 16 dic 2026: cuadrilátero de área 0,257000237 (récord)
++- Constantes de `Spec.lean`, `Shape.lean` y `scripts/upper/exact.py` cambiadas al cuadrilátero de la vuelta 4 del bucle 3.
++- Certificado: `certificates/upper_rigido/` (= `cota_alta/bucle3/certificado_v04_podado`): 3.649 hojas, 242 colocaciones,
++  todas giros; podado con `poda_certificado.py` (se quitan las colocaciones de la malla que el árbol no usa).
++- Comprobación con `scripts/upper/verifica_rigido.py certificates/upper_rigido 2`: 14 módulos previos, 1.825 trozos de
++  2 hojas, Tree, Assembly y Main: todos bien, ninguno repetido. Registro: `lean_verifica_v04.log`.
++- `#print axioms MoserWorm.upper_bound`: propext, Classical.choice, Quot.sound.
+diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/Common/Defs.lean lean_rigido/MoserWorm/Common/Defs.lean
+--- terceros/keller/MoserWorm/Common/Defs.lean	2026-12-14 22:59:41.298300923 +0000
++++ lean_rigido/MoserWorm/Common/Defs.lean	2026-12-15 17:17:40.649015061 +0000
+@@ -34,6 +34,32 @@
+ def IsConvexUniversalCover (K : Set Plane) : Prop :=
+   Convex ℝ K ∧ IsUniversalCover K
+ 
++/-- Orientation-preserving rigid motion of the plane: a rotation followed by a
++translation, `z ↦ u * z + t` with `‖u‖ = 1`. Reflections are excluded. -/
++def IsRigidMotion (g : Plane ≃ᵢ Plane) : Prop :=
++  ∃ u t : ℂ, ‖u‖ = 1 ∧ ∀ z, g z = u * z + t
++
++/-- Coverage by rigid motions only (rotations and translations, no reflections),
++as in the definition of the constant `C_13a` in Tao's optimization-constants table. -/
++def CoversRigid (K : Set Plane) (γ : ℝ → Plane) : Prop :=
++  ∃ g : Plane ≃ᵢ Plane, IsRigidMotion g ∧ g '' trace γ ⊆ K
++
++def IsRigidUniversalCover (K : Set Plane) : Prop :=
++  ∀ γ, IsUnitArc γ → CoversRigid K γ
++
++def IsConvexRigidUniversalCover (K : Set Plane) : Prop :=
++  Convex ℝ K ∧ IsRigidUniversalCover K
++
++def rigidCoverAreas : Set ℝ≥0∞ :=
++  {a | ∃ K : Set Plane, IsConvexRigidUniversalCover K ∧ volume K = a}
++
++/-- The least area of a convex set containing a rigid copy of every unit arc (`C_13a`). -/
++def optimalRigidArea : ℝ≥0∞ := sInf rigidCoverAreas
++
++theorem optimalRigidArea_le {K : Set Plane} (hK : IsConvexRigidUniversalCover K) :
++    optimalRigidArea ≤ volume K :=
++  sInf_le ⟨K, hK, rfl⟩
++
+ /-- Extended area also handles unbounded convex covers. -/
+ def coverAreas : Set ℝ≥0∞ :=
+   {a | ∃ K : Set Plane, IsConvexUniversalCover K ∧ volume K = a}
+diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Certificate/GeometricSound.lean lean_rigido/MoserWorm/UpperBound/Certificate/GeometricSound.lean
+--- terceros/keller/MoserWorm/UpperBound/Certificate/GeometricSound.lean	2026-12-14 22:59:41.299475522 +0000
++++ lean_rigido/MoserWorm/UpperBound/Certificate/GeometricSound.lean	2026-12-15 17:20:36.806241357 +0000
+@@ -55,8 +55,9 @@
+ arcs. All compactness, finite-witness, normalization, contact, prefix, and
+ length inputs are constructed internally. The only parameter is the accepted
+ certificate; no geometric model or order hypothesis remains. -/
+-theorem checkCert_universalCover (c : Cert) (hc : checkCert c = true) :
+-    IsUniversalCover Kquad := by
++theorem checkCert_universalCover (c : Cert) (hc : checkCert c = true)
++    (hrot : c.specs.all (fun p => isDetOne (specMap p)) = true) :
++    IsRigidUniversalCover Kquad := by
+   intro γ hγ
+   by_contra hmiss
+   obtain ⟨W⟩ := normalized_witness_exists isCompact_Kquad convex_Kquad
+@@ -66,22 +67,25 @@
+   have hC : IsCompact (convexHull ℝ W.vertices) := W.finite.isCompact_convexHull ℝ
+   have hne : (convexHull ℝ W.vertices).Nonempty :=
+     ⟨W.path.vertex 0, subset_convexHull ℝ _ (W.path.range_eq.subset (mem_range_self 0))⟩
+-  exact W.uncovered (checkCert_contact_cover c hc T hT hC hne
++  exact W.uncovered (checkCert_contact_cover c hc hrot T hT hC hne
+     (natExt W.path.vertex) W.path.edges model W.length_le)
+ 
+-theorem checkCert_convexUniversalCover (c : Cert) (hc : checkCert c = true) :
+-    IsConvexUniversalCover Kquad := ⟨convex_Kquad, checkCert_universalCover c hc⟩
++theorem checkCert_convexUniversalCover (c : Cert) (hc : checkCert c = true)
++    (hrot : c.specs.all (fun p => isDetOne (specMap p)) = true) :
++    IsConvexRigidUniversalCover Kquad := ⟨convex_Kquad, checkCert_universalCover c hc hrot⟩
+ 
+ /-- Universal coverage and the exact area, conditional only on kernel
+ acceptance of the supplied certificate. -/
+-theorem checkCert_upper_bound (c : Cert) (hc : checkCert c = true) :
+-    IsConvexUniversalCover Kquad ∧
++theorem checkCert_upper_bound (c : Cert) (hc : checkCert c = true)
++    (hrot : c.specs.all (fun p => isDetOne (specMap p)) = true) :
++    IsConvexRigidUniversalCover Kquad ∧
+       MeasureTheory.volume Kquad = ENNReal.ofReal (areaK : ℝ) :=
+-  ⟨checkCert_convexUniversalCover c hc, volume_Kquad⟩
++  ⟨checkCert_convexUniversalCover c hc hrot, volume_Kquad⟩
+ 
+-theorem checkCert_optimalArea_upper_bound (c : Cert) (hc : checkCert c = true) :
+-    optimalArea ≤ ENNReal.ofReal (areaK : ℝ) := by
++theorem checkCert_optimalArea_upper_bound (c : Cert) (hc : checkCert c = true)
++    (hrot : c.specs.all (fun p => isDetOne (specMap p)) = true) :
++    optimalRigidArea ≤ ENNReal.ofReal (areaK : ℝ) := by
+   rw [← volume_Kquad]
+-  exact optimalArea_le (checkCert_convexUniversalCover c hc)
++  exact optimalRigidArea_le (checkCert_convexUniversalCover c hc hrot)
+ 
+ end MoserWorm.UpperBound.Certificate
+diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Certificate/RealSound.lean lean_rigido/MoserWorm/UpperBound/Certificate/RealSound.lean
+--- terceros/keller/MoserWorm/UpperBound/Certificate/RealSound.lean	2026-12-14 22:59:41.299653295 +0000
++++ lean_rigido/MoserWorm/UpperBound/Certificate/RealSound.lean	2026-12-15 17:20:36.802247994 +0000
+@@ -654,11 +654,12 @@
+ path has length at most one. Escape choices and a compatible accepted leaf
+ are obtained from the actual uncovered compact set and the checked tree. -/
+ theorem checkCert_contact_cover (c : Cert) (hc : checkCert c = true)
++    (hrot : c.specs.all (fun p => isDetOne (specMap p)) = true)
+     (T : LabelTables) (hT : buildLabels c.specs.toList = some T)
+     {C : Set Plane} (hC : IsCompact C) (hne : C.Nonempty)
+     (v : ℕ → Plane) (m : ℕ) (model : ContactModel T C v m)
+     (hlen : (∑ j ∈ range m, dist (v j) (v (j + 1))) ≤ 1) :
+-    ∃ g : Plane ≃ᵢ Plane, g '' C ⊆ Kquad := by
++    ∃ g : Plane ≃ᵢ Plane, IsRigidMotion g ∧ g '' C ⊆ Kquad := by
+   classical
+   by_contra hmiss
+   obtain ⟨_, _, hOK, _, htree⟩ := checkCert_extract c hc T hT
+@@ -674,6 +675,7 @@
+     intro j
+     by_cases hj : j < c.specs.size
+     · obtain ⟨r, hr⟩ := Kquad_escape_matrix hC hne hmiss _ (hortho j hj)
++        (Array.all_eq_true.mp hrot j hj)
+       exact ⟨r, fun _ => hr⟩
+     · exact ⟨0, fun h => (hj h).elim⟩
+   choose β hβ using hex
+diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Certificate/Spec.lean lean_rigido/MoserWorm/UpperBound/Certificate/Spec.lean
+--- terceros/keller/MoserWorm/UpperBound/Certificate/Spec.lean	2026-12-14 22:59:41.299653295 +0000
++++ lean_rigido/MoserWorm/UpperBound/Certificate/Spec.lean	2026-12-16 01:53:24.698075550 +0000
+@@ -20,19 +20,22 @@
+ def unitFromHalftan (t : ℚ) : Q2 :=
+   ((1 - t * t) / (1 + t * t), 2 * t / (1 + t * t))
+ 
+-/-! ### The fixed quadrilateral -/
++/-! ### The fixed quadrilateral
++
++Rigid (13a) version: the quadrilateral of round 4 of the fixed-area loop (bucle 3)
++(Roberto Blanco Gómez, with his engine SyntheticMind), area ≈ 0.257000237. -/
+ 
+ /-- Half-angle parameters of the four normals. -/
+-def tLit : Fin 4 → ℚ := ![-631/58, -1, 7/16, 37/56]
++def tLit : Fin 4 → ℚ := ![-27625/1993, -1, 141/350, 966/1825]
+ /-- Offsets of the four supporting lines. -/
+-def hLit : Fin 4 → ℚ := ![0, 0, 130783/250000, 446199/1000000]
++def hLit : Fin 4 → ℚ := ![0, 0, 248277/500000, 496333/1000000]
+ /-- The four outward normals (computed from `tLit`). -/
+ def nLit (i : Fin 4) : Q2 := unitFromHalftan (tLit i)
+ 
+ /-- Ray `a = (a₀, a₁, 1, 0)` of (K2). -/
+-def rayA : Fin 4 → ℚ := ![5541045/8027539, 24427652/40137695, 1, 0]
++def rayA : Fin 4 → ℚ := ![39360167746603/54045590509728, 31815113424725/54045590509728, 1, 0]
+ /-- Ray `b = (b₀, b₁, 0, 1)` of (K2). -/
+-def rayB : Fin 4 → ℚ := ![47299645/118570699, 502233812/592853495, 0, 1]
++def rayB : Fin 4 → ℚ := ![919564427711053/1618464275072928, 1206379689377075/1618464275072928, 0, 1]
+ 
+ /-- The two rays as a function of the ray index (0 = a, 1 = b). -/
+ def ray (r : Fin 2) : Fin 4 → ℚ := if r = 0 then rayA else rayB
+@@ -86,6 +89,10 @@
+   M.1.2 * M.1.2 + M.2.2 * M.2.2 == 1 &&
+   M.1.1 * M.1.2 + M.2.1 * M.2.2 == 0
+ 
++/-- Exact determinant-one test: with `isOrtho` it says `M` is a ROTATION (no reflection). -/
++def isDetOne (M : QMat) : Bool :=
++  M.1.1 * M.2.2 - M.1.2 * M.2.1 == 1
++
+ /-- The four directions `u^M_i = M n_i` of a spec. -/
+ def specDirs (p : PSpec) : Fin 4 → Q2 := fun i => mApply (specMap p) (nLit i)
+ 
+diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Escape.lean lean_rigido/MoserWorm/UpperBound/Escape.lean
+--- terceros/keller/MoserWorm/UpperBound/Escape.lean	2026-12-14 22:59:41.299653295 +0000
++++ lean_rigido/MoserWorm/UpperBound/Escape.lean	2026-12-15 17:20:03.846676099 +0000
+@@ -164,16 +164,17 @@
+     simp only [inner_add_right, ht₀, ht₁]
+     exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+ 
+-/-- Failure of congruent coverage gives one strict escape alternative for
+-every orthogonal map, including reflections. -/
++/-- Failure of RIGID coverage gives one strict escape alternative for every
++rotation `M` (a linear isometry whose inverse is multiplication by a unit complex
++number). Rigid version: reflections are neither assumed nor used. -/
+ theorem escape_of_uncovered {C : Set Plane} (hC : IsCompact C) (hne : C.Nonempty)
+     (n₀ n₁ n₂ n₃ : Plane) (a₀ a₁ b₀ b₁ Dₐ Dᵦ : ℝ)
+     (ha₀ : 0 < a₀) (ha₁ : 0 < a₁) (hb₀ : 0 < b₀) (hb₁ : 0 < b₁)
+     (hdet : n₀.re * n₁.im - n₀.im * n₁.re ≠ 0)
+     (ha : a₀ • n₀ + a₁ • n₁ + n₂ = 0)
+     (hb : b₀ • n₀ + b₁ • n₁ + n₃ = 0)
+-    (hmiss : ¬ ∃ g : Plane ≃ᵢ Plane, g '' C ⊆ fourWalls n₀ n₁ n₂ n₃ Dₐ Dᵦ)
+-    (M : Plane ≃ₗᵢ[ℝ] Plane) :
++    (hmiss : ¬ ∃ g : Plane ≃ᵢ Plane, IsRigidMotion g ∧ g '' C ⊆ fourWalls n₀ n₁ n₂ n₃ Dₐ Dᵦ)
++    (M : Plane ≃ₗᵢ[ℝ] Plane) (hM : ∃ w : ℂ, ‖w‖ = 1 ∧ ∀ z, M.symm z = w * z) :
+     Dₐ < a₀ * support C (M n₀) + a₁ * support C (M n₁) + support C (M n₂) ∨
+       Dᵦ < b₀ * support C (M n₀) + b₁ * support C (M n₁) + support C (M n₃) := by
+   by_contra! h
+@@ -187,7 +188,10 @@
+     (hne.image _) n₀ n₁ n₂ n₃ a₀ a₁ b₀ b₁ Dₐ Dᵦ
+     ha₀ ha₁ hb₀ hb₁ hdet ha hb).mpr hs
+   apply hmiss
+-  refine ⟨M.symm.toIsometryEquiv.trans (IsometryEquiv.addRight t), ?_⟩
++  obtain ⟨w, hw, hMw⟩ := hM
++  refine ⟨M.symm.toIsometryEquiv.trans (IsometryEquiv.addRight t), ⟨w, t, hw, fun z => ?_⟩, ?_⟩
++  · change M.symm z + t = w * z + t
++    rw [hMw]
+   rintro _ ⟨x, hx, rfl⟩
+   exact ht ⟨M.symm x, mem_image_of_mem _ hx, rfl⟩
+ 
+diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/FiniteWitness.lean lean_rigido/MoserWorm/UpperBound/FiniteWitness.lean
+--- terceros/keller/MoserWorm/UpperBound/FiniteWitness.lean	2026-12-14 22:59:41.299653295 +0000
++++ lean_rigido/MoserWorm/UpperBound/FiniteWitness.lean	2026-12-15 17:18:30.397434169 +0000
+@@ -4,6 +4,7 @@
+ import Mathlib.Analysis.Normed.Affine.MazurUlam
+ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+ import MoserWorm.Common.Defs
++import MoserWorm.UpperBound.Rigid
+ 
+ /-!
+ # Finite witnesses for a compact cover
+@@ -19,24 +20,25 @@
+ 
+ namespace MoserWorm.UpperBound
+ 
+-/-- Set coverage, using exactly the rigid motions in `MoserWorm.Covers`. -/
++/-- Set coverage by RIGID motions only (rotation + translation, no reflection),
++as in `MoserWorm.CoversRigid` (rigid version for the constant 13a). -/
+ def CoversSet (K S : Set Plane) : Prop :=
+-  ∃ g : Plane ≃ᵢ Plane, g '' S ⊆ K
++  ∃ g : Plane ≃ᵢ Plane, IsRigidMotion g ∧ g '' S ⊆ K
+ 
+ theorem coversSet_trace_iff (K : Set Plane) (γ : ℝ → Plane) :
+-    CoversSet K (trace γ) ↔ Covers K γ := Iff.rfl
++    CoversSet K (trace γ) ↔ CoversRigid K γ := Iff.rfl
+ 
+ theorem CoversSet.mono {K S T : Set Plane} (h : CoversSet K T) (hST : S ⊆ T) :
+     CoversSet K S := by
+-  obtain ⟨g, hg⟩ := h
+-  exact ⟨g, (image_mono hST).trans hg⟩
++  obtain ⟨g, hgr, hg⟩ := h
++  exact ⟨g, hgr, (image_mono hST).trans hg⟩
+ 
+ theorem coversSet_convexHull_iff {K S : Set Plane} (hK : Convex ℝ K) :
+     CoversSet K (convexHull ℝ S) ↔ CoversSet K S := by
+   constructor
+   · exact fun h => h.mono (subset_convexHull ℝ S)
+-  · rintro ⟨g, hg⟩
+-    refine ⟨g, ?_⟩
++  · rintro ⟨g, hgr, hg⟩
++    refine ⟨g, hgr, ?_⟩
+     have he := g.toRealAffineIsometryEquiv.toAffineEquiv.toAffineMap.image_convexHull S
+     change g '' convexHull ℝ S = convexHull ℝ (g '' S) at he
+     rw [he]
+@@ -68,17 +70,26 @@
+     parameterIsometry p hp x₀ x = p.1 (x - x₀) + p.2 := by
+   rfl
+ 
+-/-- Compact placement: if every finite subset can be placed, so can the set.
+-No continuity or compactness assumption on the set being placed is needed. -/
++/-- Parameters `(u, t)` of the rigid motions `x ↦ u * (x - x₀) + t`, `‖u‖ = 1`. -/
++private def rigidSpace (K : Set Plane) : Set (Plane × Plane) :=
++  Metric.sphere (0 : Plane) 1 ×ˢ K
++
++private theorem rigidSpace_compact {K : Set Plane} (hK : IsCompact K) :
++    IsCompact (rigidSpace K) :=
++  (isCompact_sphere (0 : Plane) 1).prod hK
++
++/-- Compact placement by rigid motions: if every finite subset can be placed, so can the
++set. The rigid motions `x ↦ u * (x - x₀) + t` are parametrized by the compact set
++`sphere 0 1 × K`. -/
+ theorem coversSet_of_finite_subsets {K S : Set Plane} (hK : IsCompact K)
+     (hfin : ∀ F : Finset Plane, (F : Set Plane) ⊆ S → CoversSet K F) :
+     CoversSet K S := by
+   classical
+   rcases S.eq_empty_or_nonempty with rfl | ⟨x₀, hx₀⟩
+-  · exact ⟨IsometryEquiv.refl Plane, by simp⟩
+-  let T : S → Set MotionParameter := fun x => {p | p.1 (x - x₀) + p.2 ∈ K}
++  · exact ⟨IsometryEquiv.refl Plane, isRigidMotion_refl, by simp⟩
++  let T : S → Set (Plane × Plane) := fun x => {p | p.1 * (x - x₀) + p.2 ∈ K}
+   have hT : ∀ x, IsClosed (T x) := fun x => hK.isClosed.preimage (by fun_prop)
+-  have hfinite : ∀ u : Finset S, (motionSpace K ∩ ⋂ x ∈ u, T x).Nonempty := by
++  have hfinite : ∀ u : Finset S, (rigidSpace K ∩ ⋂ x ∈ u, T x).Nonempty := by
+     intro u
+     let F : Finset Plane := insert x₀ (u.image Subtype.val)
+     have hFS : (F : Set Plane) ⊆ S := by
+@@ -87,32 +98,24 @@
+       rcases hx with rfl | ⟨y, _, rfl⟩
+       · exact hx₀
+       · exact y.property
+-    obtain ⟨g, hg⟩ := hfin F hFS
+-    let L : Plane →L[ℝ] Plane :=
+-      g.toRealLinearIsometryEquiv.toLinearIsometry.toContinuousLinearMap
+-    let p : MotionParameter := (L, g x₀)
+-    have hnorm : ∀ x : Plane, ‖L x‖ = ‖x‖ :=
+-      g.toRealLinearIsometryEquiv.norm_map
+-    have happly (x : Plane) : L (x - x₀) + g x₀ = g x := by
+-      change g.toRealLinearIsometryEquiv (x - x₀) + g x₀ = g x
+-      rw [map_sub, g.toRealLinearIsometryEquiv_apply,
+-        g.toRealLinearIsometryEquiv_apply]
+-      abel
+-    refine ⟨p, ⟨⟨?_, ?_⟩, hnorm⟩, ?_⟩
+-    · change dist L 0 ≤ 1
+-      rw [dist_zero_right]
+-      exact L.opNorm_le_bound (by norm_num) (fun x => by rw [hnorm]; simp)
++    obtain ⟨g, ⟨a, t, ha, hgz⟩, hg⟩ := hfin F hFS
++    have happly (x : Plane) : a * (x - x₀) + g x₀ = g x := by
++      rw [hgz x, hgz x₀]
++      ring
++    refine ⟨(a, g x₀), ⟨?_, ?_⟩, ?_⟩
++    · simpa [Metric.mem_sphere, dist_zero_right] using ha
+     · exact hg ⟨x₀, by simp [F], rfl⟩
+     · simp only [mem_iInter]
+       intro x hx
+-      change L (x - x₀) + g x₀ ∈ K
++      change a * (x - x₀) + g x₀ ∈ K
+       rw [happly]
+       exact hg ⟨x, by simp [F, hx], rfl⟩
+   obtain ⟨p, hp, hpT⟩ :=
+-    (motionSpace_compact hK).inter_iInter_nonempty T hT hfinite
+-  refine ⟨parameterIsometry p hp.2 x₀, ?_⟩
++    (rigidSpace_compact hK).inter_iInter_nonempty T hT hfinite
++  have hu : ‖p.1‖ = 1 := by simpa [Metric.mem_sphere, dist_zero_right] using hp.1
++  refine ⟨rigidMotionOf p.1 hu x₀ p.2, isRigidMotion_rigidMotionOf _ _ _ _, ?_⟩
+   rintro _ ⟨x, hx, rfl⟩
+-  rw [parameterIsometry_apply]
++  rw [rigidMotionOf_apply]
+   exact mem_iInter.mp hpT ⟨x, hx⟩
+ 
+ /-- An uncovered set has an uncovered finite subset, without any perturbation. -/
+@@ -126,7 +129,7 @@
+ /-- The finite-hull part of the paper's witness reduction, over the common arc
+ and covering definitions. -/
+ theorem exists_finite_uncovered_hull {K : Set Plane} (hK : IsCompact K)
+-    {γ : ℝ → Plane} (hmiss : ¬ Covers K γ) :
++    {γ : ℝ → Plane} (hmiss : ¬ CoversRigid K γ) :
+     ∃ F : Finset Plane, (F : Set Plane) ⊆ trace γ ∧
+       ¬ CoversSet K (convexHull ℝ (F : Set Plane)) := by
+   obtain ⟨F, hF, hmissF⟩ := exists_finite_uncovered hK hmiss
+@@ -302,7 +305,7 @@
+ 
+ /-- The finite extreme-vertex witness and its minimizing path. -/
+ theorem finite_witness {K : Set Plane} (hK : IsCompact K)
+-    {γ : ℝ → Plane} (hγ : IsUnitArc γ) (hmiss : ¬ Covers K γ) :
++    {γ : ℝ → Plane} (hγ : IsUnitArc γ) (hmiss : ¬ CoversRigid K γ) :
+     ∃ V : Finset Plane, (V : Set Plane) ⊆ trace γ ∧
+       (V : Set Plane) = extremePoints ℝ (convexHull ℝ (V : Set Plane)) ∧
+       ¬ CoversSet K (convexHull ℝ (V : Set Plane)) ∧
+@@ -314,7 +317,7 @@
+     by_contra hn
+     have he : V = ∅ := Finset.not_nonempty_iff_eq_empty.mp hn
+     apply hmV
+-    refine ⟨IsometryEquiv.refl Plane, ?_⟩
++    refine ⟨IsometryEquiv.refl Plane, isRigidMotion_refl, ?_⟩
+     simp [he]
+   refine ⟨V, hVF.trans hF, ?_, hmV,
+     exists_shortest_vertex_path hγ V (hVF.trans hF) hne⟩
+@@ -323,12 +326,12 @@
+ 
+ /-- Equal-distance pairs in the plane are related by an actual rigid motion. -/
+ theorem exists_isometry_map_pair {a b A B : Plane} (hd : dist a b = dist A B) :
+-    ∃ g : Plane ≃ᵢ Plane, g a = A ∧ g b = B := by
++    ∃ g : Plane ≃ᵢ Plane, IsRigidMotion g ∧ g a = A ∧ g b = B := by
+   by_cases hab : a = b
+   · subst b
+     have hAB : A = B := dist_eq_zero.mp (by simpa using hd.symm)
+     subst B
+-    refine ⟨IsometryEquiv.addRight (A - a), ?_, ?_⟩ <;>
++    refine ⟨IsometryEquiv.addRight (A - a), isRigidMotion_addRight _, ?_, ?_⟩ <;>
+       change a + (A - a) = A <;> abel
+   · have hz : b - a ≠ 0 := sub_ne_zero.mpr (fun h => hab h.symm)
+     have hn : ‖(B - A) / (b - a)‖ = 1 := by
+@@ -340,7 +343,8 @@
+       simpa [Submonoid.unitSphere, Metric.mem_sphere, dist_zero_right] using hn⟩
+     let g := ((IsometryEquiv.addRight (-a)).trans (rotation u).toIsometryEquiv).trans
+       (IsometryEquiv.addRight A)
+-    refine ⟨g, ?_, ?_⟩
++    refine ⟨g, ((isRigidMotion_addRight _).trans (isRigidMotion_rotation u)).trans
++      (isRigidMotion_addRight _), ?_, ?_⟩
+     · change ((B - A) / (b - a)) * (a + -a) + A = A
+       simp
+     · change ((B - A) / (b - a)) * (b + -a) + A = B
+@@ -390,8 +394,8 @@
+     change dist a b = ‖(A + d • (B - A)) - A‖
+     rw [add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_nonneg hd0, hunit, mul_one]
+     exact dist_eq_norm' _ _
+-  obtain ⟨g, hga, hgb⟩ := exists_isometry_map_pair hAC
+-  refine ⟨g, ?_⟩
++  obtain ⟨g, hgr, hga, hgb⟩ := exists_isometry_map_pair hAC
++  refine ⟨g, hgr, ?_⟩
+   rintro _ ⟨x, hx, rfl⟩
+   rcases hx with rfl | rfl
+   · rw [hga]
+@@ -437,7 +441,7 @@
+ extreme-vertex hull. All geometric inputs are explicit. -/
+ theorem finite_witness_noncollinear {K : Set Plane} (hK : IsCompact K)
+     (hconv : Convex ℝ K) (hsegment : ContainsUnitSegment K)
+-    {γ : ℝ → Plane} (hγ : IsUnitArc γ) (hmiss : ¬ Covers K γ) :
++    {γ : ℝ → Plane} (hγ : IsUnitArc γ) (hmiss : ¬ CoversRigid K γ) :
+     ∃ V : Finset Plane, (V : Set Plane) ⊆ trace γ ∧
+       (V : Set Plane) = extremePoints ℝ (convexHull ℝ (V : Set Plane)) ∧
+       ¬ Collinear ℝ (V : Set Plane) ∧
+@@ -481,17 +485,51 @@
+   simp only [mapIsometry, pathLen, natExt, Function.comp_apply, g.dist_eq]
+ 
+ /-- Uncoveredness is invariant under the normalization isometry. -/
+-theorem coversSet_isometry_image_iff (K S : Set Plane) (g : Plane ≃ᵢ Plane) :
++theorem coversSet_isometry_image_iff (K S : Set Plane) (g : Plane ≃ᵢ Plane)
++    (hg : IsRigidMotion g) :
+     CoversSet K (g '' S) ↔ CoversSet K S := by
+   constructor
+-  · rintro ⟨h, hh⟩
+-    refine ⟨g.trans h, ?_⟩
++  · rintro ⟨h, hhr, hh⟩
++    refine ⟨g.trans h, hg.trans hhr, ?_⟩
+     rintro _ ⟨x, hx, rfl⟩
+     exact hh ⟨g x, mem_image_of_mem g hx, rfl⟩
+-  · rintro ⟨h, hh⟩
+-    refine ⟨g.symm.trans h, ?_⟩
++  · rintro ⟨h, hhr, hh⟩
++    refine ⟨g.symm.trans h, hg.symm.trans hhr, ?_⟩
+     rintro _ ⟨_, ⟨x, hx, rfl⟩, rfl⟩
+     apply hh
+     exact ⟨x, hx, by simp⟩
+ 
++/-- Reversing a vertex enumeration does not change the open path length. -/
++theorem pathLen_natExt_rev {k : ℕ} (v : Fin (k + 1) → Plane) :
++    pathLen (natExt (v ∘ Fin.rev)) k = pathLen (natExt v) k := by
++  rw [pathLen_natExt, pathLen_natExt]
++  have h : ∀ j : Fin k, dist ((v ∘ Fin.rev) j.castSucc) ((v ∘ Fin.rev) j.succ) =
++      dist (v (Fin.rev j).castSucc) (v (Fin.rev j).succ) := by
++    intro j
++    simp only [Function.comp_apply, Fin.rev_castSucc, Fin.rev_succ]
++    exact dist_comm _ _
++  rw [Finset.sum_congr rfl (fun j _ => h j)]
++  exact Fintype.sum_equiv Fin.revPerm _ _ (fun j => rfl)
++
++/-- The same shortest path traversed backwards: same vertex set, same length.
++Used instead of a reflection when normalizing by rigid motions only. -/
++def ShortestVertexPath.reverse {V : Set Plane} (P : ShortestVertexPath V) :
++    ShortestVertexPath V where
++  edges := P.edges
++  vertex := P.vertex ∘ Fin.rev
++  injective := P.injective.comp Fin.rev_injective
++  range_eq := by rw [Fin.rev_surjective.range_comp, P.range_eq]
++  minimal := by
++    intro σ
++    rw [pathLen_natExt_rev]
++    have hc : permChain (P.vertex ∘ Fin.rev) σ = permChain P.vertex (σ.trans Fin.revPerm) := by
++      unfold permChain
++      congr 1
++    rw [hc]
++    exact P.minimal _
++
++@[simp] theorem ShortestVertexPath.reverse_length {V : Set Plane} (P : ShortestVertexPath V) :
++    pathLen (natExt P.reverse.vertex) P.reverse.edges = pathLen (natExt P.vertex) P.edges :=
++  pathLen_natExt_rev P.vertex
++
+ end MoserWorm.UpperBound
+diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Main.lean lean_rigido/MoserWorm/UpperBound/Main.lean
+--- terceros/keller/MoserWorm/UpperBound/Main.lean	2026-12-14 22:59:41.299653295 +0000
++++ lean_rigido/MoserWorm/UpperBound/Main.lean	2026-12-15 17:20:36.810242507 +0000
+@@ -10,14 +10,16 @@
+ 
+ open UpperBound UpperBound.Certificate
+ 
++/-- Upper bound for the constant 13a (rigid motions only: rotations and translations,
++no reflections): `Kquad` is a convex set containing a rigid copy of every unit arc. -/
+ theorem upper_bound :
+-    IsConvexUniversalCover Kquad ∧
++    IsConvexRigidUniversalCover Kquad ∧
+       volume Kquad = ENNReal.ofReal (areaK : ℝ) :=
+-  checkCert_upper_bound Generated.theCert Generated.certOK
++  checkCert_upper_bound Generated.theCert Generated.certOK Generated.rotOK
+ 
+ theorem optimalArea_upper_bound :
+-    optimalArea ≤ ENNReal.ofReal (areaK : ℝ) :=
+-  checkCert_optimalArea_upper_bound Generated.theCert Generated.certOK
++    optimalRigidArea ≤ ENNReal.ofReal (areaK : ℝ) :=
++  checkCert_optimalArea_upper_bound Generated.theCert Generated.certOK Generated.rotOK
+ 
+ end MoserWorm
+ 
+diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/NormalForm.lean lean_rigido/MoserWorm/UpperBound/NormalForm.lean
+--- terceros/keller/MoserWorm/UpperBound/NormalForm.lean	2026-12-14 22:59:41.299653295 +0000
++++ lean_rigido/MoserWorm/UpperBound/NormalForm.lean	2026-12-15 18:30:53.168087855 +0000
+@@ -297,6 +297,52 @@
+       simp only [verticalReflection_im]
+       exact hbounds i
+ 
++/-- Rigid version of `normal_form_exists` (no reflection). If the lower-rank floor
++vertex lies on the right, the two floor vertices exchange roles instead of reflecting:
++the visiting ranks then bracket the top in the opposite order, which is absorbed later by
++traversing the shortest path backwards. -/
++theorem normal_form_exists_rigid {n : ℕ} (v : Fin n → Plane)
++    (hv : Function.Injective v) (rank : Fin n → ℕ) (hrank : Function.Injective rank)
++    (hnc : ¬ Collinear ℝ (Set.range v)) :
++    ∃ g : Plane ≃ᵢ Plane, IsRigidMotion g ∧ ∃ a b c : Fin n,
++      ((rank a < rank c ∧ rank c < rank b) ∨ (rank b < rank c ∧ rank c < rank a)) ∧
++      (g (v a)).im = 0 ∧ (g (v b)).im = 0 ∧
++      (g (v a)).re < (g (v b)).re ∧
++      0 < (g (v c)).im ∧
++      (∀ i, 0 ≤ (g (v i)).im ∧ (g (v i)).im ≤ (g (v c)).im) := by
++  obtain ⟨θ, a, b, c, ha, hb, hc, hac, hcb, hheight⟩ :=
++    exists_bracketing_supports v rank hrank hnc
++  let g₀ := (supportRotation θ).trans
++    (IsometryEquiv.addRight (-(supportRotation θ (v a))))
++  have hg₀ : IsRigidMotion g₀ :=
++    (isRigidMotion_rotation (Circle.exp (Real.pi / 2 - θ))).trans (isRigidMotion_addRight _)
++  have him (i : Fin n) :
++      (g₀ (v i)).im = supportProjection θ (v i) - supportProjection θ (v a) := by
++    change (supportRotation θ (v i) + -(supportRotation θ (v a))).im = _
++    simp only [Complex.add_im, Complex.neg_im, supportRotation_im, sub_eq_add_neg]
++  have hia : (g₀ (v a)).im = 0 := by rw [him]; ring
++  have hib : (g₀ (v b)).im = 0 := by
++    rw [him]
++    have he : supportProjection θ (v b) = supportProjection θ (v a) :=
++      le_antisymm (hb a) (ha b)
++    rw [he, sub_self]
++  have hic : 0 < (g₀ (v c)).im := by rw [him]; linarith
++  have hbounds (i : Fin n) :
++      0 ≤ (g₀ (v i)).im ∧ (g₀ (v i)).im ≤ (g₀ (v c)).im := by
++    rw [him, him]
++    constructor
++    · exact sub_nonneg.mpr (ha i)
++    · exact sub_le_sub_right (hc i) _
++  have hne : (g₀ (v a)).re ≠ (g₀ (v b)).re := by
++    intro he
++    have hp : g₀ (v a) = g₀ (v b) := Complex.ext he (hia.trans hib.symm)
++    have hab := hv (g₀.injective hp)
++    subst b
++    omega
++  rcases lt_or_gt_of_ne hne with hab | hba
++  · exact ⟨g₀, hg₀, a, b, c, Or.inl ⟨hac, hcb⟩, hia, hib, hab, hic, hbounds⟩
++  · exact ⟨g₀, hg₀, b, a, c, Or.inr ⟨hac, hcb⟩, hib, hia, hba, hic, hbounds⟩
++
+ theorem collinear_affine_image {S : Set Plane} (hS : Collinear ℝ S)
+     (f : Plane →ᵃ[ℝ] Plane) : Collinear ℝ (f '' S) := by
+   rw [collinear_iff_exists_forall_eq_smul_vadd] at hS ⊢
+@@ -354,6 +400,51 @@
+     · exact Or.inr (hv hi)
+   · rintro (rfl | rfl) <;> assumption
+ 
++/-- Rigid version of `normal_form_exists_extreme`. -/
++theorem normal_form_exists_extreme_rigid {n : ℕ} (v : Fin n → Plane)
++    (hv : Function.Injective v) (rank : Fin n → ℕ) (hrank : Function.Injective rank)
++    (hnc : ¬ Collinear ℝ (Set.range v))
++    (hex : ∀ i, v i ∈ extremePoints ℝ (convexHull ℝ (Set.range v))) :
++    ∃ g : Plane ≃ᵢ Plane, IsRigidMotion g ∧ ∃ a b c : Fin n,
++      ((rank a < rank c ∧ rank c < rank b) ∨ (rank b < rank c ∧ rank c < rank a)) ∧
++      (g (v a)).im = 0 ∧ (g (v b)).im = 0 ∧
++      (g (v a)).re < (g (v b)).re ∧
++      0 < (g (v c)).im ∧
++      (∀ i, 0 ≤ (g (v i)).im ∧ (g (v i)).im ≤ (g (v c)).im) ∧
++      (∀ i, (g (v i)).im = 0 ↔ i = a ∨ i = b) := by
++  obtain ⟨g, hg, a, b, c, hbr, ha, hb, hab, hc, hbounds⟩ :=
++    normal_form_exists_rigid v hv rank hrank hnc
++  let S : Set Plane := {z | z ∈ Set.range v ∧ (g z).im = 0}
++  have hcolg : Collinear ℝ (g '' S) := by
++    apply collinear_of_constant_projection (Real.pi / 2) 0
++    rintro _ ⟨z, hz, rfl⟩
++    simpa only [supportProjection, Real.cos_pi_div_two, Real.sin_pi_div_two,
++      zero_mul, one_mul, zero_add] using hz.2
++  have hcol : Collinear ℝ S := by
++    have h := collinear_affine_image hcolg
++      g.symm.toRealAffineIsometryEquiv.toAffineEquiv.toAffineMap
++    change Collinear ℝ (g.symm '' (g '' S)) at h
++    simpa only [Set.image_image, Function.comp_def, g.symm_apply_apply, Set.image_id'] using h
++  have hS : S ⊆ extremePoints ℝ (convexHull ℝ (Set.range v)) := by
++    rintro z ⟨⟨i, rfl⟩, _⟩
++    exact hex i
++  have hva : v a ∈ S := ⟨mem_range_self a, ha⟩
++  have hvb : v b ∈ S := ⟨mem_range_self b, hb⟩
++  have hvab : v a ≠ v b := by
++    intro he
++    have := hv he
++    subst b
++    rcases hbr with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> omega
++  have hsub := collinear_extreme_subset_pair hS hcol hva hvb hvab
++  refine ⟨g, hg, a, b, c, hbr, ha, hb, hab, hc, hbounds, ?_⟩
++  intro i
++  constructor
++  · intro hi
++    rcases hsub ⟨mem_range_self i, hi⟩ with hi | hi
++    · exact Or.inl (hv hi)
++    · exact Or.inr (hv hi)
++  · rintro (rfl | rfl) <;> assumption
++
+ /-- Geometric input after normalization. This structure contains no boundary
+ order or contact-order assumption. -/
+ structure FloorPolygon (n : ℕ) where
+@@ -525,6 +616,72 @@
+   exact ⟨g', F, c, fun _ => rfl, hac, hcb, by change 0 < (w c).im; simpa only [him] using hc,
+     fun i => by change (w i).im ≤ (w c).im; simpa only [him] using (hbound i).2⟩
+ 
++/-- Rigid version of `floorPolygon_exists`: the motion is a rotation plus a
++translation, and the rank bracket may come in either order. -/
++theorem floorPolygon_exists_rigid {n : ℕ} (v : Fin n → Plane)
++    (hv : Function.Injective v) (rank : Fin n → ℕ) (hrank : Function.Injective rank)
++    (hnc : ¬ Collinear ℝ (Set.range v))
++    (hex : ∀ i, v i ∈ extremePoints ℝ (convexHull ℝ (Set.range v))) :
++    ∃ (g : Plane ≃ᵢ Plane) (F : FloorPolygon n) (top : Fin n), IsRigidMotion g ∧
++      (∀ i, F.vertex i = g (v i)) ∧
++      ((rank F.base < rank top ∧ rank top < rank F.tip) ∨
++        (rank F.tip < rank top ∧ rank top < rank F.base)) ∧
++      0 < (F.vertex top).im ∧ (∀ i, (F.vertex i).im ≤ (F.vertex top).im) := by
++  obtain ⟨g, hg, a, b, c, hbr, ha, hb, hab, hc, hbound, hfloor⟩ :=
++    normal_form_exists_extreme_rigid v hv rank hrank hnc hex
++  let g' := g.trans (IsometryEquiv.addRight (-(g (v a))))
++  have hg' : IsRigidMotion g' := hg.trans (isRigidMotion_addRight _)
++  let w : Fin n → Plane := fun i => g' (v i)
++  have hw (i : Fin n) : w i = g (v i) - g (v a) := rfl
++  have him (i : Fin n) : (w i).im = (g (v i)).im := by
++    rw [hw, Complex.sub_im, ha, sub_zero]
++  have hzero : w a = 0 := by rw [hw, sub_self]
++  have hHull : convexHull ℝ (Set.range w) = g' '' convexHull ℝ (Set.range v) := by
++    have hh := g'.toRealAffineIsometryEquiv.toAffineEquiv.toAffineMap.image_convexHull (Set.range v)
++    change g' '' convexHull ℝ (Set.range v) = convexHull ℝ (g' '' Set.range v) at hh
++    rw [hh]
++    congr 1
++    exact Set.range_comp g' v
++  have hwex (i : Fin n) : w i ∈ extremePoints ℝ (convexHull ℝ (Set.range w)) := by
++    rw [hHull]
++    exact extreme_isometry_image (hex i) g'
++  let F : FloorPolygon n := {
++    vertex := w
++    injective := g'.injective.comp hv
++    extreme := hwex
++    base := a
++    tip := b
++    base_zero := hzero
++    tip_im := (him b).trans hb
++    tip_re := by rw [hw, Complex.sub_re]; linarith
++    nonneg := fun i => (him i).symm ▸ (hbound i).1
++    floor_only := fun i hi => (hfloor i).mp ((him i).symm ▸ hi) }
++  exact ⟨g', F, c, hg', fun _ => rfl, hbr, by change 0 < (w c).im; simpa only [him] using hc,
++    fun i => by change (w i).im ≤ (w c).im; simpa only [him] using (hbound i).2⟩
++
++/-- The same floor polygon with its vertices indexed backwards (`Fin.rev`). Used with
++`ShortestVertexPath.reverse` in the rigid normalization. -/
++def FloorPolygon.revIdx {n : ℕ} (F : FloorPolygon n) : FloorPolygon n where
++  vertex := F.vertex ∘ Fin.rev
++  injective := F.injective.comp Fin.rev_injective
++  extreme := by
++    intro i
++    rw [Fin.rev_surjective.range_comp]
++    exact F.extreme (Fin.rev i)
++  base := Fin.rev F.base
++  tip := Fin.rev F.tip
++  base_zero := by simp only [Function.comp_apply, Fin.rev_rev, F.base_zero]
++  tip_im := by simp only [Function.comp_apply, Fin.rev_rev, F.tip_im]
++  tip_re := by simp only [Function.comp_apply, Fin.rev_rev]; exact F.tip_re
++  nonneg := fun i => F.nonneg (Fin.rev i)
++  floor_only := by
++    intro i hi
++    rcases F.floor_only (Fin.rev i) hi with h | h
++    · left
++      rw [← h, Fin.rev_rev]
++    · right
++      rw [← h, Fin.rev_rev]
++
+ namespace FloorPolygon
+ 
+ variable {n : ℕ} (F : FloorPolygon n)
+@@ -877,12 +1034,13 @@
+   uncovered : ¬ CoversSet K (convexHull ℝ vertices)
+   length_le : pathLen (natExt path.vertex) path.edges ≤ 1
+ 
+-/-- Failure to cover an actual unit arc produces the finite normal-form
+-witness, with rank bracket and shortest-path length bound proved rather than
+-postulated. This is the entry point for the combined upper-bound theorem. -/
++/-- Failure to cover an actual unit arc BY RIGID MOTIONS produces the finite normal-form
++witness. The normalization uses only a rotation and a translation; when the floor vertices
++come out in the reversed rank order, the shortest path is traversed backwards
++(`ShortestVertexPath.reverse`, same vertices and same length) instead of reflecting. -/
+ theorem normalized_witness_exists {K : Set Plane} (hK : IsCompact K)
+     (hconv : Convex ℝ K) (hsegment : ContainsUnitSegment K)
+-    {γ : ℝ → Plane} (hγ : IsUnitArc γ) (hmiss : ¬ Covers K γ) :
++    {γ : ℝ → Plane} (hγ : IsUnitArc γ) (hmiss : ¬ CoversRigid K γ) :
+     Nonempty (NormalizedWitness K) := by
+   obtain ⟨V, _, hext, hnc, hmissV, P, hlen⟩ :=
+     finite_witness_noncollinear hK hconv hsegment hγ hmiss
+@@ -892,27 +1050,62 @@
+       P.vertex i ∈ extremePoints ℝ (convexHull ℝ (Set.range P.vertex)) := by
+     have hh := hext.subset (P.range_eq.subset (mem_range_self i))
+     simpa only [P.range_eq] using hh
+-  obtain ⟨g, F, top, hF, hbt, htt, htp, htm⟩ :=
+-    floorPolygon_exists P.vertex P.injective (fun i => i.val) Fin.val_injective hncP hexP
++  obtain ⟨g, F, top, hg, hF, hbr, htp, htm⟩ :=
++    floorPolygon_exists_rigid P.vertex P.injective (fun i => i.val) Fin.val_injective hncP hexP
+   have hHull : convexHull ℝ (g '' (V : Set Plane)) = g '' convexHull ℝ (V : Set Plane) := by
+     exact (g.toRealAffineIsometryEquiv.toAffineEquiv.toAffineMap.image_convexHull _).symm
+-  refine ⟨{
+-    vertices := g '' (V : Set Plane)
+-    finite := V.finite_toSet.image g
+-    path := P.mapIsometry g
+-    polygon := F
+-    vertex_eq := fun i => (hF i).symm
+-    top := top
+-    base_before_top := hbt
+-    top_before_tip := htt
+-    top_pos := htp
+-    top_max := htm
+-    uncovered := ?_
+-    length_le := ?_ }⟩
+-  · intro hc
++  have hunc : ¬ CoversSet K (convexHull ℝ (g '' (V : Set Plane))) := by
++    intro hc
+     rw [hHull] at hc
+-    exact hmissV ((coversSet_isometry_image_iff K _ g).mp hc)
+-  · simpa only [P.mapIsometry_length g] using hlen
++    exact hmissV ((coversSet_isometry_image_iff K _ g hg).mp hc)
++  have hb := F.base.isLt
++  have ht := F.tip.isLt
++  have hto := top.isLt
++  rcases hbr with ⟨hbt, htt⟩ | ⟨htt, hbt⟩
++  · exact ⟨{
++      vertices := g '' (V : Set Plane)
++      finite := V.finite_toSet.image g
++      path := P.mapIsometry g
++      polygon := F
++      vertex_eq := fun i => (hF i).symm
++      top := top
++      base_before_top := hbt
++      top_before_tip := htt
++      top_pos := htp
++      top_max := htm
++      uncovered := hunc
++      length_le := by simpa only [P.mapIsometry_length g] using hlen }⟩
++  · -- the lower-rank floor vertex came out on the right: traverse the path backwards
++    refine ⟨{
++      vertices := g '' (V : Set Plane)
++      finite := V.finite_toSet.image g
++      path := P.reverse.mapIsometry g
++      polygon := F.revIdx
++      vertex_eq := fun i => ?_
++      top := Fin.rev top
++      base_before_top := ?_
++      top_before_tip := ?_
++      top_pos := ?_
++      top_max := ?_
++      uncovered := hunc
++      length_le := ?_ }⟩
++    · change g (P.vertex (Fin.rev i)) = F.vertex (Fin.rev i)
++      exact (hF _).symm
++    · change (Fin.rev F.base).val < (Fin.rev top).val
++      simp only [Fin.val_rev]
++      omega
++    · change (Fin.rev top).val < (Fin.rev F.tip).val
++      simp only [Fin.val_rev]
++      omega
++    · change 0 < (F.vertex (Fin.rev (Fin.rev top))).im
++      rw [Fin.rev_rev]
++      exact htp
++    · intro i
++      change (F.vertex (Fin.rev i)).im ≤ (F.vertex (Fin.rev (Fin.rev top))).im
++      rw [Fin.rev_rev]
++      exact htm _
++    · rw [P.reverse.mapIsometry_length g, P.reverse_length]
++      exact hlen
+ 
+ /-- Evaluation at a contact rank agrees with the corresponding polygon vertex;
+ this connects directly to `Length.completed_prefix_length_bound`. -/
+diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Rigid.lean lean_rigido/MoserWorm/UpperBound/Rigid.lean
+--- terceros/keller/MoserWorm/UpperBound/Rigid.lean	1970-01-01 00:00:00.000000000 +0000
++++ lean_rigido/MoserWorm/UpperBound/Rigid.lean	2026-12-15 18:29:55.457564415 +0000
+@@ -0,0 +1,68 @@
++import MoserWorm.Common.Defs
++import Mathlib.Analysis.Complex.Isometry
++import Mathlib.Tactic.LinearCombination
++import Mathlib.Tactic.Ring
++
++/-! Elementary facts about rigid motions `z ↦ u * z + t`, `‖u‖ = 1` (no reflections).
++Added for the rigid (13a) version of the upper bound. -/
++
++open Set
++
++noncomputable section
++
++namespace MoserWorm
++
++theorem isRigidMotion_refl : IsRigidMotion (IsometryEquiv.refl Plane) :=
++  ⟨1, 0, by simp, fun z => by change z = 1 * z + 0; ring⟩
++
++theorem isRigidMotion_addRight (c : Plane) : IsRigidMotion (IsometryEquiv.addRight c) :=
++  ⟨1, c, by simp, fun z => by change z + c = 1 * z + c; ring⟩
++
++theorem IsRigidMotion.trans {g h : Plane ≃ᵢ Plane} (hg : IsRigidMotion g)
++    (hh : IsRigidMotion h) : IsRigidMotion (g.trans h) := by
++  obtain ⟨u, t, hu, hgz⟩ := hg
++  obtain ⟨v, s, hv, hhz⟩ := hh
++  refine ⟨v * u, v * t + s, by rw [norm_mul, hu, hv, one_mul], fun z => ?_⟩
++  change h (g z) = _
++  rw [hhz, hgz]
++  ring
++
++theorem IsRigidMotion.symm {g : Plane ≃ᵢ Plane} (hg : IsRigidMotion g) :
++    IsRigidMotion g.symm := by
++  obtain ⟨u, t, hu, hgz⟩ := hg
++  have hu0 : u ≠ 0 := by
++    intro h
++    rw [h, norm_zero] at hu
++    exact zero_ne_one hu
++  refine ⟨u⁻¹, -(u⁻¹ * t), by rw [norm_inv, hu, inv_one], fun z => ?_⟩
++  have h := hgz (g.symm z)
++  rw [g.apply_symm_apply] at h
++  -- h : z = u * g.symm z + t
++  have hw : u * g.symm z = z - t := by linear_combination -h
++  have : g.symm z = u⁻¹ * (z - t) := by
++    rw [← hw, ← mul_assoc, inv_mul_cancel₀ hu0, one_mul]
++  rw [this]
++  ring
++
++theorem isRigidMotion_rotation (u : Circle) :
++    IsRigidMotion (rotation u).toIsometryEquiv :=
++  ⟨u, 0, Circle.norm_coe u, fun z => by
++    rw [LinearIsometryEquiv.coe_toIsometryEquiv, rotation_apply, add_zero]⟩
++
++/-- The rigid motion `x ↦ u * (x - x₀) + t`. -/
++def rigidMotionOf (u : Plane) (hu : ‖u‖ = 1) (x₀ t : Plane) : Plane ≃ᵢ Plane :=
++  let c : Circle := ⟨u, by
++    simpa [Submonoid.unitSphere, Metric.mem_sphere, dist_zero_right] using hu⟩
++  ((IsometryEquiv.addRight (-x₀)).trans (rotation c).toIsometryEquiv).trans
++    (IsometryEquiv.addRight t)
++
++theorem rigidMotionOf_apply (u : Plane) (hu : ‖u‖ = 1) (x₀ t x : Plane) :
++    rigidMotionOf u hu x₀ t x = u * (x - x₀) + t := by
++  change u * (x + -x₀) + t = _
++  ring
++
++theorem isRigidMotion_rigidMotionOf (u : Plane) (hu : ‖u‖ = 1) (x₀ t : Plane) :
++    IsRigidMotion (rigidMotionOf u hu x₀ t) :=
++  ⟨u, t - u * x₀, hu, fun z => by rw [rigidMotionOf_apply]; ring⟩
++
++end MoserWorm
+diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Shape.lean lean_rigido/MoserWorm/UpperBound/Shape.lean
+--- terceros/keller/MoserWorm/UpperBound/Shape.lean	2026-12-14 22:59:41.299653295 +0000
++++ lean_rigido/MoserWorm/UpperBound/Shape.lean	2026-12-16 01:53:24.699014531 +0000
+@@ -29,13 +29,14 @@
+ 
+ /-- Consecutive side intersections, beginning with walls 0 and 1. -/
+ def vK : Fin 4 → Q2 :=
+-  ![(0, 0), (7977763/10350000, 0),
+-    (17120833/37500000, 813103273/2800000000),
+-    (-2452220315467/25111690600000, 52906127323101/100446762400000)]
++  ![(0, 0),
++    (35349927537/51309500000, 0),
++    (3848212312163/11923251600000, 6809611867309783/17884877400000000),
++    (-932110958244548069/9651037515016600000, 25103038407492861657/37699365293033593750)]
+ 
+ def vtx (i : Fin 4) : Plane := qPlane (vK i)
+ 
+-def areaK : ℚ := 7170601298323360123534337 / 29109471743520000000000000
++def areaK : ℚ := 45521993650134585009493133019791463302431/177128216378403622048419159600000000000000
+ 
+ theorem qPlane_inner (u v : Q2) :
+     inner ℝ (qPlane u) (qPlane v) = (qdot u v : ℝ) := by
+@@ -77,6 +78,31 @@
+   linear_combination (x.re * y.re) * h₀ + (x.im * y.im) * h₁ +
+     (x.re * y.im + x.im * y.re) * h₂
+ 
++/-- A matrix passing the exact orthogonality and determinant-one checks is a rotation:
++it acts as multiplication by the unit complex number `M.1.1 + M.2.1 i`. -/
++theorem matrixLinear_rot {M : QMat} (hM : isOrtho M = true) (hD : isDetOne M = true) (x : Plane) :
++    matrixLinear M x = (⟨(M.1.1 : ℝ), (M.2.1 : ℝ)⟩ : ℂ) * x ∧
++      ‖(⟨(M.1.1 : ℝ), (M.2.1 : ℝ)⟩ : ℂ)‖ = 1 := by
++  simp only [isOrtho, isDetOne, Bool.and_eq_true, beq_iff_eq] at hM hD
++  obtain ⟨⟨h₀, h₁⟩, h₂⟩ := hM
++  have hsq : (M.1.1 - M.2.2) ^ 2 + (M.1.2 + M.2.1) ^ 2 = 0 := by
++    linear_combination h₀ + h₁ - 2 * hD
++  have hs1 : (M.1.1 - M.2.2) ^ 2 = 0 := by
++    nlinarith [sq_nonneg (M.1.1 - M.2.2), sq_nonneg (M.1.2 + M.2.1)]
++  have hs2 : (M.1.2 + M.2.1) ^ 2 = 0 := by
++    nlinarith [sq_nonneg (M.1.1 - M.2.2), sq_nonneg (M.1.2 + M.2.1)]
++  have hA : M.2.2 = M.1.1 := by
++    have := (pow_eq_zero_iff (n := 2) (by norm_num)).mp hs1
++    linarith
++  have hB : M.1.2 = -M.2.1 := by
++    have := (pow_eq_zero_iff (n := 2) (by norm_num)).mp hs2
++    linarith
++  have h₀' : (M.1.1 : ℝ) * M.1.1 + (M.2.1 : ℝ) * M.2.1 = 1 := by exact_mod_cast h₀
++  constructor
++  · apply Complex.ext <;> simp [matrixLinear, Complex.mul_re, Complex.mul_im, hA, hB] <;> ring
++  · rw [Complex.norm_def, Complex.normSq_mk]
++    rw [h₀', Real.sqrt_one]
++
+ /-- A matrix passing the exact orthogonality check acts by a real linear isometry. -/
+ def matrixIsometry (M : QMat) (hM : isOrtho M = true) : Plane ≃ₗᵢ[ℝ] Plane :=
+   ((matrixLinear M).isometryOfInner (matrixLinear_inner hM)).toLinearIsometryEquiv rfl
+@@ -297,8 +323,8 @@
+     normal_det_ne normal_balanceA normal_balanceB
+ 
+ theorem Kquad_escape {C : Set Plane} (hC : IsCompact C) (hne : C.Nonempty)
+-    (hmiss : ¬ ∃ g : Plane ≃ᵢ Plane, g '' C ⊆ Kquad)
+-    (M : Plane ≃ₗᵢ[ℝ] Plane) :
++    (hmiss : ¬ ∃ g : Plane ≃ᵢ Plane, IsRigidMotion g ∧ g '' C ⊆ Kquad)
++    (M : Plane ≃ₗᵢ[ℝ] Plane) (hM : ∃ w : ℂ, ‖w‖ = 1 ∧ ∀ z, M.symm z = w * z) :
+     (Dray 0 : ℝ) < (rayA 0 : ℝ) * support C (M (nK 0)) +
+         (rayA 1 : ℝ) * support C (M (nK 1)) + support C (M (nK 2)) ∨
+       (Dray 1 : ℝ) < (rayB 0 : ℝ) * support C (M (nK 0)) +
+@@ -307,18 +333,34 @@
+   exact escape_of_uncovered hC hne _ _ _ _ _ _ _ _ _ _
+     (by norm_num [rayA]) (by norm_num [rayA])
+     (by norm_num [rayB]) (by norm_num [rayB])
+-    normal_det_ne normal_balanceA normal_balanceB hmiss M
++    normal_det_ne normal_balanceA normal_balanceB hmiss M hM
+ 
+ /-- Escape alternatives in the exact matrix and ray notation used by certificates. -/
+ theorem Kquad_escape_matrix {C : Set Plane} (hC : IsCompact C) (hne : C.Nonempty)
+-    (hmiss : ¬ ∃ g : Plane ≃ᵢ Plane, g '' C ⊆ Kquad)
+-    (M : QMat) (hM : isOrtho M = true) :
++    (hmiss : ¬ ∃ g : Plane ≃ᵢ Plane, IsRigidMotion g ∧ g '' C ⊆ Kquad)
++    (M : QMat) (hM : isOrtho M = true) (hD : isDetOne M = true) :
+     ∃ r : Fin 2, (Dray r : ℝ) <
+       ∑ i : Fin 4, (ray r i : ℝ) * support C (qPlane (mApply M (nLit i))) := by
+   have he (i : Fin 4) :
+       matrixIsometry M hM (nK i) = qPlane (mApply M (nLit i)) :=
+     matrixIsometry_qPlane M hM (nLit i)
+-  rcases Kquad_escape hC hne hmiss (matrixIsometry M hM) with ha | hb
++  have hrot : ∃ w : ℂ, ‖w‖ = 1 ∧ ∀ z, (matrixIsometry M hM).symm z = w * z := by
++    set m : ℂ := ⟨(M.1.1 : ℝ), (M.2.1 : ℝ)⟩
++    have hm (x : Plane) : matrixIsometry M hM x = m * x := by
++      change matrixLinear M x = m * x
++      exact (matrixLinear_rot hM hD x).1
++    have hn : ‖m‖ = 1 := (matrixLinear_rot hM hD 0).2
++    have hm0 : m ≠ 0 := by
++      intro h
++      rw [h, norm_zero] at hn
++      exact zero_ne_one hn
++    refine ⟨m⁻¹, by rw [norm_inv, hn, inv_one], fun z => ?_⟩
++    have h := hm ((matrixIsometry M hM).symm z)
++    rw [LinearIsometryEquiv.apply_symm_apply] at h
++    calc (matrixIsometry M hM).symm z = m⁻¹ * (m * (matrixIsometry M hM).symm z) := by
++          rw [← mul_assoc, inv_mul_cancel₀ hm0, one_mul]
++      _ = m⁻¹ * z := by rw [← h]
++  rcases Kquad_escape hC hne hmiss (matrixIsometry M hM) hrot with ha | hb
+   · refine ⟨0, ?_⟩
+     simp only [he] at ha
+     simpa [Fin.sum_univ_four, ray, rayA, Dray] using ha
+diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/scripts/upper/exact.py lean_rigido/scripts/upper/exact.py
+--- terceros/keller/scripts/upper/exact.py	2026-12-14 22:59:41.359628252 +0000
++++ lean_rigido/scripts/upper/exact.py	2026-12-16 01:53:24.701108265 +0000
+@@ -43,11 +43,12 @@
+     return fingerprint(actual), header, manifest
+ 
+ 
+-T = [Q("-631/58"), Q(-1), Q("7/16"), Q("37/56")]
+-H = [Q(0), Q(0), Q("130783/250000"), Q("446199/1000000")]
++# Rigid (13a) version: quadrilateral of round 7 of the shape loop (Roberto Blanco Gómez, SyntheticMind).
++T = [Q("-27625/1993"), Q("-1"), Q("141/350"), Q("966/1825")]
++H = [Q("0"), Q("0"), Q("248277/500000"), Q("496333/1000000")]
+ RAYS = [
+-    [Q("5541045/8027539"), Q("24427652/40137695"), Q(1), Q(0)],
+-    [Q("47299645/118570699"), Q("502233812/592853495"), Q(0), Q(1)],
++    [Q("39360167746603/54045590509728"), Q("31815113424725/54045590509728"), Q("1"), Q("0")],
++    [Q("919564427711053/1618464275072928"), Q("1206379689377075/1618464275072928"), Q("0"), Q("1")],
+ ]
+ ZERO = (Q(0), Q(0))
+ 
+diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/scripts/upper/export.py lean_rigido/scripts/upper/export.py
+--- terceros/keller/scripts/upper/export.py	2026-12-14 22:59:41.360408513 +0000
++++ lean_rigido/scripts/upper/export.py	2026-12-15 18:37:45.226789421 +0000
+@@ -17,7 +17,7 @@
+ 
+ NS = "MoserWorm.UpperBound.Certificate"
+ GEN = NS + ".Generated"
+-SHARD_SIZE = 8
++SHARD_SIZE = 2
+ 
+ 
+ def kq(q):
+@@ -177,7 +177,9 @@
+         "Orientations",
+         [GEN + ".Data"],
+         "theorem orthoOK : (specsL.map decodePSpec).all\n"
+-        "    (fun p => isOrtho (specMap p)) = true := by decide +kernel\n",
++        "    (fun p => isOrtho (specMap p)) = true := by decide +kernel\n\n"
++        "theorem rotOK_list : (specsL.map decodePSpec).all\n"
++        "    (fun p => isDetOne (specMap p)) = true := by decide +kernel\n",
+     )
+     emit(
+         "Header",
+@@ -311,6 +313,11 @@
+         + f"  exact accepted{shard_count - 1}"
+     )
+     body.append(
++        "theorem rotOK : theCert.specs.all (fun p => isDetOne (specMap p)) = true := by\n"
++        "  rw [← Array.all_toList, specs_toList]\n"
++        "  exact rotOK_list"
++    )
++    body.append(
+         "theorem certOK : checkCert theCert = true :=\n"
+         "  checkCert_of_kernel kCertData kctxData 32 (by omega)\n"
+         "    (by decide +kernel) orthoOK buildOK (by rfl) (by rfl)\n"
+diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/scripts/upper/verifica_rigido.py lean_rigido/scripts/upper/verifica_rigido.py
+--- terceros/keller/scripts/upper/verifica_rigido.py	1970-01-01 00:00:00.000000000 +0000
++++ lean_rigido/scripts/upper/verifica_rigido.py	2026-12-15 18:41:34.639993381 +0000
+@@ -0,0 +1,113 @@
++#!/usr/bin/env python3
++"""Cota alta del 13a (versión rígida): comprueba con el núcleo de Lean (decide +kernel) el certificado exportado y
++compila el teorema final MoserWorm.UpperBound.Main, ajustado a una máquina con poca memoria.
++
++Autor: Roberto Blanco Gómez, con su motor matemático SyntheticMind (creado por él). Claude: solo asistente.
++Basado en scripts/upper/verify.py de Keller (mismo orden: solidez, exportación, módulos generados, teorema).
++Fases: (A) módulos generados que no son trozos, de uno en uno (las filas grandes piden ~6 GB);
++(B) trozos de hojas con JOBS procesos; los que fallen (p. ej. por memoria) se apuntan; (C) los apuntados, de uno en
++uno; (D) Tree, Assembly y el teorema. Cada paso deja su registro en .lake/logs/upper_rigido/.
++Uso: verifica_rigido.py CERTIFICADO JOBS
++"""
++import json
++import subprocess
++import sys
++import time
++from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from common import ROOT  # noqa: E402
++
++NS = "MoserWorm.UpperBound.Certificate"
++GEN = NS + ".Generated"
++LOGS = ROOT / ".lake/logs/upper_rigido"
++
++
++def construye(nombre):
++    """lake build de un módulo; devuelve (nombre, ok, segundos). Nunca lanza excepción."""
++    t0 = time.time()
++    try:
++        with open(LOGS / f"{nombre}.log", "w") as f:
++            p = subprocess.run(["lake", "build", nombre], cwd=ROOT, stdout=f, stderr=subprocess.STDOUT)
++        return nombre, p.returncode == 0, time.time() - t0
++    except Exception as e:      # ningún fallo rompe el programa
++        with open(LOGS / f"{nombre}.log", "a") as f:
++            f.write(f"\nexcepción: {e!r}\n")
++        return nombre, False, time.time() - t0
++
++
++def eco(msg):
++    print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
++
++
++def secuencial(nombres, etiqueta):
++    fallos = []
++    for i, n in enumerate(nombres):
++        _, ok, s = construye(n)
++        if not ok:
++            fallos.append(n)
++        eco(f"{etiqueta} {i + 1}/{len(nombres)} {n.split('.')[-1]}: {'bien' if ok else 'FALLA'} ({s:.0f} s)")
++    return fallos
++
++
++def paralelo(nombres, jobs):
++    fallos, hechos = [], 0
++    with ThreadPoolExecutor(max_workers=jobs) as pool:
++        pendientes = list(nombres)
++        activos = {}
++        while pendientes or activos:
++            while pendientes and len(activos) < jobs:
++                n = pendientes.pop(0)
++                activos[pool.submit(construye, n)] = n
++            listos, _ = wait(activos, return_when=FIRST_COMPLETED)
++            for f in listos:
++                activos.pop(f)
++                n, ok, s = f.result()
++                hechos += 1
++                if not ok:
++                    fallos.append(n)
++                if not ok or hechos % 25 == 0:
++                    eco(f"trozos {hechos}/{len(nombres)} ({len(fallos)} a repetir); último {n.split('.')[-1]} "
++                        f"{'bien' if ok else 'FALLA'} ({s:.0f} s)")
++    return fallos
++
++
++def principal():
++    certificados = Path(sys.argv[1]).resolve()
++    jobs = int(sys.argv[2])
++    LOGS.mkdir(parents=True, exist_ok=True)
++    gen = (ROOT / "MoserWorm/UpperBound/Certificate/Generated").resolve()
++    man = gen / "manifest.json"
++    if not man.exists() or json.loads(man.read_text()).get("complete") is not True:
++        from export import export
++        eco("exportando el certificado...")
++        export(certificados, gen)
++    manifest = json.loads(man.read_text())
++    nombres = [m["name"] for m in manifest["modules"]]
++    trozos = [n for n in nombres if n.split(".")[-1].startswith("Shard")]
++    finales = [GEN + ".Tree", GEN + ".Assembly"]
++    previos = [n for n in nombres if n not in trozos and n not in finales]
++    eco(f"{len(nombres)} módulos: {len(previos)} previos, {len(trozos)} trozos, 2 finales")
++    fallos = secuencial([NS + ".GeometricSound"] + previos, "previos")
++    if fallos:
++        eco(f"PARADA: fallan módulos previos {fallos}")
++        return 1
++    fallos = paralelo(trozos, jobs)
++    if fallos:
++        eco(f"repitiendo {len(fallos)} trozos de uno en uno")
++        fallos = secuencial(fallos, "repetición")
++    if fallos:
++        eco(f"PARADA: fallan trozos también de uno en uno: {fallos}")
++        return 1
++    fallos = secuencial(finales + ["MoserWorm.UpperBound.Main"], "finales")
++    if fallos:
++        eco(f"PARADA: fallan {fallos}")
++        return 1
++    eco("COTA ALTA RÍGIDA COMPROBADA EN LEAN (MoserWorm.UpperBound.Main). Registros en " + str(LOGS))
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(principal())

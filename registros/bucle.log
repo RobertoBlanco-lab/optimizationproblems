@@ -1,0 +1,1090 @@
+[22:59:25] inicio bucle 3: banco 848, vuelta 0, área objetivo 0.2574, cota de Gu 0.257574723013
+[22:59:25] === VUELTA 1 (área objetivo 0.2574) ===
+[23:06:42]   área fija 0.2574: holgura +0.002908, normales [-171.687, -90.0, 43.713, 55.774], h [0.497029, 0.496773]
+[23:06:58]   sub 0: área 0.257400, holgura +0.002908, banco 848, adversario 0 arcos (peor +0.000000), 453 s
+[23:06:58]   K racional: T ['-26281/1910', '-1', '215/536', '807/1525'], H ['0', '0', '49703/100000', '496773/1000000'], área 0.257400552
+[23:07:01]   menú: 4907 colocaciones (rot extra 0), etiquetas kR 20 kL 20
+[23:08:01]     búsqueda: 2662 nodos, 602 en cola, 5 sin resolver, 1.0 min
+[23:08:31]   búsqueda: 4175 nodos, 1707 hojas, 120 sin resolver, 658 en cola, parada: tope de nodos sin resolver, 90.1 s
+[23:08:33]   candidatos: 0 al banco, 8 rot y 39 vrot al menú; vuelta en 548 s
+[23:08:33] === VUELTA 2 (área objetivo 0.2574) ===
+[23:14:16]   área fija 0.2574: holgura +0.002918, normales [-171.747, -90.0, 43.885, 55.783], h [0.496938, 0.496711]
+[23:14:32]   sub 0: área 0.257400, holgura +0.002918, banco 848, adversario 0 arcos (peor +0.000000), 358 s
+[23:14:32]   K racional: T ['-24714/1783', '-1', '761/1889', '741/1400'], H ['0', '0', '248469/500000', '62089/125000'], área 0.257400648
+[23:14:36]   menú: 4954 colocaciones (rot extra 8), etiquetas kR 36 kL 36
+[23:15:36]     búsqueda: 1492 nodos, 633 en cola, 0 sin resolver, 1.0 min
+[23:16:36]     búsqueda: 2759 nodos, 590 en cola, 0 sin resolver, 2.0 min
+[23:17:36]     búsqueda: 3847 nodos, 412 en cola, 0 sin resolver, 3.0 min
+[23:18:36]     búsqueda: 4905 nodos, 249 en cola, 0 sin resolver, 4.0 min
+[23:19:23]   búsqueda: 5637 nodos, 2926 hojas, 0 sin resolver, 0 en cola, parada: None, 287.1 s
+[23:19:23]   *** CIERRA: área 0.257400648 < Gu 0.257574723 ***
+[23:19:23] [2026-12-15 23:19:23] vuelta 2: PARADA CIERRE: área exacta 6956175465128995462338104901451094865533/27024700641677191238211686100000000000000 = 0.257400648294
+[23:19:25]   certificado escrito en /home/claude/moser/cota_alta/bucle3/certificado_v02
+[23:19:41]   verificación: VÁLIDO: CERTIFICADO VÁLIDO: 2926 hojas, 4954 colocaciones todas sin reflexión, etiquetas kR 36 kL 36
+[23:19:41] fin del bucle 3
+[23:38:46] inicio bucle 3: banco 848, vuelta 2, área objetivo 0.2573, cota de Gu 0.257574723013
+[23:38:46] === VUELTA 3 (área objetivo 0.2573) ===
+[23:43:57]   área fija 0.2573: holgura +0.002821, normales [-171.747, -90.0, 43.885, 55.783], h [0.496841, 0.496615]
+[23:44:12]   sub 0: área 0.257300, holgura +0.002821, banco 848, adversario 0 arcos (peor +0.000000), 327 s
+[23:44:12]   K racional: T ['-24215/1747', '-1', '141/350', '741/1400'], H ['0', '0', '248421/500000', '99323/200000'], área 0.257300393
+[23:44:17]   menú: 4954 colocaciones (rot extra 8), etiquetas kR 36 kL 36
+[23:45:17]     búsqueda: 1561 nodos, 674 en cola, 0 sin resolver, 1.0 min
+[23:46:17]     búsqueda: 2912 nodos, 663 en cola, 0 sin resolver, 2.0 min
+[23:47:17]     búsqueda: 3994 nodos, 431 en cola, 0 sin resolver, 3.0 min
+[23:48:17]     búsqueda: 5045 nodos, 286 en cola, 0 sin resolver, 4.0 min
+[23:49:14]   búsqueda: 5941 nodos, 3085 hojas, 0 sin resolver, 0 en cola, parada: None, 297.6 s
+[23:49:14]   *** CIERRA: área 0.257300393 < Gu 0.257574723 ***
+[23:49:14] [2026-12-15 23:49:14] vuelta 3: PARADA CIERRE: área exacta 152466291372227900615424159535327308623/592561439017479952941509400000000000000 = 0.257300393399
+[23:49:17]   certificado escrito en /home/claude/moser/cota_alta/bucle3/certificado_v03
+[23:49:34]   verificación: VÁLIDO: CERTIFICADO VÁLIDO: 3085 hojas, 4954 colocaciones todas sin reflexión, etiquetas kR 36 kL 36
+[23:49:34]   apretar: nuevo área objetivo 0.2572
+[23:49:34] === VUELTA 4 (área objetivo 0.2572) ===
+[23:49:57] inicio bucle 3: banco 848, vuelta 3, área objetivo 0.257, cota de Gu 0.257574723013
+[23:49:57] === VUELTA 4 (área objetivo 0.257) ===
+[23:58:18]   área fija 0.257: holgura +0.002533, normales [-171.747, -90.0, 43.885, 55.786], h [0.496554, 0.496333]
+[23:58:33]   sub 0: área 0.257000, holgura +0.002533, banco 848, adversario 0 arcos (peor +0.000000), 516 s
+[23:58:33]   K racional: T ['-27625/1993', '-1', '141/350', '966/1825'], H ['0', '0', '248277/500000', '496333/1000000'], área 0.257000237
+[23:58:37]   menú: 4954 colocaciones (rot extra 8), etiquetas kR 36 kL 36
+[23:59:38]     búsqueda: 1467 nodos, 702 en cola, 0 sin resolver, 1.0 min
+[00:00:38]     búsqueda: 2854 nodos, 723 en cola, 0 sin resolver, 2.0 min
+[00:01:38]     búsqueda: 3926 nodos, 642 en cola, 0 sin resolver, 3.0 min
+[00:02:38]     búsqueda: 5059 nodos, 463 en cola, 0 sin resolver, 4.0 min
+[00:03:38]     búsqueda: 6057 nodos, 344 en cola, 0 sin resolver, 5.0 min
+[00:04:38]     búsqueda: 7007 nodos, 41 en cola, 0 sin resolver, 6.0 min
+[00:04:41]   búsqueda: 7053 nodos, 3649 hojas, 0 sin resolver, 0 en cola, parada: None, 363.4 s
+[00:04:41]   *** CIERRA: área 0.257000237 < Gu 0.257574723 ***
+[00:04:41] [2026-12-16 00:04:41] vuelta 4: PARADA CIERRE: área exacta 45521993650134585009493133019791463302431/177128216378403622048419159600000000000000 = 0.257000237347
+[00:04:44]   certificado escrito en /home/claude/moser/cota_alta/bucle3/certificado_v04
+[00:05:04]   verificación: VÁLIDO: CERTIFICADO VÁLIDO: 3649 hojas, 4954 colocaciones todas sin reflexión, etiquetas kR 36 kL 36
+[00:05:04]   apretar: nuevo área objetivo 0.2567
+[00:05:04] === VUELTA 5 (área objetivo 0.2567) ===
+[00:10:03]   área fija 0.2567: holgura +0.002243, normales [-171.747, -90.0, 43.885, 55.786], h [0.496263, 0.496043]
+[00:10:19]   sub 0: área 0.256700, holgura +0.002243, banco 848, adversario 0 arcos (peor +0.000000), 315 s
+[00:10:19]   K racional: T ['-21942/1583', '-1', '141/350', '957/1808'], H ['0', '0', '62033/125000', '124011/250000'], área 0.256700699
+[00:10:24]   menú: 4954 colocaciones (rot extra 8), etiquetas kR 36 kL 36
+[00:11:24]     búsqueda: 1442 nodos, 684 en cola, 0 sin resolver, 1.0 min
+[00:12:24]     búsqueda: 2743 nodos, 818 en cola, 0 sin resolver, 2.0 min
+[00:13:24]     búsqueda: 3927 nodos, 818 en cola, 0 sin resolver, 3.0 min
+[00:14:24]     búsqueda: 5136 nodos, 720 en cola, 6 sin resolver, 4.0 min
+[00:15:24]     búsqueda: 6161 nodos, 689 en cola, 99 sin resolver, 5.0 min
+[00:15:31]   búsqueda: 6257 nodos, 2818 hojas, 120 sin resolver, 605 en cola, parada: tope de nodos sin resolver, 306.7 s
+[00:15:33]   candidatos: 0 al banco, 5 rot y 16 vrot al menú; vuelta en 629 s
+[00:15:33] === VUELTA 6 (área objetivo 0.2567) ===
+[00:20:37]   área fija 0.2567: holgura +0.002243, normales [-171.747, -90.0, 43.885, 55.786], h [0.496263, 0.496043]
+[00:20:52]   sub 0: área 0.256700, holgura +0.002243, banco 848, adversario 0 arcos (peor +0.000000), 318 s
+[00:20:52]   K racional: T ['-3091/223', '-1', '761/1889', '966/1825'], H ['0', '0', '496263/1000000', '124011/250000'], área 0.256700406
+[00:20:57]   menú: 4975 colocaciones (rot extra 13), etiquetas kR 46 kL 46
+[00:21:57]     búsqueda: 914 nodos, 525 en cola, 0 sin resolver, 1.0 min
+[00:22:57]     búsqueda: 1860 nodos, 868 en cola, 0 sin resolver, 2.0 min
+[00:23:57]     búsqueda: 2482 nodos, 917 en cola, 0 sin resolver, 3.0 min
+[00:24:57]     búsqueda: 3125 nodos, 1029 en cola, 0 sin resolver, 4.0 min
+[00:25:57]     búsqueda: 4007 nodos, 1036 en cola, 0 sin resolver, 5.0 min
+[00:26:57]     búsqueda: 4804 nodos, 990 en cola, 0 sin resolver, 6.0 min
+[00:27:57]     búsqueda: 5545 nodos, 1050 en cola, 0 sin resolver, 7.0 min
+[00:28:58]     búsqueda: 6265 nodos, 1070 en cola, 0 sin resolver, 8.0 min
+[00:29:58]     búsqueda: 7019 nodos, 1117 en cola, 3 sin resolver, 9.0 min
+[00:30:58]     búsqueda: 7671 nodos, 1214 en cola, 3 sin resolver, 10.0 min
+[00:31:58]     búsqueda: 8286 nodos, 1229 en cola, 3 sin resolver, 11.0 min
+[00:32:58]     búsqueda: 8962 nodos, 1282 en cola, 3 sin resolver, 12.0 min
+[00:33:58]     búsqueda: 9537 nodos, 1201 en cola, 3 sin resolver, 13.0 min
+[00:34:58]     búsqueda: 10185 nodos, 1115 en cola, 3 sin resolver, 14.0 min
+[00:35:58]     búsqueda: 10752 nodos, 1012 en cola, 6 sin resolver, 15.0 min
+[00:36:58]     búsqueda: 11401 nodos, 885 en cola, 6 sin resolver, 16.0 min
+[00:37:58]     búsqueda: 11910 nodos, 769 en cola, 6 sin resolver, 17.0 min
+[00:38:58]     búsqueda: 12553 nodos, 626 en cola, 6 sin resolver, 18.0 min
+[00:39:58]     búsqueda: 13156 nodos, 427 en cola, 6 sin resolver, 19.0 min
+[00:40:58]     búsqueda: 13750 nodos, 191 en cola, 6 sin resolver, 20.0 min
+[00:41:45]   búsqueda: 14164 nodos, 7271 hojas, 6 sin resolver, 0 en cola, parada: None, 1247.8 s
+[00:41:45]   candidatos: 0 al banco, 1 rot y 5 vrot al menú; vuelta en 1571 s
+[00:41:45] === VUELTA 7 (área objetivo 0.2567) ===
+[00:47:05]   área fija 0.2567: holgura +0.002243, normales [-171.747, -90.0, 43.885, 55.786], h [0.496263, 0.496043]
+[00:47:20]   sub 0: área 0.256700, holgura +0.002243, banco 848, adversario 0 arcos (peor +0.000000), 335 s
+[00:47:20]   K racional: T ['-27320/1971', '-1', '141/350', '966/1825'], H ['0', '0', '62033/125000', '124011/250000'], área 0.256700646
+[00:47:25]   menú: 4981 colocaciones (rot extra 14), etiquetas kR 48 kL 48
+[00:48:25]     búsqueda: 844 nodos, 585 en cola, 0 sin resolver, 1.0 min
+[00:49:25]     búsqueda: 1713 nodos, 887 en cola, 0 sin resolver, 2.0 min
+[00:50:25]     búsqueda: 2486 nodos, 1042 en cola, 0 sin resolver, 3.0 min
+[00:51:26]     búsqueda: 3048 nodos, 1138 en cola, 0 sin resolver, 4.0 min
+[00:52:26]     búsqueda: 3881 nodos, 1118 en cola, 0 sin resolver, 5.0 min
+[00:53:26]     búsqueda: 4425 nodos, 1085 en cola, 0 sin resolver, 6.0 min
+[00:54:26]     búsqueda: 5116 nodos, 1085 en cola, 0 sin resolver, 7.0 min
+[00:55:26]     búsqueda: 5773 nodos, 1029 en cola, 0 sin resolver, 8.0 min
+[01:05:53] inicio bucle 3: banco 848, vuelta 6, área objetivo 0.2567, cota de Gu 0.257574723013
+[01:05:53] === VUELTA 7 (área objetivo 0.2567) ===
+[01:10:46]   área fija 0.2567: holgura +0.002243, normales [-171.747, -90.0, 43.885, 55.786], h [0.496263, 0.496043]
+[01:10:59]   sub 0: área 0.256700, holgura +0.002243, banco 848, adversario 0 arcos (peor +0.000000), 306 s
+[01:10:59]   K racional: T ['-27320/1971', '-1', '141/350', '966/1825'], H ['0', '0', '62033/125000', '124011/250000'], área 0.256700646
+[01:11:04]   menú: 4981 colocaciones (rot extra 14), etiquetas kR 48 kL 48
+[01:12:04]     búsqueda: 1032 nodos, 642 en cola, 0 sin resolver, 1.0 min
+[01:13:04]     búsqueda: 1903 nodos, 956 en cola, 0 sin resolver, 2.0 min
+[01:14:04]     búsqueda: 2826 nodos, 1085 en cola, 0 sin resolver, 3.0 min
+[01:15:04]     búsqueda: 3542 nodos, 1055 en cola, 0 sin resolver, 4.0 min
+[01:16:04]     búsqueda: 4219 nodos, 1140 en cola, 0 sin resolver, 5.0 min
+[01:17:04]     búsqueda: 5129 nodos, 1080 en cola, 0 sin resolver, 6.0 min
+[01:18:04]     búsqueda: 5937 nodos, 1025 en cola, 0 sin resolver, 7.0 min
+[01:19:04]     búsqueda: 6729 nodos, 1069 en cola, 0 sin resolver, 8.0 min
+[01:20:04]     búsqueda: 7454 nodos, 1165 en cola, 0 sin resolver, 9.0 min
+[01:21:04]     búsqueda: 8147 nodos, 1133 en cola, 0 sin resolver, 10.0 min
+[01:22:04]     búsqueda: 8757 nodos, 1084 en cola, 0 sin resolver, 11.0 min
+[01:23:04]     búsqueda: 9462 nodos, 1022 en cola, 5 sin resolver, 12.0 min
+[01:24:04]     búsqueda: 10036 nodos, 1025 en cola, 15 sin resolver, 13.0 min
+[01:25:04]     búsqueda: 10696 nodos, 966 en cola, 15 sin resolver, 14.0 min
+[01:26:04]     búsqueda: 11304 nodos, 881 en cola, 21 sin resolver, 15.0 min
+[01:27:04]     búsqueda: 11874 nodos, 722 en cola, 21 sin resolver, 16.0 min
+[01:28:05]     búsqueda: 12431 nodos, 601 en cola, 33 sin resolver, 17.0 min
+[01:29:05]     búsqueda: 13019 nodos, 470 en cola, 33 sin resolver, 18.0 min
+[01:30:05]     búsqueda: 13604 nodos, 317 en cola, 33 sin resolver, 19.0 min
+[01:31:05]     búsqueda: 14177 nodos, 38 en cola, 33 sin resolver, 20.0 min
+[01:31:10]   búsqueda: 14234 nodos, 7283 hojas, 33 sin resolver, 0 en cola, parada: None, 1206.7 s
+[01:31:18]   candidatos: 9 al banco, 0 rot y 0 vrot al menú; vuelta en 1525 s
+[01:31:19] === VUELTA 8 (área objetivo 0.2567) ===
+[01:43:24]   área fija 0.2567: holgura +0.002518, normales [-173.513, -90.0, 47.936, 51.753], h [0.481801, 0.495205]
+[01:43:37]   sub 0: área 0.256700, holgura +0.002518, banco 866, adversario 0 arcos (peor +0.000000), 738 s
+[01:43:37]   K racional: T ['-3935/223', '-1', '449/1010', '341/703'], H ['0', '0', '240901/500000', '247603/500000'], área 0.256700686
+[01:43:41]   menú: 4981 colocaciones (rot extra 14), etiquetas kR 45 kL 51
+[01:44:41]     búsqueda: 895 nodos, 550 en cola, 0 sin resolver, 1.0 min
+[01:45:41]     búsqueda: 1678 nodos, 781 en cola, 3 sin resolver, 2.0 min
+[01:46:42]     búsqueda: 2467 nodos, 942 en cola, 7 sin resolver, 3.0 min
+[01:47:42]     búsqueda: 3197 nodos, 1052 en cola, 19 sin resolver, 4.0 min
+[01:48:42]     búsqueda: 3819 nodos, 1167 en cola, 29 sin resolver, 5.0 min
+[01:49:42]     búsqueda: 4372 nodos, 1321 en cola, 51 sin resolver, 6.0 min
+[01:50:42]     búsqueda: 5015 nodos, 1313 en cola, 75 sin resolver, 7.0 min
+[01:51:42]     búsqueda: 5620 nodos, 1571 en cola, 109 sin resolver, 8.0 min
+[01:52:42]     búsqueda: 6141 nodos, 1535 en cola, 114 sin resolver, 9.0 min
+[01:52:45]   búsqueda: 6179 nodos, 2293 hojas, 120 sin resolver, 1542 en cola, parada: tope de nodos sin resolver, 543.5 s
+[01:53:00]   candidatos: 58 al banco, 3 rot y 0 vrot al menú; vuelta en 1301 s
+[01:53:00] === VUELTA 9 (área objetivo 0.2567) ===
+[05:24:19] inicio bucle 3: banco 982, vuelta 8, área objetivo 0.2567, cota de Gu 0.257574723013
+[05:24:19] === VUELTA 9 (área objetivo 0.2567) ===
+[05:40:06]   área fija 0.2567: holgura +0.001977, normales [-172.457, -90.0, 46.447, 56.041], h [0.494155, 0.493644]
+[05:40:23]   sub 0: área 0.256700, holgura +0.001977, banco 982, adversario 0 arcos (peor +0.000000), 964 s
+[05:40:23]   K racional: T ['-4566/301', '-1', '118/275', '91/171'], H ['0', '0', '98831/200000', '98729/200000'], área 0.256700470
+[05:40:28]   menú: 4984 colocaciones (rot extra 17), etiquetas kR 54 kL 54
+[05:44:51] inicio bucle 3: banco 982, vuelta 8, área objetivo 0.2567, cota de Gu 0.257574723013
+[05:44:51] === VUELTA 9 (área objetivo 0.2567) ===
+[05:50:08]   área fija 0.2567: holgura +0.001995, normales [-172.456, -90.0, 46.403, 55.907], h [0.494008, 0.49357]
+[05:50:26]   sub 0: área 0.256700, holgura +0.001995, banco 982, adversario 0 arcos (peor +0.000000), 334 s
+[05:50:26]   K racional: T ['-29563/1949', '-1', '856/1997', '173/326'], H ['0', '0', '98801/200000', '7712/15625'], área 0.256700638
+[05:50:31]   menú: 4984 colocaciones (rot extra 17), etiquetas kR 54 kL 54
+[05:51:31]     búsqueda: 559 nodos, 163 en cola, 0 sin resolver, 1.0 min
+[05:52:31]     búsqueda: 925 nodos, 309 en cola, 0 sin resolver, 2.0 min
+[05:53:31]     búsqueda: 1279 nodos, 417 en cola, 0 sin resolver, 3.0 min
+[05:54:31]     búsqueda: 1572 nodos, 575 en cola, 0 sin resolver, 4.0 min
+[05:55:31]     búsqueda: 1891 nodos, 715 en cola, 0 sin resolver, 5.0 min
+[05:56:32]     búsqueda: 2167 nodos, 836 en cola, 0 sin resolver, 6.0 min
+[05:57:32]     búsqueda: 2483 nodos, 937 en cola, 0 sin resolver, 7.0 min
+[05:58:33]     búsqueda: 2710 nodos, 1012 en cola, 0 sin resolver, 8.0 min
+[05:59:33]     búsqueda: 2967 nodos, 1114 en cola, 0 sin resolver, 9.0 min
+[06:00:33]     búsqueda: 3313 nodos, 1160 en cola, 0 sin resolver, 10.0 min
+[06:01:33]     búsqueda: 3573 nodos, 1224 en cola, 0 sin resolver, 11.0 min
+[06:02:33]     búsqueda: 3814 nodos, 1297 en cola, 0 sin resolver, 12.0 min
+[06:03:34]     búsqueda: 4033 nodos, 1391 en cola, 0 sin resolver, 13.0 min
+[06:04:34]     búsqueda: 4312 nodos, 1464 en cola, 0 sin resolver, 14.0 min
+[06:05:34]     búsqueda: 4641 nodos, 1519 en cola, 0 sin resolver, 15.1 min
+[06:06:34]     búsqueda: 4875 nodos, 1583 en cola, 0 sin resolver, 16.1 min
+[06:07:34]     búsqueda: 5128 nodos, 1618 en cola, 0 sin resolver, 17.1 min
+[06:08:34]     búsqueda: 5299 nodos, 1679 en cola, 0 sin resolver, 18.1 min
+[06:09:34]     búsqueda: 5529 nodos, 1758 en cola, 0 sin resolver, 19.1 min
+[06:10:35]     búsqueda: 5884 nodos, 1842 en cola, 0 sin resolver, 20.1 min
+[06:11:35]     búsqueda: 6173 nodos, 1891 en cola, 0 sin resolver, 21.1 min
+[06:12:35]     búsqueda: 6466 nodos, 1888 en cola, 0 sin resolver, 22.1 min
+[06:13:35]     búsqueda: 6730 nodos, 1814 en cola, 0 sin resolver, 23.1 min
+[06:14:35]     búsqueda: 6932 nodos, 1809 en cola, 0 sin resolver, 24.1 min
+[06:15:35]     búsqueda: 7175 nodos, 1885 en cola, 0 sin resolver, 25.1 min
+[06:16:35]     búsqueda: 7426 nodos, 1898 en cola, 0 sin resolver, 26.1 min
+[06:17:35]     búsqueda: 7890 nodos, 1979 en cola, 0 sin resolver, 27.1 min
+[06:18:35]     búsqueda: 8188 nodos, 1983 en cola, 0 sin resolver, 28.1 min
+[06:19:36]     búsqueda: 8474 nodos, 1839 en cola, 0 sin resolver, 29.1 min
+[06:20:36]     búsqueda: 8714 nodos, 1865 en cola, 0 sin resolver, 30.1 min
+[06:21:36]     búsqueda: 8953 nodos, 1891 en cola, 0 sin resolver, 31.1 min
+[06:22:36]     búsqueda: 9233 nodos, 1951 en cola, 0 sin resolver, 32.1 min
+[06:23:36]     búsqueda: 9621 nodos, 2033 en cola, 0 sin resolver, 33.1 min
+[06:24:36]     búsqueda: 9971 nodos, 2063 en cola, 0 sin resolver, 34.1 min
+[06:25:36]     búsqueda: 10247 nodos, 2001 en cola, 0 sin resolver, 35.1 min
+[06:26:36]     búsqueda: 10428 nodos, 2042 en cola, 0 sin resolver, 36.1 min
+[06:27:36]     búsqueda: 10707 nodos, 2073 en cola, 0 sin resolver, 37.1 min
+[06:28:37]     búsqueda: 10961 nodos, 2162 en cola, 0 sin resolver, 38.1 min
+[06:29:37]     búsqueda: 11309 nodos, 2124 en cola, 0 sin resolver, 39.1 min
+[06:30:37]     búsqueda: 11767 nodos, 2117 en cola, 0 sin resolver, 40.1 min
+[06:31:37]     búsqueda: 12090 nodos, 2044 en cola, 0 sin resolver, 41.1 min
+[06:32:37]     búsqueda: 12301 nodos, 2027 en cola, 0 sin resolver, 42.1 min
+[06:33:37]     búsqueda: 12519 nodos, 2019 en cola, 0 sin resolver, 43.1 min
+[06:34:37]     búsqueda: 12801 nodos, 2016 en cola, 0 sin resolver, 44.1 min
+[06:35:37]     búsqueda: 13086 nodos, 2027 en cola, 0 sin resolver, 45.1 min
+[06:36:37]     búsqueda: 13349 nodos, 1990 en cola, 0 sin resolver, 46.1 min
+[06:37:37]     búsqueda: 13722 nodos, 1884 en cola, 0 sin resolver, 47.1 min
+[06:38:37]     búsqueda: 14044 nodos, 1842 en cola, 0 sin resolver, 48.1 min
+[06:39:38]     búsqueda: 14246 nodos, 1814 en cola, 0 sin resolver, 49.1 min
+[06:40:38]     búsqueda: 14420 nodos, 1850 en cola, 0 sin resolver, 50.1 min
+[06:41:38]     búsqueda: 14554 nodos, 1837 en cola, 0 sin resolver, 51.1 min
+[06:42:39]     búsqueda: 14688 nodos, 1857 en cola, 0 sin resolver, 52.1 min
+[06:43:39]     búsqueda: 14818 nodos, 1854 en cola, 0 sin resolver, 53.1 min
+[06:44:40]     búsqueda: 14954 nodos, 1855 en cola, 0 sin resolver, 54.1 min
+[06:45:40]     búsqueda: 15082 nodos, 1867 en cola, 0 sin resolver, 55.2 min
+[06:46:41]     búsqueda: 15224 nodos, 1848 en cola, 0 sin resolver, 56.2 min
+[06:47:41]     búsqueda: 15363 nodos, 1787 en cola, 0 sin resolver, 57.2 min
+[06:48:41]     búsqueda: 15579 nodos, 1763 en cola, 0 sin resolver, 58.2 min
+[06:49:41]     búsqueda: 15742 nodos, 1762 en cola, 0 sin resolver, 59.2 min
+[06:50:42]     búsqueda: 15905 nodos, 1711 en cola, 0 sin resolver, 60.2 min
+[06:51:43]     búsqueda: 16007 nodos, 1702 en cola, 0 sin resolver, 61.2 min
+[06:52:44]     búsqueda: 16111 nodos, 1710 en cola, 0 sin resolver, 62.2 min
+[06:53:44]     búsqueda: 16204 nodos, 1707 en cola, 0 sin resolver, 63.2 min
+[06:54:44]     búsqueda: 16301 nodos, 1715 en cola, 0 sin resolver, 64.2 min
+[06:55:44]     búsqueda: 16434 nodos, 1684 en cola, 0 sin resolver, 65.2 min
+[06:56:45]     búsqueda: 16563 nodos, 1658 en cola, 0 sin resolver, 66.2 min
+[06:57:45]     búsqueda: 16693 nodos, 1624 en cola, 0 sin resolver, 67.2 min
+[06:58:45]     búsqueda: 16826 nodos, 1607 en cola, 0 sin resolver, 68.2 min
+[06:59:45]     búsqueda: 16955 nodos, 1596 en cola, 0 sin resolver, 69.2 min
+[07:00:45]     búsqueda: 17083 nodos, 1582 en cola, 0 sin resolver, 70.2 min
+[07:01:46]     búsqueda: 17271 nodos, 1519 en cola, 0 sin resolver, 71.2 min
+[07:02:46]     búsqueda: 17473 nodos, 1489 en cola, 0 sin resolver, 72.3 min
+[07:03:46]     búsqueda: 17614 nodos, 1454 en cola, 0 sin resolver, 73.3 min
+[07:04:47]     búsqueda: 17726 nodos, 1450 en cola, 0 sin resolver, 74.3 min
+[07:05:47]     búsqueda: 17834 nodos, 1430 en cola, 0 sin resolver, 75.3 min
+[07:06:48]     búsqueda: 17953 nodos, 1411 en cola, 0 sin resolver, 76.3 min
+[07:07:48]     búsqueda: 18072 nodos, 1413 en cola, 0 sin resolver, 77.3 min
+[07:08:48]     búsqueda: 18202 nodos, 1371 en cola, 0 sin resolver, 78.3 min
+[07:09:48]     búsqueda: 18358 nodos, 1333 en cola, 0 sin resolver, 79.3 min
+[07:10:49]     búsqueda: 18506 nodos, 1277 en cola, 0 sin resolver, 80.3 min
+[07:11:49]     búsqueda: 18648 nodos, 1275 en cola, 0 sin resolver, 81.3 min
+[07:12:49]     búsqueda: 18838 nodos, 1175 en cola, 0 sin resolver, 82.3 min
+[07:13:49]     búsqueda: 19001 nodos, 1172 en cola, 0 sin resolver, 83.3 min
+[07:14:49]     búsqueda: 19129 nodos, 1125 en cola, 0 sin resolver, 84.3 min
+[07:15:50]     búsqueda: 19244 nodos, 1111 en cola, 0 sin resolver, 85.3 min
+[07:16:50]     búsqueda: 19363 nodos, 1120 en cola, 0 sin resolver, 86.3 min
+[07:17:50]     búsqueda: 19469 nodos, 1122 en cola, 0 sin resolver, 87.3 min
+[07:18:51]     búsqueda: 19602 nodos, 1063 en cola, 0 sin resolver, 88.3 min
+[07:19:51]     búsqueda: 19710 nodos, 1036 en cola, 0 sin resolver, 89.3 min
+[07:20:32]   búsqueda: 19808 nodos, 9521 hojas, 0 sin resolver, 1010 en cola, parada: tope de tiempo, 5400.2 s
+[07:20:32]   candidatos: 0 al banco, 0 rot y 0 vrot al menú; vuelta en 5740 s
+[07:20:32] [2026-12-16 07:20:32] vuelta 9: PARADA INCOMPLETA: búsqueda cortada por tope de tiempo sin nodos sin resolver
+[07:20:32] === VUELTA 10 (área objetivo 0.2567) ===
+[07:29:51]   área fija 0.2567: holgura +0.001996, normales [-172.456, -90.0, 46.403, 55.911], h [0.494007, 0.49358]
+[07:30:06]   sub 0: área 0.256700, holgura +0.001996, banco 982, adversario 0 arcos (peor +0.000000), 575 s
+[07:30:06]   K racional: T ['-17231/1136', '-1', '856/1997', '337/635'], H ['0', '0', '98801/200000', '246789/500000'], área 0.256700731
+[07:30:12]   menú: 4984 colocaciones (rot extra 17), etiquetas kR 54 kL 54
+[07:31:12]     búsqueda: 257 nodos, 140 en cola, 0 sin resolver, 1.0 min
+[07:32:12]     búsqueda: 516 nodos, 119 en cola, 0 sin resolver, 2.0 min
+[07:33:13]     búsqueda: 683 nodos, 178 en cola, 0 sin resolver, 3.0 min
+[07:34:13]     búsqueda: 833 nodos, 245 en cola, 0 sin resolver, 4.0 min
+[07:35:13]     búsqueda: 971 nodos, 307 en cola, 0 sin resolver, 5.0 min
+[07:36:13]     búsqueda: 1117 nodos, 347 en cola, 0 sin resolver, 6.0 min
+[07:37:14]     búsqueda: 1253 nodos, 419 en cola, 0 sin resolver, 7.0 min
+[07:38:14]     búsqueda: 1405 nodos, 468 en cola, 0 sin resolver, 8.0 min
+[07:39:14]     búsqueda: 1547 nodos, 553 en cola, 0 sin resolver, 9.0 min
+[07:40:14]     búsqueda: 1685 nodos, 623 en cola, 0 sin resolver, 10.0 min
+[07:41:14]     búsqueda: 1838 nodos, 674 en cola, 0 sin resolver, 11.0 min
+[07:42:14]     búsqueda: 1969 nodos, 714 en cola, 0 sin resolver, 12.0 min
+[07:43:14]     búsqueda: 2064 nodos, 763 en cola, 0 sin resolver, 13.0 min
+[07:44:14]     búsqueda: 2163 nodos, 803 en cola, 0 sin resolver, 14.0 min
+[07:45:15]     búsqueda: 2274 nodos, 865 en cola, 0 sin resolver, 15.0 min
+[07:46:15]     búsqueda: 2391 nodos, 903 en cola, 0 sin resolver, 16.0 min
+[07:47:15]     búsqueda: 2551 nodos, 939 en cola, 0 sin resolver, 17.0 min
+[07:48:15]     búsqueda: 2640 nodos, 968 en cola, 0 sin resolver, 18.1 min
+[07:49:16]     búsqueda: 2719 nodos, 1002 en cola, 0 sin resolver, 19.1 min
+[07:50:16]     búsqueda: 2819 nodos, 1023 en cola, 0 sin resolver, 20.1 min
+[07:51:16]     búsqueda: 2905 nodos, 1079 en cola, 0 sin resolver, 21.1 min
+[07:52:17]     búsqueda: 3009 nodos, 1122 en cola, 0 sin resolver, 22.1 min
+[07:53:17]     búsqueda: 3130 nodos, 1151 en cola, 0 sin resolver, 23.1 min
+[07:54:17]     búsqueda: 3281 nodos, 1156 en cola, 0 sin resolver, 24.1 min
+[07:55:17]     búsqueda: 3457 nodos, 1154 en cola, 0 sin resolver, 25.1 min
+[07:56:18]     búsqueda: 3589 nodos, 1170 en cola, 0 sin resolver, 26.1 min
+[07:57:18]     búsqueda: 3689 nodos, 1220 en cola, 0 sin resolver, 27.1 min
+[07:58:18]     búsqueda: 3773 nodos, 1241 en cola, 0 sin resolver, 28.1 min
+[07:59:18]     búsqueda: 3885 nodos, 1276 en cola, 0 sin resolver, 29.1 min
+[08:00:19]     búsqueda: 3980 nodos, 1327 en cola, 0 sin resolver, 30.1 min
+[08:01:19]     búsqueda: 4076 nodos, 1339 en cola, 0 sin resolver, 31.1 min
+[08:02:19]     búsqueda: 4148 nodos, 1374 en cola, 0 sin resolver, 32.1 min
+[08:03:20]     búsqueda: 4237 nodos, 1413 en cola, 0 sin resolver, 33.1 min
+[08:04:20]     búsqueda: 4373 nodos, 1483 en cola, 0 sin resolver, 34.1 min
+[08:05:20]     búsqueda: 4509 nodos, 1495 en cola, 0 sin resolver, 35.1 min
+[08:06:20]     búsqueda: 4772 nodos, 1505 en cola, 0 sin resolver, 36.1 min
+[08:07:21]     búsqueda: 4972 nodos, 1578 en cola, 0 sin resolver, 37.1 min
+[08:08:21]     búsqueda: 5233 nodos, 1604 en cola, 0 sin resolver, 38.2 min
+[08:09:21]     búsqueda: 5373 nodos, 1668 en cola, 0 sin resolver, 39.2 min
+[08:10:21]     búsqueda: 5544 nodos, 1688 en cola, 0 sin resolver, 40.2 min
+[08:11:21]     búsqueda: 5774 nodos, 1803 en cola, 0 sin resolver, 41.2 min
+[08:12:22]     búsqueda: 6121 nodos, 1855 en cola, 0 sin resolver, 42.2 min
+[08:13:22]     búsqueda: 6398 nodos, 1896 en cola, 0 sin resolver, 43.2 min
+[08:14:22]     búsqueda: 6745 nodos, 1885 en cola, 0 sin resolver, 44.2 min
+[08:15:22]     búsqueda: 6978 nodos, 1807 en cola, 0 sin resolver, 45.2 min
+[08:16:22]     búsqueda: 7233 nodos, 1855 en cola, 0 sin resolver, 46.2 min
+[08:17:22]     búsqueda: 7494 nodos, 1896 en cola, 0 sin resolver, 47.2 min
+[08:18:22]     búsqueda: 7784 nodos, 1994 en cola, 0 sin resolver, 48.2 min
+[08:19:23]     búsqueda: 8164 nodos, 1976 en cola, 0 sin resolver, 49.2 min
+[08:20:23]     búsqueda: 8478 nodos, 1862 en cola, 0 sin resolver, 50.2 min
+[08:21:23]     búsqueda: 8699 nodos, 1867 en cola, 0 sin resolver, 51.2 min
+[08:22:23]     búsqueda: 8947 nodos, 1871 en cola, 0 sin resolver, 52.2 min
+[08:23:24]     búsqueda: 9219 nodos, 1919 en cola, 0 sin resolver, 53.2 min
+[08:24:24]     búsqueda: 9496 nodos, 2000 en cola, 0 sin resolver, 54.2 min
+[08:25:24]     búsqueda: 9879 nodos, 2036 en cola, 0 sin resolver, 55.2 min
+[08:26:24]     búsqueda: 10237 nodos, 2012 en cola, 0 sin resolver, 56.2 min
+[08:27:24]     búsqueda: 10477 nodos, 1976 en cola, 0 sin resolver, 57.2 min
+[08:28:24]     búsqueda: 10770 nodos, 2028 en cola, 0 sin resolver, 58.2 min
+[08:29:24]     búsqueda: 11099 nodos, 2025 en cola, 0 sin resolver, 59.2 min
+[08:30:24]     búsqueda: 11428 nodos, 2072 en cola, 0 sin resolver, 60.2 min
+[08:31:24]     búsqueda: 11800 nodos, 2080 en cola, 0 sin resolver, 61.2 min
+[08:32:25]     búsqueda: 12182 nodos, 1994 en cola, 0 sin resolver, 62.2 min
+[08:33:25]     búsqueda: 12413 nodos, 1979 en cola, 0 sin resolver, 63.2 min
+[08:34:25]     búsqueda: 12695 nodos, 1957 en cola, 0 sin resolver, 64.2 min
+[08:35:25]     búsqueda: 13020 nodos, 1936 en cola, 0 sin resolver, 65.2 min
+[08:36:26]     búsqueda: 13388 nodos, 1931 en cola, 0 sin resolver, 66.2 min
+[08:37:26]     búsqueda: 13714 nodos, 1940 en cola, 0 sin resolver, 67.2 min
+[08:38:26]     búsqueda: 14109 nodos, 1853 en cola, 0 sin resolver, 68.2 min
+[08:39:26]     búsqueda: 14331 nodos, 1859 en cola, 0 sin resolver, 69.2 min
+[08:40:26]     búsqueda: 14565 nodos, 1869 en cola, 0 sin resolver, 70.2 min
+[08:41:26]     búsqueda: 14884 nodos, 1810 en cola, 0 sin resolver, 71.2 min
+[08:42:26]     búsqueda: 15242 nodos, 1773 en cola, 0 sin resolver, 72.2 min
+[08:43:26]     búsqueda: 15540 nodos, 1761 en cola, 0 sin resolver, 73.2 min
+[08:44:26]     búsqueda: 15896 nodos, 1723 en cola, 0 sin resolver, 74.2 min
+[08:45:26]     búsqueda: 16160 nodos, 1689 en cola, 0 sin resolver, 75.2 min
+[08:46:26]     búsqueda: 16422 nodos, 1689 en cola, 0 sin resolver, 76.2 min
+[08:47:27]     búsqueda: 16747 nodos, 1560 en cola, 0 sin resolver, 77.2 min
+[08:48:27]     búsqueda: 17113 nodos, 1462 en cola, 0 sin resolver, 78.2 min
+[08:49:27]     búsqueda: 17434 nodos, 1463 en cola, 0 sin resolver, 79.2 min
+[08:50:27]     búsqueda: 17754 nodos, 1443 en cola, 0 sin resolver, 80.2 min
+[08:51:27]     búsqueda: 18008 nodos, 1423 en cola, 0 sin resolver, 81.2 min
+[08:52:27]     búsqueda: 18303 nodos, 1323 en cola, 0 sin resolver, 82.3 min
+[08:53:27]     búsqueda: 18656 nodos, 1182 en cola, 0 sin resolver, 83.3 min
+[08:54:27]     búsqueda: 18996 nodos, 1174 en cola, 0 sin resolver, 84.3 min
+[08:55:28]     búsqueda: 19285 nodos, 1135 en cola, 0 sin resolver, 85.3 min
+[08:56:28]     búsqueda: 19544 nodos, 1153 en cola, 0 sin resolver, 86.3 min
+[08:57:28]     búsqueda: 19849 nodos, 1024 en cola, 0 sin resolver, 87.3 min
+[08:58:28]     búsqueda: 20178 nodos, 1030 en cola, 0 sin resolver, 88.3 min
+[08:59:28]     búsqueda: 20448 nodos, 976 en cola, 0 sin resolver, 89.3 min
+[09:00:13]   búsqueda: 20649 nodos, 9972 hojas, 0 sin resolver, 945 en cola, parada: tope de tiempo, 5400.2 s
+[09:00:13]   candidatos: 0 al banco, 0 rot y 0 vrot al menú; vuelta en 5981 s
+[09:00:13] [2026-12-16 09:00:13] vuelta 10: PARADA INCOMPLETA: búsqueda cortada por tope de tiempo sin nodos sin resolver
+[09:00:13] === VUELTA 11 (área objetivo 0.2567) ===
+[09:00:43] inicio bucle 3: banco 982, vuelta 10, área objetivo 0.2567, cota de Gu 0.257574723013
+[09:00:43] === VUELTA 11 (área objetivo 0.2567) ===
+[09:08:23]   área fija 0.2567: holgura +0.001996, normales [-172.456, -90.0, 46.403, 55.911], h [0.494008, 0.493579]
+[09:08:40]   sub 0: área 0.256700, holgura +0.001996, banco 982, adversario 0 arcos (peor +0.000000), 477 s
+[09:08:40]   K racional: T ['-28076/1851', '-1', '856/1997', '337/635'], H ['0', '0', '98801/200000', '493577/1000000'], área 0.256700469
+[09:08:45]   menú: 4984 colocaciones (rot extra 17), etiquetas kR 54 kL 54
+[09:09:45]     búsqueda: 588 nodos, 178 en cola, 0 sin resolver, 1.0 min
+[09:10:46]     búsqueda: 912 nodos, 281 en cola, 0 sin resolver, 2.0 min
+[09:11:46]     búsqueda: 1199 nodos, 404 en cola, 0 sin resolver, 3.0 min
+[09:12:46]     búsqueda: 1493 nodos, 505 en cola, 0 sin resolver, 4.0 min
+[09:13:46]     búsqueda: 1773 nodos, 664 en cola, 0 sin resolver, 5.0 min
+[09:14:47]     búsqueda: 2034 nodos, 744 en cola, 0 sin resolver, 6.0 min
+[09:15:47]     búsqueda: 2271 nodos, 853 en cola, 0 sin resolver, 7.0 min
+[09:16:47]     búsqueda: 2537 nodos, 931 en cola, 0 sin resolver, 8.0 min
+[09:17:47]     búsqueda: 2725 nodos, 995 en cola, 0 sin resolver, 9.0 min
+[09:18:47]     búsqueda: 2909 nodos, 1085 en cola, 0 sin resolver, 10.0 min
+[09:19:48]     búsqueda: 3156 nodos, 1146 en cola, 0 sin resolver, 11.0 min
+[09:20:48]     búsqueda: 3440 nodos, 1168 en cola, 0 sin resolver, 12.0 min
+[09:21:48]     búsqueda: 3690 nodos, 1226 en cola, 0 sin resolver, 13.0 min
+[09:22:49]     búsqueda: 3875 nodos, 1283 en cola, 0 sin resolver, 14.1 min
+[09:23:49]     búsqueda: 4069 nodos, 1359 en cola, 0 sin resolver, 15.1 min
+[09:24:49]     búsqueda: 4255 nodos, 1465 en cola, 0 sin resolver, 16.1 min
+[09:25:49]     búsqueda: 4604 nodos, 1498 en cola, 0 sin resolver, 17.1 min
+[09:26:49]     búsqueda: 4882 nodos, 1524 en cola, 0 sin resolver, 18.1 min
+[09:27:50]     búsqueda: 5053 nodos, 1556 en cola, 0 sin resolver, 19.1 min
+[09:28:50]     búsqueda: 5226 nodos, 1595 en cola, 0 sin resolver, 20.1 min
+[09:29:50]     búsqueda: 5440 nodos, 1681 en cola, 0 sin resolver, 21.1 min
+[09:30:51]     búsqueda: 5650 nodos, 1758 en cola, 0 sin resolver, 22.1 min
+[09:31:51]     búsqueda: 5935 nodos, 1842 en cola, 0 sin resolver, 23.1 min
+[09:32:51]     búsqueda: 6277 nodos, 1876 en cola, 0 sin resolver, 24.1 min
+[09:33:51]     búsqueda: 6512 nodos, 1747 en cola, 0 sin resolver, 25.1 min
+[09:34:51]     búsqueda: 6678 nodos, 1783 en cola, 0 sin resolver, 26.1 min
+[09:35:51]     búsqueda: 6944 nodos, 1787 en cola, 0 sin resolver, 27.1 min
+[09:36:52]     búsqueda: 7180 nodos, 1835 en cola, 0 sin resolver, 28.1 min
+[09:37:52]     búsqueda: 7382 nodos, 1899 en cola, 0 sin resolver, 29.1 min
+[09:38:52]     búsqueda: 7623 nodos, 1926 en cola, 0 sin resolver, 30.1 min
+[09:39:52]     búsqueda: 8051 nodos, 1948 en cola, 0 sin resolver, 31.1 min
+[09:40:53]     búsqueda: 8319 nodos, 1948 en cola, 0 sin resolver, 32.1 min
+[09:41:53]     búsqueda: 8570 nodos, 1933 en cola, 0 sin resolver, 33.1 min
+[09:42:53]     búsqueda: 8893 nodos, 1800 en cola, 0 sin resolver, 34.1 min
+[09:43:53]     búsqueda: 9152 nodos, 1891 en cola, 0 sin resolver, 35.1 min
+[09:44:54]     búsqueda: 9526 nodos, 1967 en cola, 0 sin resolver, 36.1 min
+[09:45:54]     búsqueda: 10010 nodos, 1932 en cola, 0 sin resolver, 37.1 min
+[09:46:54]     búsqueda: 10340 nodos, 1976 en cola, 0 sin resolver, 38.1 min
+[09:47:54]     búsqueda: 10650 nodos, 1920 en cola, 0 sin resolver, 39.1 min
+[09:50:02] inicio bucle 3: banco 982, vuelta 10, área objetivo 0.2567, cota de Gu 0.257574723013
+[09:50:02] === VUELTA 11 (área objetivo 0.2567) ===
+[09:57:02]   área fija 0.2567: holgura +0.001996, normales [-172.456, -90.0, 46.403, 55.911], h [0.494008, 0.493579]
+[09:57:21]   sub 0: área 0.256700, holgura +0.001996, banco 982, adversario 0 arcos (peor +0.000000), 440 s
+[09:57:21]   K racional: T ['-28076/1851', '-1', '856/1997', '337/635'], H ['0', '0', '98801/200000', '493577/1000000'], área 0.256700469
+[09:57:26]   menú: 4984 colocaciones (rot extra 17), etiquetas kR 54 kL 54
+[09:58:26]     búsqueda: 619 nodos, 171 en cola, 0 sin resolver, 1.0 min
+[09:59:26]     búsqueda: 987 nodos, 307 en cola, 0 sin resolver, 2.0 min
+[10:00:27]     búsqueda: 1340 nodos, 453 en cola, 0 sin resolver, 3.0 min
+[10:01:27]     búsqueda: 1649 nodos, 599 en cola, 0 sin resolver, 4.0 min
+[10:02:27]     búsqueda: 1983 nodos, 723 en cola, 0 sin resolver, 5.0 min
+[10:03:27]     búsqueda: 2261 nodos, 833 en cola, 0 sin resolver, 6.0 min
+[10:04:27]     búsqueda: 2581 nodos, 949 en cola, 0 sin resolver, 7.0 min
+[10:05:28]     búsqueda: 2820 nodos, 1028 en cola, 0 sin resolver, 8.0 min
+[10:06:28]     búsqueda: 3081 nodos, 1099 en cola, 0 sin resolver, 9.0 min
+[10:07:28]     búsqueda: 3370 nodos, 1166 en cola, 0 sin resolver, 10.0 min
+[10:08:28]     búsqueda: 3667 nodos, 1213 en cola, 0 sin resolver, 11.0 min
+[10:09:28]     búsqueda: 3910 nodos, 1303 en cola, 0 sin resolver, 12.0 min
+[10:10:28]     búsqueda: 4136 nodos, 1396 en cola, 0 sin resolver, 13.0 min
+[10:11:28]     búsqueda: 4419 nodos, 1504 en cola, 0 sin resolver, 14.0 min
+[10:12:29]     búsqueda: 4780 nodos, 1512 en cola, 0 sin resolver, 15.0 min
+[10:13:29]     búsqueda: 5014 nodos, 1618 en cola, 0 sin resolver, 16.0 min
+[10:14:29]     búsqueda: 5284 nodos, 1632 en cola, 0 sin resolver, 17.0 min
+[10:15:29]     búsqueda: 5500 nodos, 1723 en cola, 0 sin resolver, 18.1 min
+[10:16:30]     búsqueda: 5824 nodos, 1803 en cola, 0 sin resolver, 19.1 min
+[10:17:30]     búsqueda: 6187 nodos, 1850 en cola, 0 sin resolver, 20.1 min
+[10:18:30]     búsqueda: 6489 nodos, 1898 en cola, 0 sin resolver, 21.1 min
+[10:19:30]     búsqueda: 6829 nodos, 1803 en cola, 0 sin resolver, 22.1 min
+[10:20:30]     búsqueda: 7024 nodos, 1787 en cola, 0 sin resolver, 23.1 min
+[10:21:30]     búsqueda: 7285 nodos, 1892 en cola, 0 sin resolver, 24.1 min
+[10:22:31]     búsqueda: 7652 nodos, 1971 en cola, 0 sin resolver, 25.1 min
+[10:23:31]     búsqueda: 8017 nodos, 1952 en cola, 0 sin resolver, 26.1 min
+[10:24:31]     búsqueda: 8327 nodos, 1940 en cola, 0 sin resolver, 27.1 min
+[10:25:31]     búsqueda: 8631 nodos, 1816 en cola, 0 sin resolver, 28.1 min
+[10:26:32]     búsqueda: 8883 nodos, 1822 en cola, 0 sin resolver, 29.1 min
+[10:27:32]     búsqueda: 9131 nodos, 1880 en cola, 0 sin resolver, 30.1 min
+[10:28:32]     búsqueda: 9527 nodos, 1943 en cola, 0 sin resolver, 31.1 min
+[10:29:32]     búsqueda: 9882 nodos, 1970 en cola, 0 sin resolver, 32.1 min
+[10:30:32]     búsqueda: 10239 nodos, 1935 en cola, 0 sin resolver, 33.1 min
+[10:31:32]     búsqueda: 10447 nodos, 1915 en cola, 0 sin resolver, 34.1 min
+[10:32:32]     búsqueda: 10751 nodos, 1959 en cola, 0 sin resolver, 35.1 min
+[10:33:34]     búsqueda: 11019 nodos, 2021 en cola, 0 sin resolver, 36.1 min
+[10:34:34]     búsqueda: 11409 nodos, 2028 en cola, 0 sin resolver, 37.1 min
+[10:35:34]     búsqueda: 11738 nodos, 1973 en cola, 0 sin resolver, 38.1 min
+[10:36:34]     búsqueda: 12106 nodos, 1911 en cola, 0 sin resolver, 39.1 min
+[10:37:36]     búsqueda: 12337 nodos, 1905 en cola, 0 sin resolver, 40.2 min
+[10:38:36]     búsqueda: 12638 nodos, 1888 en cola, 0 sin resolver, 41.2 min
+[10:39:36]     búsqueda: 12945 nodos, 1897 en cola, 0 sin resolver, 42.2 min
+[10:40:36]     búsqueda: 13312 nodos, 1938 en cola, 0 sin resolver, 43.2 min
+[10:41:38]     búsqueda: 13682 nodos, 1865 en cola, 0 sin resolver, 44.2 min
+[10:42:38]     búsqueda: 14042 nodos, 1754 en cola, 0 sin resolver, 45.2 min
+[10:43:39]     búsqueda: 14260 nodos, 1800 en cola, 0 sin resolver, 46.2 min
+[10:44:40]     búsqueda: 14573 nodos, 1770 en cola, 0 sin resolver, 47.2 min
+[10:45:41]     búsqueda: 14871 nodos, 1774 en cola, 0 sin resolver, 48.2 min
+[10:46:41]     búsqueda: 15236 nodos, 1785 en cola, 0 sin resolver, 49.2 min
+[10:47:41]     búsqueda: 15565 nodos, 1682 en cola, 0 sin resolver, 50.3 min
+[10:48:42]     búsqueda: 15869 nodos, 1625 en cola, 0 sin resolver, 51.3 min
+[10:49:45]     búsqueda: 16138 nodos, 1609 en cola, 0 sin resolver, 52.3 min
+[10:50:45]     búsqueda: 16428 nodos, 1532 en cola, 0 sin resolver, 53.3 min
+[10:51:45]     búsqueda: 16727 nodos, 1511 en cola, 0 sin resolver, 54.3 min
+[10:52:45]     búsqueda: 17095 nodos, 1463 en cola, 0 sin resolver, 55.3 min
+[10:53:48]     búsqueda: 17431 nodos, 1371 en cola, 0 sin resolver, 56.4 min
+[10:54:48]     búsqueda: 17670 nodos, 1364 en cola, 0 sin resolver, 57.4 min
+[10:55:48]     búsqueda: 17985 nodos, 1283 en cola, 0 sin resolver, 58.4 min
+[10:56:48]     búsqueda: 18327 nodos, 1233 en cola, 0 sin resolver, 59.4 min
+[10:57:51]     búsqueda: 18693 nodos, 1143 en cola, 0 sin resolver, 60.4 min
+[10:58:51]     búsqueda: 18997 nodos, 1131 en cola, 0 sin resolver, 61.4 min
+[10:59:51]     búsqueda: 19302 nodos, 1044 en cola, 0 sin resolver, 62.4 min
+[11:00:52]     búsqueda: 19628 nodos, 973 en cola, 0 sin resolver, 63.4 min
+[11:01:55]     búsqueda: 19963 nodos, 944 en cola, 0 sin resolver, 64.5 min
+[11:02:55]     búsqueda: 20243 nodos, 910 en cola, 0 sin resolver, 65.5 min
+[11:03:55]     búsqueda: 20536 nodos, 848 en cola, 0 sin resolver, 66.5 min
+[11:04:55]     búsqueda: 20865 nodos, 832 en cola, 0 sin resolver, 67.5 min
+[11:05:59]     búsqueda: 21107 nodos, 800 en cola, 0 sin resolver, 68.6 min
+[11:07:00]     búsqueda: 21362 nodos, 748 en cola, 0 sin resolver, 69.6 min
+[11:08:00]     búsqueda: 21674 nodos, 739 en cola, 0 sin resolver, 70.6 min
+[11:09:00]     búsqueda: 21908 nodos, 688 en cola, 0 sin resolver, 71.6 min
+[11:10:04]     búsqueda: 22161 nodos, 658 en cola, 0 sin resolver, 72.6 min
+[11:11:05]     búsqueda: 22484 nodos, 633 en cola, 0 sin resolver, 73.6 min
+[11:12:05]     búsqueda: 22797 nodos, 573 en cola, 0 sin resolver, 74.6 min
+[11:13:05]     búsqueda: 23153 nodos, 575 en cola, 0 sin resolver, 75.6 min
+[11:14:10]     búsqueda: 23484 nodos, 470 en cola, 0 sin resolver, 76.7 min
+[11:15:10]     búsqueda: 23819 nodos, 476 en cola, 0 sin resolver, 77.7 min
+[11:16:10]     búsqueda: 24193 nodos, 473 en cola, 0 sin resolver, 78.7 min
+[11:17:10]     búsqueda: 24551 nodos, 440 en cola, 0 sin resolver, 79.7 min
+[11:18:17]     búsqueda: 24917 nodos, 443 en cola, 0 sin resolver, 80.8 min
+[11:19:17]     búsqueda: 25298 nodos, 411 en cola, 0 sin resolver, 81.8 min
+[11:20:17]     búsqueda: 25661 nodos, 383 en cola, 0 sin resolver, 82.8 min
+[11:21:17]     búsqueda: 26025 nodos, 315 en cola, 0 sin resolver, 83.8 min
+[11:22:23]     búsqueda: 26384 nodos, 283 en cola, 0 sin resolver, 85.0 min
+[11:23:24]     búsqueda: 26762 nodos, 248 en cola, 0 sin resolver, 86.0 min
+[11:24:24]     búsqueda: 27152 nodos, 187 en cola, 0 sin resolver, 87.0 min
+[11:25:24]     búsqueda: 27523 nodos, 65 en cola, 0 sin resolver, 88.0 min
+[11:25:47]   búsqueda: 27672 nodos, 13982 hojas, 0 sin resolver, 0 en cola, parada: None, 5301.2 s
+[11:25:47]   *** CIERRA: área 0.256700469 < Gu 0.257574723 ***
+[11:25:47] [2026-12-16 11:25:47] vuelta 11: PARADA CIERRE: área exacta 317782408562042256759696368212683994370699/1237950246312769767926301266911000000000000 = 0.256700468786
+[11:26:10]   certificado escrito en /home/claude/moser/cota_alta/bucle3/certificado_v11
+[11:28:27]   verificación: VÁLIDO: CERTIFICADO VÁLIDO: 13982 hojas, 4984 colocaciones todas sin reflexión, etiquetas kR 54 kL 54
+[11:28:27]   apretar: nuevo área objetivo 0.2564
+[11:28:27] === VUELTA 12 (área objetivo 0.2564) ===
+[11:35:52] inicio bucle 3: banco 982, vuelta 11, área objetivo 0.2564, cota de Gu 0.257574723013
+[11:35:52] === VUELTA 12 (área objetivo 0.2564) ===
+[11:44:43]   área fija 0.2564: holgura +0.001708, normales [-172.454, -90.0, 46.396, 55.912], h [0.493737, 0.49329]
+[11:45:01]   sub 0: área 0.256400, holgura +0.001708, banco 982, adversario 0 arcos (peor +0.000000), 549 s
+[11:45:01]   K racional: T ['-22094/1457', '-1', '3/7', '907/1709'], H ['0', '0', '98747/200000', '61661/125000'], área 0.256400379
+[11:45:07]   menú: 4984 colocaciones (rot extra 17), etiquetas kR 54 kL 54
+[11:46:07]     búsqueda: 581 nodos, 206 en cola, 0 sin resolver, 1.0 min
+[11:47:07]     búsqueda: 999 nodos, 326 en cola, 0 sin resolver, 2.0 min
+[11:48:07]     búsqueda: 1344 nodos, 439 en cola, 0 sin resolver, 3.0 min
+[11:49:07]     búsqueda: 1616 nodos, 579 en cola, 0 sin resolver, 4.0 min
+[11:50:07]     búsqueda: 1937 nodos, 682 en cola, 0 sin resolver, 5.0 min
+[11:51:07]     búsqueda: 2211 nodos, 800 en cola, 0 sin resolver, 6.0 min
+[11:52:08]     búsqueda: 2497 nodos, 942 en cola, 0 sin resolver, 7.0 min
+[11:53:08]     búsqueda: 2734 nodos, 1020 en cola, 0 sin resolver, 8.0 min
+[11:54:08]     búsqueda: 3042 nodos, 1111 en cola, 0 sin resolver, 9.0 min
+[11:55:08]     búsqueda: 3306 nodos, 1221 en cola, 0 sin resolver, 10.0 min
+[11:56:08]     búsqueda: 3605 nodos, 1287 en cola, 0 sin resolver, 11.0 min
+[11:57:09]     búsqueda: 3853 nodos, 1365 en cola, 0 sin resolver, 12.0 min
+[11:58:09]     búsqueda: 4097 nodos, 1467 en cola, 0 sin resolver, 13.0 min
+[11:59:09]     búsqueda: 4354 nodos, 1559 en cola, 0 sin resolver, 14.0 min
+[12:00:09]     búsqueda: 4673 nodos, 1588 en cola, 0 sin resolver, 15.0 min
+[12:01:09]     búsqueda: 4936 nodos, 1598 en cola, 0 sin resolver, 16.0 min
+[12:02:09]     búsqueda: 5090 nodos, 1662 en cola, 0 sin resolver, 17.0 min
+[12:03:10]     búsqueda: 5320 nodos, 1718 en cola, 0 sin resolver, 18.1 min
+[12:04:10]     búsqueda: 5546 nodos, 1845 en cola, 0 sin resolver, 19.1 min
+[12:05:10]     búsqueda: 5773 nodos, 1892 en cola, 0 sin resolver, 20.1 min
+[12:06:10]     búsqueda: 6079 nodos, 1965 en cola, 0 sin resolver, 21.1 min
+[12:07:10]     búsqueda: 6377 nodos, 2006 en cola, 2 sin resolver, 22.1 min
+[12:08:10]     búsqueda: 6615 nodos, 1874 en cola, 2 sin resolver, 23.1 min
+[12:09:11]     búsqueda: 6817 nodos, 1912 en cola, 2 sin resolver, 24.1 min
+[12:10:11]     búsqueda: 7064 nodos, 1981 en cola, 2 sin resolver, 25.1 min
+[12:11:11]     búsqueda: 7332 nodos, 2001 en cola, 2 sin resolver, 26.1 min
+[12:12:11]     búsqueda: 7608 nodos, 2075 en cola, 2 sin resolver, 27.1 min
+[12:13:12]     búsqueda: 7895 nodos, 2105 en cola, 2 sin resolver, 28.1 min
+[12:14:12]     búsqueda: 8257 nodos, 2110 en cola, 4 sin resolver, 29.1 min
+[12:15:12]     búsqueda: 8515 nodos, 2140 en cola, 4 sin resolver, 30.1 min
+[12:16:13]     búsqueda: 8794 nodos, 2164 en cola, 4 sin resolver, 31.1 min
+[12:17:14]     búsqueda: 9070 nodos, 2172 en cola, 4 sin resolver, 32.1 min
+[12:18:14]     búsqueda: 9365 nodos, 2077 en cola, 4 sin resolver, 33.1 min
+[12:19:14]     búsqueda: 9725 nodos, 2163 en cola, 4 sin resolver, 34.1 min
+[12:20:14]     búsqueda: 10095 nodos, 2267 en cola, 4 sin resolver, 35.1 min
+[12:21:15]     búsqueda: 10463 nodos, 2245 en cola, 7 sin resolver, 36.1 min
+[12:22:15]     búsqueda: 10791 nodos, 2292 en cola, 7 sin resolver, 37.1 min
+[12:23:16]     búsqueda: 11041 nodos, 2324 en cola, 7 sin resolver, 38.2 min
+[12:24:16]     búsqueda: 11310 nodos, 2293 en cola, 7 sin resolver, 39.2 min
+[12:25:17]     búsqueda: 11611 nodos, 2393 en cola, 7 sin resolver, 40.2 min
+[12:26:17]     búsqueda: 11984 nodos, 2392 en cola, 7 sin resolver, 41.2 min
+[12:27:17]     búsqueda: 12383 nodos, 2444 en cola, 7 sin resolver, 42.2 min
+[12:28:17]     búsqueda: 12741 nodos, 2410 en cola, 10 sin resolver, 43.2 min
+[12:29:18]     búsqueda: 13074 nodos, 2362 en cola, 10 sin resolver, 44.2 min
+[12:30:19]     búsqueda: 13317 nodos, 2400 en cola, 10 sin resolver, 45.2 min
+[12:31:19]     búsqueda: 13576 nodos, 2397 en cola, 10 sin resolver, 46.2 min
+[12:32:19]     búsqueda: 13882 nodos, 2393 en cola, 10 sin resolver, 47.2 min
+[12:33:21]     búsqueda: 14271 nodos, 2344 en cola, 17 sin resolver, 48.2 min
+[12:34:21]     búsqueda: 14674 nodos, 2341 en cola, 23 sin resolver, 49.2 min
+[12:35:21]     búsqueda: 15076 nodos, 2324 en cola, 25 sin resolver, 50.2 min
+[12:36:21]     búsqueda: 15393 nodos, 2309 en cola, 25 sin resolver, 51.2 min
+[12:37:23]     búsqueda: 15667 nodos, 2301 en cola, 25 sin resolver, 52.3 min
+[12:38:23]     búsqueda: 15881 nodos, 2359 en cola, 25 sin resolver, 53.3 min
+[12:39:24]     búsqueda: 16189 nodos, 2373 en cola, 25 sin resolver, 54.3 min
+[12:40:24]     búsqueda: 16531 nodos, 2355 en cola, 32 sin resolver, 55.3 min
+[12:41:27]     búsqueda: 16890 nodos, 2271 en cola, 54 sin resolver, 56.3 min
+[12:42:27]     búsqueda: 17236 nodos, 2222 en cola, 76 sin resolver, 57.3 min
+[12:43:27]     búsqueda: 17567 nodos, 2145 en cola, 76 sin resolver, 58.3 min
+[12:44:27]     búsqueda: 17887 nodos, 2024 en cola, 76 sin resolver, 59.3 min
+[12:45:30]     búsqueda: 18127 nodos, 2036 en cola, 76 sin resolver, 60.4 min
+[12:46:30]     búsqueda: 18423 nodos, 2023 en cola, 76 sin resolver, 61.4 min
+[12:47:30]     búsqueda: 18784 nodos, 1964 en cola, 90 sin resolver, 62.4 min
+[12:48:27]   búsqueda: 19154 nodos, 8648 hojas, 120 sin resolver, 1888 en cola, parada: tope de nodos sin resolver, 3799.8 s
+[12:48:31]   candidatos: 0 al banco, 4 rot y 17 vrot al menú; vuelta en 4359 s
+[12:48:31] === VUELTA 13 (área objetivo 0.2564) ===
+[12:58:57]   área fija 0.2564: holgura +0.001708, normales [-172.454, -90.0, 46.396, 55.912], h [0.493735, 0.493289]
+[12:59:18]   sub 0: área 0.256400, holgura +0.001708, banco 982, adversario 0 arcos (peor +0.000000), 647 s
+[12:59:18]   K racional: T ['-19818/1307', '-1', '3/7', '596/1123'], H ['0', '0', '493733/1000000', '493287/1000000'], área 0.256400564
+[12:59:23]   menú: 5005 colocaciones (rot extra 21), etiquetas kR 62 kL 62
+[13:00:23]     búsqueda: 482 nodos, 153 en cola, 0 sin resolver, 1.0 min
+[13:01:24]     búsqueda: 852 nodos, 261 en cola, 0 sin resolver, 2.0 min
+[13:02:24]     búsqueda: 1120 nodos, 356 en cola, 0 sin resolver, 3.0 min
+[13:03:24]     búsqueda: 1333 nodos, 471 en cola, 1 sin resolver, 4.0 min
+[13:04:24]     búsqueda: 1579 nodos, 553 en cola, 1 sin resolver, 5.0 min
+[13:05:24]     búsqueda: 1757 nodos, 680 en cola, 1 sin resolver, 6.0 min
+[13:06:24]     búsqueda: 1985 nodos, 769 en cola, 2 sin resolver, 7.0 min
+[13:07:24]     búsqueda: 2163 nodos, 851 en cola, 3 sin resolver, 8.0 min
+[13:08:25]     búsqueda: 2347 nodos, 923 en cola, 5 sin resolver, 9.0 min
+[13:09:25]     búsqueda: 2553 nodos, 1046 en cola, 7 sin resolver, 10.0 min
+[13:10:25]     búsqueda: 2801 nodos, 1112 en cola, 8 sin resolver, 11.0 min
+[13:11:25]     búsqueda: 2960 nodos, 1181 en cola, 8 sin resolver, 12.0 min
+[13:12:25]     búsqueda: 3088 nodos, 1236 en cola, 8 sin resolver, 13.0 min
+[13:13:25]     búsqueda: 3250 nodos, 1328 en cola, 8 sin resolver, 14.0 min
+[13:14:25]     búsqueda: 3437 nodos, 1412 en cola, 8 sin resolver, 15.0 min
+[13:15:26]     búsqueda: 3648 nodos, 1530 en cola, 10 sin resolver, 16.0 min
+[13:16:26]     búsqueda: 3867 nodos, 1539 en cola, 10 sin resolver, 17.0 min
+[13:17:26]     búsqueda: 4067 nodos, 1571 en cola, 10 sin resolver, 18.0 min
+[13:18:26]     búsqueda: 4198 nodos, 1639 en cola, 10 sin resolver, 19.0 min
+[13:19:26]     búsqueda: 4333 nodos, 1704 en cola, 11 sin resolver, 20.1 min
+[13:20:26]     búsqueda: 4462 nodos, 1757 en cola, 11 sin resolver, 21.1 min
+[13:21:27]     búsqueda: 4618 nodos, 1868 en cola, 11 sin resolver, 22.1 min
+[13:22:27]     búsqueda: 4828 nodos, 1876 en cola, 12 sin resolver, 23.1 min
+[13:23:27]     búsqueda: 5000 nodos, 1956 en cola, 12 sin resolver, 24.1 min
+[13:24:27]     búsqueda: 5254 nodos, 2031 en cola, 12 sin resolver, 25.1 min
+[13:25:28]     búsqueda: 5520 nodos, 2087 en cola, 12 sin resolver, 26.1 min
+[13:26:28]     búsqueda: 5722 nodos, 2119 en cola, 12 sin resolver, 27.1 min
+[13:27:29]     búsqueda: 5830 nodos, 2164 en cola, 12 sin resolver, 28.1 min
+[13:28:29]     búsqueda: 5973 nodos, 2230 en cola, 13 sin resolver, 29.1 min
+[13:29:29]     búsqueda: 6125 nodos, 2279 en cola, 13 sin resolver, 30.1 min
+[13:30:30]     búsqueda: 6271 nodos, 2362 en cola, 13 sin resolver, 31.1 min
+[13:31:31]     búsqueda: 6396 nodos, 2413 en cola, 13 sin resolver, 32.1 min
+[13:32:31]     búsqueda: 6602 nodos, 2477 en cola, 13 sin resolver, 33.1 min
+[13:33:31]     búsqueda: 6834 nodos, 2479 en cola, 13 sin resolver, 34.1 min
+[13:34:31]     búsqueda: 7046 nodos, 2481 en cola, 13 sin resolver, 35.1 min
+[13:35:31]     búsqueda: 7299 nodos, 2537 en cola, 15 sin resolver, 36.1 min
+[13:36:31]     búsqueda: 7608 nodos, 2524 en cola, 15 sin resolver, 37.1 min
+[13:37:31]     búsqueda: 7811 nodos, 2447 en cola, 15 sin resolver, 38.1 min
+[13:38:31]     búsqueda: 7989 nodos, 2439 en cola, 15 sin resolver, 39.1 min
+[13:39:31]     búsqueda: 8174 nodos, 2510 en cola, 15 sin resolver, 40.1 min
+[13:40:32]     búsqueda: 8382 nodos, 2515 en cola, 17 sin resolver, 41.1 min
+[13:41:32]     búsqueda: 8589 nodos, 2534 en cola, 17 sin resolver, 42.1 min
+[13:42:32]     búsqueda: 8722 nodos, 2572 en cola, 17 sin resolver, 43.1 min
+[13:43:33]     búsqueda: 8871 nodos, 2632 en cola, 17 sin resolver, 44.2 min
+[13:44:33]     búsqueda: 9113 nodos, 2638 en cola, 17 sin resolver, 45.2 min
+[13:45:33]     búsqueda: 9346 nodos, 2671 en cola, 18 sin resolver, 46.2 min
+[13:46:33]     búsqueda: 9561 nodos, 2658 en cola, 19 sin resolver, 47.2 min
+[13:47:33]     búsqueda: 9760 nodos, 2749 en cola, 20 sin resolver, 48.2 min
+[13:48:33]     búsqueda: 10069 nodos, 2798 en cola, 20 sin resolver, 49.2 min
+[13:49:34]     búsqueda: 10299 nodos, 2790 en cola, 20 sin resolver, 50.2 min
+[13:50:34]     búsqueda: 10487 nodos, 2798 en cola, 20 sin resolver, 51.2 min
+[13:51:34]     búsqueda: 10680 nodos, 2816 en cola, 22 sin resolver, 52.2 min
+[13:52:34]     búsqueda: 10904 nodos, 2778 en cola, 22 sin resolver, 53.2 min
+[13:53:34]     búsqueda: 11144 nodos, 2722 en cola, 22 sin resolver, 54.2 min
+[13:54:34]     búsqueda: 11320 nodos, 2738 en cola, 22 sin resolver, 55.2 min
+[13:55:36]     búsqueda: 11537 nodos, 2798 en cola, 22 sin resolver, 56.2 min
+[13:56:36]     búsqueda: 11779 nodos, 2804 en cola, 22 sin resolver, 57.2 min
+[13:57:36]     búsqueda: 12037 nodos, 2784 en cola, 22 sin resolver, 58.2 min
+[13:58:36]     búsqueda: 12266 nodos, 2821 en cola, 22 sin resolver, 59.2 min
+[13:59:38]     búsqueda: 12447 nodos, 2886 en cola, 22 sin resolver, 60.2 min
+[14:00:38]     búsqueda: 12733 nodos, 2943 en cola, 23 sin resolver, 61.2 min
+[14:01:38]     búsqueda: 13006 nodos, 2976 en cola, 23 sin resolver, 62.3 min
+[14:02:38]     búsqueda: 13249 nodos, 3032 en cola, 23 sin resolver, 63.3 min
+[14:03:40]     búsqueda: 13482 nodos, 3049 en cola, 27 sin resolver, 64.3 min
+[14:04:40]     búsqueda: 13720 nodos, 3033 en cola, 29 sin resolver, 65.3 min
+[14:05:41]     búsqueda: 13980 nodos, 2909 en cola, 29 sin resolver, 66.3 min
+[14:06:41]     búsqueda: 14221 nodos, 2927 en cola, 31 sin resolver, 67.3 min
+[14:07:43]     búsqueda: 14471 nodos, 2940 en cola, 31 sin resolver, 68.3 min
+[14:08:43]     búsqueda: 14736 nodos, 2889 en cola, 32 sin resolver, 69.3 min
+[14:09:43]     búsqueda: 15015 nodos, 2846 en cola, 32 sin resolver, 70.3 min
+[14:10:43]     búsqueda: 15238 nodos, 2911 en cola, 33 sin resolver, 71.3 min
+[14:11:45]     búsqueda: 15446 nodos, 2951 en cola, 33 sin resolver, 72.4 min
+[14:12:46]     búsqueda: 15751 nodos, 3022 en cola, 33 sin resolver, 73.4 min
+[14:13:46]     búsqueda: 16009 nodos, 3004 en cola, 33 sin resolver, 74.4 min
+[14:14:46]     búsqueda: 16243 nodos, 3005 en cola, 33 sin resolver, 75.4 min
+[14:15:49]     búsqueda: 16452 nodos, 2993 en cola, 34 sin resolver, 76.4 min
+[14:16:49]     búsqueda: 16675 nodos, 2952 en cola, 35 sin resolver, 77.4 min
+[14:17:49]     búsqueda: 16918 nodos, 2870 en cola, 35 sin resolver, 78.4 min
+[14:18:49]     búsqueda: 17162 nodos, 2914 en cola, 37 sin resolver, 79.4 min
+[14:19:53]     búsqueda: 17424 nodos, 2866 en cola, 37 sin resolver, 80.5 min
+[14:20:53]     búsqueda: 17686 nodos, 2798 en cola, 37 sin resolver, 81.5 min
+[14:21:53]     búsqueda: 17978 nodos, 2774 en cola, 38 sin resolver, 82.5 min
+[14:22:53]     búsqueda: 18236 nodos, 2830 en cola, 38 sin resolver, 83.5 min
+[14:23:56]     búsqueda: 18534 nodos, 2857 en cola, 38 sin resolver, 84.6 min
+[14:24:56]     búsqueda: 18808 nodos, 2898 en cola, 38 sin resolver, 85.6 min
+[14:25:57]     búsqueda: 19056 nodos, 2863 en cola, 38 sin resolver, 86.6 min
+[14:26:57]     búsqueda: 19302 nodos, 2880 en cola, 38 sin resolver, 87.6 min
+[14:28:00]     búsqueda: 19530 nodos, 2827 en cola, 39 sin resolver, 88.6 min
+[14:29:00]     búsqueda: 19783 nodos, 2744 en cola, 39 sin resolver, 89.6 min
+[14:30:00]     búsqueda: 20044 nodos, 2789 en cola, 39 sin resolver, 90.6 min
+[14:31:00]     búsqueda: 20291 nodos, 2736 en cola, 39 sin resolver, 91.6 min
+[14:32:05]     búsqueda: 20540 nodos, 2641 en cola, 39 sin resolver, 92.7 min
+[14:33:05]     búsqueda: 20828 nodos, 2551 en cola, 39 sin resolver, 93.7 min
+[14:34:05]     búsqueda: 21091 nodos, 2556 en cola, 39 sin resolver, 94.7 min
+[14:35:05]     búsqueda: 21385 nodos, 2533 en cola, 39 sin resolver, 95.7 min
+[14:36:09]     búsqueda: 21667 nodos, 2573 en cola, 39 sin resolver, 96.8 min
+[14:37:10]     búsqueda: 21912 nodos, 2500 en cola, 39 sin resolver, 97.8 min
+[14:38:10]     búsqueda: 22142 nodos, 2401 en cola, 39 sin resolver, 98.8 min
+[14:39:10]     búsqueda: 22385 nodos, 2319 en cola, 42 sin resolver, 99.8 min
+[14:40:14]     búsqueda: 22625 nodos, 2265 en cola, 43 sin resolver, 100.9 min
+[14:41:15]     búsqueda: 22866 nodos, 2293 en cola, 43 sin resolver, 101.9 min
+[14:42:15]     búsqueda: 23109 nodos, 2256 en cola, 43 sin resolver, 102.9 min
+[14:43:15]     búsqueda: 23363 nodos, 2166 en cola, 43 sin resolver, 103.9 min
+[14:44:20]     búsqueda: 23606 nodos, 2157 en cola, 43 sin resolver, 104.9 min
+[14:45:20]     búsqueda: 23874 nodos, 2123 en cola, 43 sin resolver, 105.9 min
+[14:46:20]     búsqueda: 24169 nodos, 2160 en cola, 43 sin resolver, 106.9 min
+[14:47:20]     búsqueda: 24424 nodos, 2089 en cola, 43 sin resolver, 107.9 min
+[14:48:26]     búsqueda: 24667 nodos, 2043 en cola, 45 sin resolver, 109.0 min
+[14:49:26]     búsqueda: 24900 nodos, 1983 en cola, 45 sin resolver, 110.0 min
+[14:50:26]     búsqueda: 25151 nodos, 1976 en cola, 45 sin resolver, 111.0 min
+[14:51:26]     búsqueda: 25387 nodos, 1926 en cola, 45 sin resolver, 112.1 min
+[14:52:32]     búsqueda: 25642 nodos, 1873 en cola, 45 sin resolver, 113.1 min
+[14:53:32]     búsqueda: 25874 nodos, 1913 en cola, 45 sin resolver, 114.1 min
+[14:54:32]     búsqueda: 26204 nodos, 1883 en cola, 45 sin resolver, 115.1 min
+[14:55:32]     búsqueda: 26487 nodos, 1876 en cola, 45 sin resolver, 116.1 min
+[14:56:39]     búsqueda: 26728 nodos, 1760 en cola, 45 sin resolver, 117.3 min
+[14:57:39]     búsqueda: 26982 nodos, 1687 en cola, 45 sin resolver, 118.3 min
+[14:58:39]     búsqueda: 27218 nodos, 1649 en cola, 45 sin resolver, 119.3 min
+[14:59:39]     búsqueda: 27456 nodos, 1579 en cola, 45 sin resolver, 120.3 min
+[15:00:46]     búsqueda: 27706 nodos, 1555 en cola, 45 sin resolver, 121.4 min
+[15:01:46]     búsqueda: 28002 nodos, 1519 en cola, 45 sin resolver, 122.4 min
+[15:02:46]     búsqueda: 28293 nodos, 1492 en cola, 45 sin resolver, 123.4 min
+[15:03:47]     búsqueda: 28543 nodos, 1405 en cola, 45 sin resolver, 124.4 min
+[15:04:53]     búsqueda: 28771 nodos, 1348 en cola, 45 sin resolver, 125.5 min
+[15:05:53]     búsqueda: 29007 nodos, 1303 en cola, 45 sin resolver, 126.5 min
+[15:06:53]     búsqueda: 29264 nodos, 1280 en cola, 45 sin resolver, 127.5 min
+[15:07:53]     búsqueda: 29579 nodos, 1219 en cola, 45 sin resolver, 128.5 min
+[15:09:01]     búsqueda: 29853 nodos, 1201 en cola, 45 sin resolver, 129.6 min
+[15:10:01]     búsqueda: 30103 nodos, 1082 en cola, 45 sin resolver, 130.6 min
+[15:11:01]     búsqueda: 30359 nodos, 1006 en cola, 45 sin resolver, 131.6 min
+[15:12:01]     búsqueda: 30609 nodos, 990 en cola, 45 sin resolver, 132.6 min
+[15:13:11]     búsqueda: 30927 nodos, 965 en cola, 45 sin resolver, 133.8 min
+[15:14:11]     búsqueda: 31171 nodos, 900 en cola, 45 sin resolver, 134.8 min
+[15:15:11]     búsqueda: 31391 nodos, 846 en cola, 45 sin resolver, 135.8 min
+[15:16:11]     búsqueda: 31657 nodos, 804 en cola, 45 sin resolver, 136.8 min
+[15:17:18]     búsqueda: 31970 nodos, 781 en cola, 45 sin resolver, 137.9 min
+[15:18:18]     búsqueda: 32227 nodos, 694 en cola, 45 sin resolver, 138.9 min
+[15:19:19]     búsqueda: 32509 nodos, 643 en cola, 45 sin resolver, 139.9 min
+[15:20:19]     búsqueda: 32807 nodos, 605 en cola, 45 sin resolver, 140.9 min
+[15:21:27]     búsqueda: 33063 nodos, 495 en cola, 45 sin resolver, 142.1 min
+[15:22:27]     búsqueda: 33360 nodos, 514 en cola, 45 sin resolver, 143.1 min
+[15:23:27]     búsqueda: 33628 nodos, 465 en cola, 45 sin resolver, 144.1 min
+[15:24:27]     búsqueda: 33899 nodos, 448 en cola, 45 sin resolver, 145.1 min
+[15:25:36]     búsqueda: 34168 nodos, 401 en cola, 45 sin resolver, 146.2 min
+[15:26:36]     búsqueda: 34437 nodos, 370 en cola, 45 sin resolver, 147.2 min
+[15:27:36]     búsqueda: 34726 nodos, 359 en cola, 45 sin resolver, 148.2 min
+[15:28:37]     búsqueda: 35012 nodos, 332 en cola, 45 sin resolver, 149.2 min
+[15:35:45] inicio bucle 3: banco 982, vuelta 12, área objetivo 0.2564, cota de Gu 0.257574723013
+[15:35:45] === VUELTA 13 (área objetivo 0.2564) ===
+[15:35:45]   se reanuda la vuelta con la forma guardada (en_curso.json)
+[15:35:45]   K racional: T ['-19818/1307', '-1', '3/7', '596/1123'], H ['0', '0', '493733/1000000', '493287/1000000'], área 0.256400564
+[15:35:50]   menú: 5005 colocaciones (rot extra 21), etiquetas kR 62 kL 62
+[15:35:56]     búsqueda REANUDADA del punto de guardado: 34168 nodos, 402 en cola, 146.1 min
+[15:37:32] inicio bucle 3: banco 982, vuelta 12, área objetivo 0.2564, cota de Gu 0.257574723013
+[15:37:32] === VUELTA 13 (área objetivo 0.2564) ===
+[15:37:32]   se reanuda la vuelta con la forma guardada (en_curso.json)
+[15:37:32]   K racional: T ['-19818/1307', '-1', '3/7', '596/1123'], H ['0', '0', '493733/1000000', '493287/1000000'], área 0.256400564
+[15:37:37]   menú: 5005 colocaciones (rot extra 21), etiquetas kR 62 kL 62
+[15:37:48]     búsqueda REANUDADA del punto de guardado: 34168 nodos, 402 en cola, 146.1 min
+[15:38:37]     búsqueda: 34371 nodos, 394 en cola, 45 sin resolver, 146.9 min
+[15:39:37]     búsqueda: 34632 nodos, 357 en cola, 45 sin resolver, 147.9 min
+[15:40:37]     búsqueda: 34920 nodos, 326 en cola, 45 sin resolver, 148.9 min
+[15:41:37]     búsqueda: 35190 nodos, 306 en cola, 45 sin resolver, 149.9 min
+[15:42:37]     búsqueda: 35462 nodos, 285 en cola, 45 sin resolver, 150.9 min
+[15:43:38]     búsqueda: 35720 nodos, 245 en cola, 45 sin resolver, 151.9 min
+[15:44:38]     búsqueda: 36008 nodos, 228 en cola, 45 sin resolver, 152.9 min
+[15:45:38]     búsqueda: 36293 nodos, 234 en cola, 45 sin resolver, 153.9 min
+[15:46:38]     búsqueda: 36577 nodos, 221 en cola, 45 sin resolver, 154.9 min
+[15:49:44] inicio bucle 3: banco 982, vuelta 12, área objetivo 0.2564, cota de Gu 0.257574723013
+[15:49:44] === VUELTA 13 (área objetivo 0.2564) ===
+[15:49:44]   se reanuda la vuelta con la forma guardada (en_curso.json)
+[15:49:44]   K racional: T ['-19818/1307', '-1', '3/7', '596/1123'], H ['0', '0', '493733/1000000', '493287/1000000'], área 0.256400564
+[15:49:49]   menú: 5005 colocaciones (rot extra 21), etiquetas kR 62 kL 62
+[15:50:03]     búsqueda REANUDADA del punto de guardado: 34168 nodos, 402 en cola, 146.1 min
+[15:50:49]     búsqueda: 34372 nodos, 393 en cola, 45 sin resolver, 146.8 min
+[15:51:49]     búsqueda: 34644 nodos, 357 en cola, 45 sin resolver, 147.8 min
+[15:52:49]     búsqueda: 34913 nodos, 327 en cola, 45 sin resolver, 148.8 min
+[15:53:50]     búsqueda: 35151 nodos, 319 en cola, 45 sin resolver, 149.8 min
+[15:54:50]     búsqueda: 35417 nodos, 296 en cola, 45 sin resolver, 150.8 min
+[15:55:50]     búsqueda: 35674 nodos, 255 en cola, 45 sin resolver, 151.8 min
+[15:56:50]     búsqueda: 35929 nodos, 240 en cola, 45 sin resolver, 152.8 min
+[15:57:50]     búsqueda: 36192 nodos, 245 en cola, 45 sin resolver, 153.8 min
+[15:58:50]     búsqueda: 36455 nodos, 219 en cola, 45 sin resolver, 154.9 min
+[15:59:50]     búsqueda: 36734 nodos, 223 en cola, 45 sin resolver, 155.9 min
+[16:00:50]     búsqueda: 37040 nodos, 145 en cola, 45 sin resolver, 156.9 min
+[16:01:51]     búsqueda: 37338 nodos, 45 en cola, 45 sin resolver, 157.9 min
+[16:02:19]   búsqueda: 37473 nodos, 18948 hojas, 45 sin resolver, 0 en cola, parada: None, 9499.7 s
+[16:02:21]   candidatos: 0 al banco, 3 rot y 18 vrot al menú; vuelta en 757 s
+[16:02:21] === VUELTA 14 (área objetivo 0.2564) ===
+[16:10:44]   área fija 0.2564: holgura +0.001708, normales [-172.454, -90.0, 46.396, 55.912], h [0.493735, 0.493289]
+[16:10:58]   sub 0: área 0.256400, holgura +0.001708, banco 982, adversario 0 arcos (peor +0.000000), 517 s
+[16:10:58]   K racional: T ['-19818/1307', '-1', '3/7', '596/1123'], H ['0', '0', '493733/1000000', '493287/1000000'], área 0.256400564
+[16:11:03]   menú: 5026 colocaciones (rot extra 24), etiquetas kR 69 kL 67
+[16:12:03]     búsqueda: 461 nodos, 186 en cola, 0 sin resolver, 1.0 min
+[16:13:04]     búsqueda: 871 nodos, 246 en cola, 0 sin resolver, 2.0 min
+[16:14:04]     búsqueda: 1155 nodos, 344 en cola, 1 sin resolver, 3.0 min
+[16:15:04]     búsqueda: 1363 nodos, 449 en cola, 2 sin resolver, 4.0 min
+[16:16:05]     búsqueda: 1608 nodos, 534 en cola, 3 sin resolver, 5.0 min
+[16:17:05]     búsqueda: 1816 nodos, 613 en cola, 5 sin resolver, 6.0 min
+[16:18:05]     búsqueda: 2020 nodos, 706 en cola, 6 sin resolver, 7.0 min
+[16:19:05]     búsqueda: 2192 nodos, 815 en cola, 8 sin resolver, 8.0 min
+[16:20:05]     búsqueda: 2412 nodos, 907 en cola, 10 sin resolver, 9.0 min
+[16:21:06]     búsqueda: 2625 nodos, 983 en cola, 10 sin resolver, 10.0 min
+[16:22:06]     búsqueda: 2786 nodos, 1074 en cola, 11 sin resolver, 11.0 min
+[16:23:06]     búsqueda: 2969 nodos, 1182 en cola, 15 sin resolver, 12.1 min
+[16:23:57] inicio bucle 3: banco 982, vuelta 13, área objetivo 0.2564, cota de Gu 0.257574723013
+[16:23:57] === VUELTA 14 (área objetivo 0.2564) ===
+[16:23:57]   se reanuda la vuelta con la forma guardada (en_curso.json)
+[16:23:57]   K racional: T ['-19818/1307', '-1', '3/7', '596/1123'], H ['0', '0', '493733/1000000', '493287/1000000'], área 0.256400564
+[16:24:03]   menú: 5026 colocaciones (rot extra 24), etiquetas kR 69 kL 67
+[16:25:03]     búsqueda: 467 nodos, 193 en cola, 0 sin resolver, 1.0 min
+[16:26:03]     búsqueda: 881 nodos, 250 en cola, 0 sin resolver, 2.0 min
+[16:27:03]     búsqueda: 1172 nodos, 362 en cola, 1 sin resolver, 3.0 min
+[16:28:03]     búsqueda: 1417 nodos, 457 en cola, 2 sin resolver, 4.0 min
+[16:29:04]     búsqueda: 1637 nodos, 544 en cola, 4 sin resolver, 5.0 min
+[16:30:04]     búsqueda: 1884 nodos, 627 en cola, 5 sin resolver, 6.0 min
+[16:31:04]     búsqueda: 2056 nodos, 730 en cola, 5 sin resolver, 7.0 min
+[16:32:04]     búsqueda: 2248 nodos, 837 en cola, 9 sin resolver, 8.0 min
+[16:33:05]     búsqueda: 2466 nodos, 913 en cola, 10 sin resolver, 9.0 min
+[16:34:05]     búsqueda: 2634 nodos, 983 en cola, 12 sin resolver, 10.0 min
+[16:35:06]     búsqueda: 2796 nodos, 1087 en cola, 13 sin resolver, 11.0 min
+[16:36:06]     búsqueda: 2986 nodos, 1200 en cola, 15 sin resolver, 12.0 min
+[16:37:06]     búsqueda: 3193 nodos, 1271 en cola, 16 sin resolver, 13.1 min
+[16:38:06]     búsqueda: 3441 nodos, 1329 en cola, 18 sin resolver, 14.1 min
+[16:39:06]     búsqueda: 3585 nodos, 1409 en cola, 19 sin resolver, 15.1 min
+[16:40:06]     búsqueda: 3720 nodos, 1490 en cola, 21 sin resolver, 16.1 min
+[16:41:07]     búsqueda: 3900 nodos, 1552 en cola, 21 sin resolver, 17.1 min
+[16:42:07]     búsqueda: 4091 nodos, 1677 en cola, 23 sin resolver, 18.1 min
+[16:43:08]     búsqueda: 4300 nodos, 1752 en cola, 29 sin resolver, 19.1 min
+[16:44:08]     búsqueda: 4463 nodos, 1801 en cola, 29 sin resolver, 20.1 min
+[16:45:09]     búsqueda: 4656 nodos, 1850 en cola, 29 sin resolver, 21.1 min
+[16:46:09]     búsqueda: 4874 nodos, 1915 en cola, 29 sin resolver, 22.1 min
+[16:47:10]     búsqueda: 5000 nodos, 1979 en cola, 29 sin resolver, 23.1 min
+[16:48:10]     búsqueda: 5127 nodos, 2052 en cola, 29 sin resolver, 24.1 min
+[16:49:10]     búsqueda: 5258 nodos, 2123 en cola, 30 sin resolver, 25.1 min
+[16:50:10]     búsqueda: 5454 nodos, 2149 en cola, 30 sin resolver, 26.1 min
+[16:51:11]     búsqueda: 5645 nodos, 2214 en cola, 30 sin resolver, 27.1 min
+[16:52:11]     búsqueda: 5848 nodos, 2302 en cola, 30 sin resolver, 28.1 min
+[16:53:12]     búsqueda: 6081 nodos, 2340 en cola, 36 sin resolver, 29.1 min
+[16:54:12]     búsqueda: 6257 nodos, 2375 en cola, 36 sin resolver, 30.1 min
+[16:55:12]     búsqueda: 6435 nodos, 2407 en cola, 36 sin resolver, 31.1 min
+[16:56:12]     búsqueda: 6664 nodos, 2410 en cola, 37 sin resolver, 32.2 min
+[16:57:12]     búsqueda: 6820 nodos, 2478 en cola, 37 sin resolver, 33.2 min
+[16:58:12]     búsqueda: 6944 nodos, 2533 en cola, 37 sin resolver, 34.2 min
+[16:59:12]     búsqueda: 7128 nodos, 2606 en cola, 39 sin resolver, 35.2 min
+[17:00:12]     búsqueda: 7280 nodos, 2675 en cola, 39 sin resolver, 36.2 min
+[17:01:13]     búsqueda: 7447 nodos, 2755 en cola, 39 sin resolver, 37.2 min
+[17:02:13]     búsqueda: 7671 nodos, 2735 en cola, 39 sin resolver, 38.2 min
+[17:03:13]     búsqueda: 7834 nodos, 2796 en cola, 39 sin resolver, 39.2 min
+[17:04:14]     búsqueda: 8006 nodos, 2841 en cola, 39 sin resolver, 40.2 min
+[17:05:14]     búsqueda: 8245 nodos, 2811 en cola, 43 sin resolver, 41.2 min
+[17:06:14]     búsqueda: 8474 nodos, 2855 en cola, 50 sin resolver, 42.2 min
+[17:07:14]     búsqueda: 8688 nodos, 2886 en cola, 51 sin resolver, 43.2 min
+[17:08:14]     búsqueda: 8870 nodos, 2892 en cola, 51 sin resolver, 44.2 min
+[17:09:15]     búsqueda: 9108 nodos, 2855 en cola, 53 sin resolver, 45.2 min
+[17:10:15]     búsqueda: 9287 nodos, 2846 en cola, 53 sin resolver, 46.2 min
+[17:11:15]     búsqueda: 9426 nodos, 2884 en cola, 53 sin resolver, 47.2 min
+[17:12:16]     búsqueda: 9612 nodos, 2913 en cola, 53 sin resolver, 48.2 min
+[17:13:16]     búsqueda: 9773 nodos, 2910 en cola, 57 sin resolver, 49.2 min
+[17:14:16]     búsqueda: 9964 nodos, 2880 en cola, 57 sin resolver, 50.2 min
+[17:15:17]     búsqueda: 10156 nodos, 2960 en cola, 57 sin resolver, 51.2 min
+[17:16:17]     búsqueda: 10387 nodos, 2989 en cola, 57 sin resolver, 52.2 min
+[17:17:17]     búsqueda: 10583 nodos, 3059 en cola, 57 sin resolver, 53.2 min
+[17:18:17]     búsqueda: 10778 nodos, 3096 en cola, 57 sin resolver, 54.2 min
+[17:19:18]     búsqueda: 10983 nodos, 3049 en cola, 58 sin resolver, 55.2 min
+[17:20:18]     búsqueda: 11199 nodos, 3148 en cola, 58 sin resolver, 56.3 min
+[17:21:18]     búsqueda: 11405 nodos, 3136 en cola, 64 sin resolver, 57.3 min
+[17:22:18]     búsqueda: 11600 nodos, 3163 en cola, 64 sin resolver, 58.3 min
+[17:23:18]     búsqueda: 11779 nodos, 3164 en cola, 64 sin resolver, 59.3 min
+[17:24:19]     búsqueda: 12023 nodos, 3086 en cola, 64 sin resolver, 60.3 min
+[17:25:19]     búsqueda: 12202 nodos, 3084 en cola, 64 sin resolver, 61.3 min
+[17:26:20]     búsqueda: 12378 nodos, 3137 en cola, 64 sin resolver, 62.3 min
+[17:27:20]     búsqueda: 12582 nodos, 3100 en cola, 66 sin resolver, 63.3 min
+[17:28:20]     búsqueda: 12787 nodos, 3039 en cola, 66 sin resolver, 64.3 min
+[17:29:20]     búsqueda: 13006 nodos, 3014 en cola, 66 sin resolver, 65.3 min
+[17:30:20]     búsqueda: 13173 nodos, 3056 en cola, 66 sin resolver, 66.3 min
+[17:31:20]     búsqueda: 13413 nodos, 3035 en cola, 66 sin resolver, 67.3 min
+[17:32:20]     búsqueda: 13664 nodos, 3077 en cola, 67 sin resolver, 68.3 min
+[17:33:20]     búsqueda: 13911 nodos, 3116 en cola, 67 sin resolver, 69.3 min
+[17:34:21]     búsqueda: 14126 nodos, 3171 en cola, 68 sin resolver, 70.3 min
+[17:35:21]     búsqueda: 14333 nodos, 3246 en cola, 68 sin resolver, 71.3 min
+[17:36:21]     búsqueda: 14576 nodos, 3249 en cola, 68 sin resolver, 72.3 min
+[17:37:21]     búsqueda: 14783 nodos, 3288 en cola, 68 sin resolver, 73.3 min
+[17:38:21]     búsqueda: 14991 nodos, 3264 en cola, 68 sin resolver, 74.3 min
+[17:39:21]     búsqueda: 15243 nodos, 3265 en cola, 68 sin resolver, 75.3 min
+[17:40:22]     búsqueda: 15459 nodos, 3306 en cola, 68 sin resolver, 76.3 min
+[17:41:22]     búsqueda: 15663 nodos, 3272 en cola, 69 sin resolver, 77.3 min
+[17:42:23]     búsqueda: 15857 nodos, 3258 en cola, 70 sin resolver, 78.3 min
+[17:43:23]     búsqueda: 16082 nodos, 3143 en cola, 70 sin resolver, 79.3 min
+[17:44:23]     búsqueda: 16196 nodos, 3185 en cola, 70 sin resolver, 80.3 min
+[17:45:23]     búsqueda: 16354 nodos, 3213 en cola, 70 sin resolver, 81.3 min
+[17:46:23]     búsqueda: 16584 nodos, 3224 en cola, 70 sin resolver, 82.3 min
+[17:47:24]     búsqueda: 16831 nodos, 3189 en cola, 70 sin resolver, 83.3 min
+[17:48:24]     búsqueda: 17086 nodos, 3144 en cola, 70 sin resolver, 84.3 min
+[17:49:24]     búsqueda: 17317 nodos, 3203 en cola, 70 sin resolver, 85.3 min
+[17:50:24]     búsqueda: 17471 nodos, 3271 en cola, 70 sin resolver, 86.3 min
+[17:51:24]     búsqueda: 17736 nodos, 3281 en cola, 71 sin resolver, 87.4 min
+[17:52:24]     búsqueda: 17961 nodos, 3344 en cola, 72 sin resolver, 88.4 min
+[17:53:24]     búsqueda: 18156 nodos, 3343 en cola, 72 sin resolver, 89.4 min
+[17:54:24]     búsqueda: 18381 nodos, 3299 en cola, 72 sin resolver, 90.4 min
+[17:55:24]     búsqueda: 18610 nodos, 3275 en cola, 72 sin resolver, 91.4 min
+[17:56:24]     búsqueda: 18847 nodos, 3347 en cola, 72 sin resolver, 92.4 min
+[17:57:25]     búsqueda: 19035 nodos, 3302 en cola, 74 sin resolver, 93.4 min
+[17:58:25]     búsqueda: 19232 nodos, 3257 en cola, 74 sin resolver, 94.4 min
+[17:59:25]     búsqueda: 19382 nodos, 3297 en cola, 74 sin resolver, 95.4 min
+[18:00:25]     búsqueda: 19488 nodos, 3343 en cola, 74 sin resolver, 96.4 min
+[18:01:26]     búsqueda: 19698 nodos, 3345 en cola, 74 sin resolver, 97.4 min
+[18:02:26]     búsqueda: 19974 nodos, 3299 en cola, 74 sin resolver, 98.4 min
+[18:03:26]     búsqueda: 20237 nodos, 3230 en cola, 74 sin resolver, 99.4 min
+[18:04:26]     búsqueda: 20507 nodos, 3238 en cola, 74 sin resolver, 100.4 min
+[18:05:26]     búsqueda: 20699 nodos, 3264 en cola, 74 sin resolver, 101.4 min
+[18:06:27]     búsqueda: 20947 nodos, 3299 en cola, 74 sin resolver, 102.4 min
+[18:07:27]     búsqueda: 21166 nodos, 3344 en cola, 75 sin resolver, 103.4 min
+[18:08:27]     búsqueda: 21365 nodos, 3338 en cola, 75 sin resolver, 104.4 min
+[18:09:27]     búsqueda: 21592 nodos, 3317 en cola, 75 sin resolver, 105.4 min
+[18:10:27]     búsqueda: 21837 nodos, 3248 en cola, 75 sin resolver, 106.4 min
+[18:11:27]     búsqueda: 22070 nodos, 3239 en cola, 75 sin resolver, 107.4 min
+[18:12:28]     búsqueda: 22271 nodos, 3192 en cola, 76 sin resolver, 108.4 min
+[18:13:28]     búsqueda: 22487 nodos, 3130 en cola, 77 sin resolver, 109.4 min
+[18:14:28]     búsqueda: 22668 nodos, 3168 en cola, 77 sin resolver, 110.4 min
+[18:15:28]     búsqueda: 22812 nodos, 3224 en cola, 77 sin resolver, 111.4 min
+[18:16:29]     búsqueda: 22986 nodos, 3209 en cola, 77 sin resolver, 112.4 min
+[18:17:29]     búsqueda: 23251 nodos, 3128 en cola, 77 sin resolver, 113.4 min
+[18:18:29]     búsqueda: 23489 nodos, 3034 en cola, 77 sin resolver, 114.4 min
+[18:19:30]     búsqueda: 23775 nodos, 3044 en cola, 77 sin resolver, 115.4 min
+[18:20:30]     búsqueda: 24014 nodos, 3085 en cola, 77 sin resolver, 116.4 min
+[18:21:30]     búsqueda: 24301 nodos, 3049 en cola, 77 sin resolver, 117.4 min
+[18:22:30]     búsqueda: 24546 nodos, 3067 en cola, 78 sin resolver, 118.5 min
+[18:23:30]     búsqueda: 24743 nodos, 3025 en cola, 78 sin resolver, 119.5 min
+[18:24:30]     búsqueda: 24961 nodos, 3010 en cola, 78 sin resolver, 120.5 min
+[18:25:30]     búsqueda: 25200 nodos, 2926 en cola, 78 sin resolver, 121.5 min
+[18:26:31]     búsqueda: 25426 nodos, 2865 en cola, 78 sin resolver, 122.5 min
+[18:27:31]     búsqueda: 25643 nodos, 2818 en cola, 78 sin resolver, 123.5 min
+[18:28:31]     búsqueda: 25827 nodos, 2835 en cola, 78 sin resolver, 124.5 min
+[18:29:31]     búsqueda: 26049 nodos, 2881 en cola, 78 sin resolver, 125.5 min
+[18:30:31]     búsqueda: 26272 nodos, 2906 en cola, 78 sin resolver, 126.5 min
+[18:31:32]     búsqueda: 26523 nodos, 2801 en cola, 78 sin resolver, 127.5 min
+[18:32:32]     búsqueda: 26780 nodos, 2784 en cola, 79 sin resolver, 128.5 min
+[18:33:32]     búsqueda: 26987 nodos, 2789 en cola, 79 sin resolver, 129.5 min
+[18:34:32]     búsqueda: 27259 nodos, 2681 en cola, 79 sin resolver, 130.5 min
+[18:35:32]     búsqueda: 27527 nodos, 2723 en cola, 80 sin resolver, 131.5 min
+[18:36:32]     búsqueda: 27720 nodos, 2700 en cola, 80 sin resolver, 132.5 min
+[18:37:32]     búsqueda: 27909 nodos, 2673 en cola, 80 sin resolver, 133.5 min
+[18:38:32]     búsqueda: 28169 nodos, 2580 en cola, 80 sin resolver, 134.5 min
+[18:39:33]     búsqueda: 28374 nodos, 2539 en cola, 81 sin resolver, 135.5 min
+[18:40:33]     búsqueda: 28573 nodos, 2534 en cola, 81 sin resolver, 136.5 min
+[18:41:33]     búsqueda: 28827 nodos, 2574 en cola, 81 sin resolver, 137.5 min
+[18:42:33]     búsqueda: 29036 nodos, 2629 en cola, 81 sin resolver, 138.5 min
+[18:43:34]     búsqueda: 29277 nodos, 2592 en cola, 82 sin resolver, 139.5 min
+[18:44:34]     búsqueda: 29541 nodos, 2550 en cola, 82 sin resolver, 140.5 min
+[18:45:34]     búsqueda: 29755 nodos, 2572 en cola, 82 sin resolver, 141.5 min
+[18:46:34]     búsqueda: 30024 nodos, 2559 en cola, 82 sin resolver, 142.5 min
+[18:47:35]     búsqueda: 30290 nodos, 2585 en cola, 82 sin resolver, 143.5 min
+[18:48:35]     búsqueda: 30475 nodos, 2564 en cola, 82 sin resolver, 144.5 min
+[18:49:36]     búsqueda: 30706 nodos, 2519 en cola, 82 sin resolver, 145.5 min
+[18:50:36]     búsqueda: 30915 nodos, 2437 en cola, 83 sin resolver, 146.5 min
+[18:51:36]     búsqueda: 31115 nodos, 2422 en cola, 83 sin resolver, 147.6 min
+[18:52:36]     búsqueda: 31354 nodos, 2456 en cola, 83 sin resolver, 148.6 min
+[18:53:37]     búsqueda: 31543 nodos, 2514 en cola, 83 sin resolver, 149.6 min
+[18:54:37]     búsqueda: 31754 nodos, 2547 en cola, 83 sin resolver, 150.6 min
+[18:55:37]     búsqueda: 32025 nodos, 2458 en cola, 83 sin resolver, 151.6 min
+[18:56:37]     búsqueda: 32272 nodos, 2451 en cola, 83 sin resolver, 152.6 min
+[18:57:37]     búsqueda: 32503 nodos, 2448 en cola, 83 sin resolver, 153.6 min
+[18:58:37]     búsqueda: 32780 nodos, 2464 en cola, 83 sin resolver, 154.6 min
+[18:59:37]     búsqueda: 32975 nodos, 2429 en cola, 83 sin resolver, 155.6 min
+[19:00:38]     búsqueda: 33182 nodos, 2367 en cola, 83 sin resolver, 156.6 min
+[19:01:38]     búsqueda: 33407 nodos, 2283 en cola, 86 sin resolver, 157.6 min
+[19:02:38]     búsqueda: 33608 nodos, 2257 en cola, 86 sin resolver, 158.6 min
+[19:03:38]     búsqueda: 33856 nodos, 2262 en cola, 86 sin resolver, 159.6 min
+[19:04:38]     búsqueda: 34042 nodos, 2310 en cola, 86 sin resolver, 160.6 min
+[19:05:38]     búsqueda: 34233 nodos, 2349 en cola, 86 sin resolver, 161.6 min
+[19:06:39]     búsqueda: 34504 nodos, 2314 en cola, 86 sin resolver, 162.6 min
+[19:07:39]     búsqueda: 34730 nodos, 2296 en cola, 86 sin resolver, 163.6 min
+[19:08:39]     búsqueda: 34957 nodos, 2269 en cola, 86 sin resolver, 164.6 min
+[19:09:39]     búsqueda: 35214 nodos, 2255 en cola, 86 sin resolver, 165.6 min
+[19:10:39]     búsqueda: 35413 nodos, 2254 en cola, 86 sin resolver, 166.6 min
+[19:11:40]     búsqueda: 35612 nodos, 2211 en cola, 86 sin resolver, 167.6 min
+[19:12:40]     búsqueda: 35815 nodos, 2170 en cola, 86 sin resolver, 168.6 min
+[19:13:40]     búsqueda: 36073 nodos, 2174 en cola, 86 sin resolver, 169.6 min
+[19:14:41]     búsqueda: 36262 nodos, 2189 en cola, 86 sin resolver, 170.6 min
+[19:15:41]     búsqueda: 36465 nodos, 2204 en cola, 86 sin resolver, 171.6 min
+[19:16:41]     búsqueda: 36682 nodos, 2194 en cola, 86 sin resolver, 172.6 min
+[19:17:42]     búsqueda: 36936 nodos, 2142 en cola, 86 sin resolver, 173.6 min
+[19:18:42]     búsqueda: 37156 nodos, 2150 en cola, 86 sin resolver, 174.7 min
+[19:19:42]     búsqueda: 37394 nodos, 2121 en cola, 86 sin resolver, 175.7 min
+[19:20:42]     búsqueda: 37617 nodos, 2102 en cola, 86 sin resolver, 176.7 min
+[19:21:42]     búsqueda: 37836 nodos, 2064 en cola, 86 sin resolver, 177.7 min
+[19:22:42]     búsqueda: 38058 nodos, 2020 en cola, 87 sin resolver, 178.7 min
+[19:23:42]     búsqueda: 38285 nodos, 2015 en cola, 87 sin resolver, 179.7 min
+[19:24:43]     búsqueda: 38477 nodos, 2029 en cola, 87 sin resolver, 180.7 min
+[19:25:43]     búsqueda: 38679 nodos, 2008 en cola, 87 sin resolver, 181.7 min
+[19:26:43]     búsqueda: 38875 nodos, 1955 en cola, 87 sin resolver, 182.7 min
+[19:27:43]     búsqueda: 39107 nodos, 1893 en cola, 87 sin resolver, 183.7 min
+[19:28:43]     búsqueda: 39326 nodos, 1860 en cola, 87 sin resolver, 184.7 min
+[19:29:43]     búsqueda: 39561 nodos, 1824 en cola, 87 sin resolver, 185.7 min
+[19:30:43]     búsqueda: 39769 nodos, 1817 en cola, 87 sin resolver, 186.7 min
+[19:31:44]     búsqueda: 39972 nodos, 1768 en cola, 87 sin resolver, 187.7 min
+[19:32:44]     búsqueda: 40207 nodos, 1752 en cola, 87 sin resolver, 188.7 min
+[19:33:44]     búsqueda: 40424 nodos, 1751 en cola, 87 sin resolver, 189.7 min
+[19:34:44]     búsqueda: 40631 nodos, 1751 en cola, 87 sin resolver, 190.7 min
+[19:35:44]     búsqueda: 40826 nodos, 1715 en cola, 87 sin resolver, 191.7 min
+[19:36:44]     búsqueda: 41069 nodos, 1688 en cola, 87 sin resolver, 192.7 min
+[19:37:45]     búsqueda: 41315 nodos, 1652 en cola, 87 sin resolver, 193.7 min
+[19:38:45]     búsqueda: 41543 nodos, 1656 en cola, 87 sin resolver, 194.7 min
+[19:39:45]     búsqueda: 41742 nodos, 1619 en cola, 87 sin resolver, 195.7 min
+[19:40:45]     búsqueda: 41967 nodos, 1568 en cola, 87 sin resolver, 196.7 min
+[19:41:45]     búsqueda: 42171 nodos, 1563 en cola, 87 sin resolver, 197.7 min
+[19:42:45]     búsqueda: 42369 nodos, 1551 en cola, 87 sin resolver, 198.7 min
+[19:43:45]     búsqueda: 42594 nodos, 1469 en cola, 87 sin resolver, 199.7 min
+[19:44:46]     búsqueda: 42843 nodos, 1418 en cola, 87 sin resolver, 200.7 min
+[19:45:46]     búsqueda: 43088 nodos, 1383 en cola, 87 sin resolver, 201.7 min
+[19:46:46]     búsqueda: 43269 nodos, 1388 en cola, 87 sin resolver, 202.7 min
+[19:47:46]     búsqueda: 43499 nodos, 1352 en cola, 87 sin resolver, 203.7 min
+[19:48:46]     búsqueda: 43710 nodos, 1321 en cola, 87 sin resolver, 204.7 min
+[19:49:47]     búsqueda: 43919 nodos, 1353 en cola, 87 sin resolver, 205.7 min
+[19:50:47]     búsqueda: 44133 nodos, 1286 en cola, 87 sin resolver, 206.7 min
+[19:51:47]     búsqueda: 44361 nodos, 1241 en cola, 87 sin resolver, 207.7 min
+[19:52:47]     búsqueda: 44570 nodos, 1235 en cola, 87 sin resolver, 208.7 min
+[19:53:47]     búsqueda: 44773 nodos, 1214 en cola, 87 sin resolver, 209.7 min
+[19:54:47]     búsqueda: 44986 nodos, 1166 en cola, 87 sin resolver, 210.7 min
+[19:55:48]     búsqueda: 45179 nodos, 1164 en cola, 87 sin resolver, 211.7 min
+[19:56:48]     búsqueda: 45369 nodos, 1146 en cola, 87 sin resolver, 212.7 min
+[19:57:48]     búsqueda: 45583 nodos, 1100 en cola, 87 sin resolver, 213.7 min
+[19:58:48]     búsqueda: 45800 nodos, 1091 en cola, 87 sin resolver, 214.8 min
+[19:59:48]     búsqueda: 45980 nodos, 1091 en cola, 87 sin resolver, 215.8 min
+[20:00:49]     búsqueda: 46186 nodos, 1050 en cola, 87 sin resolver, 216.8 min
+[20:01:49]     búsqueda: 46382 nodos, 1086 en cola, 87 sin resolver, 217.8 min
+[20:02:49]     búsqueda: 46591 nodos, 1026 en cola, 87 sin resolver, 218.8 min
+[20:03:49]     búsqueda: 46795 nodos, 1011 en cola, 87 sin resolver, 219.8 min
+[20:04:49]     búsqueda: 46977 nodos, 1025 en cola, 87 sin resolver, 220.8 min
+[20:05:50]     búsqueda: 47191 nodos, 1001 en cola, 87 sin resolver, 221.8 min
+[20:06:50]     búsqueda: 47381 nodos, 972 en cola, 87 sin resolver, 222.8 min
+[20:07:50]     búsqueda: 47574 nodos, 912 en cola, 87 sin resolver, 223.8 min
+[20:08:50]     búsqueda: 47773 nodos, 898 en cola, 87 sin resolver, 224.8 min
+[20:09:51]     búsqueda: 47946 nodos, 896 en cola, 87 sin resolver, 225.8 min
+[20:10:51]     búsqueda: 48164 nodos, 900 en cola, 87 sin resolver, 226.8 min
+[20:11:51]     búsqueda: 48348 nodos, 876 en cola, 87 sin resolver, 227.8 min
+[20:12:51]     búsqueda: 48546 nodos, 822 en cola, 87 sin resolver, 228.8 min
+[20:13:51]     búsqueda: 48761 nodos, 813 en cola, 87 sin resolver, 229.8 min
+[20:14:51]     búsqueda: 48944 nodos, 805 en cola, 87 sin resolver, 230.8 min
+[20:15:51]     búsqueda: 49156 nodos, 789 en cola, 87 sin resolver, 231.8 min
+[20:16:52]     búsqueda: 49336 nodos, 734 en cola, 87 sin resolver, 232.8 min
+[20:17:52]     búsqueda: 49528 nodos, 745 en cola, 87 sin resolver, 233.8 min
+[20:18:52]     búsqueda: 49715 nodos, 750 en cola, 87 sin resolver, 234.8 min
+[20:19:53]     búsqueda: 49940 nodos, 685 en cola, 87 sin resolver, 235.8 min
+[20:20:53]     búsqueda: 50118 nodos, 644 en cola, 87 sin resolver, 236.8 min
+[20:21:53]     búsqueda: 50322 nodos, 633 en cola, 87 sin resolver, 237.8 min
+[20:22:53]     búsqueda: 50486 nodos, 600 en cola, 87 sin resolver, 238.8 min
+[20:23:53]     búsqueda: 50683 nodos, 552 en cola, 87 sin resolver, 239.8 min
+[20:24:03]   búsqueda: 50715 nodos, 25346 hojas, 87 sin resolver, 545 en cola, parada: tope de tiempo, 14400.4 s
+[20:24:08]   candidatos: 0 al banco, 3 rot y 14 vrot al menú; vuelta en 14410 s
+[20:24:08]   la vuelta siguiente será de reparación (faltan 632 nodos)
+[20:24:08] === VUELTA 15 (área objetivo 0.2564) ===
+[20:24:08]   VUELTA DE REPARACIÓN sobre el árbol de la vuelta 14 (mismo K; solo colocaciones vrot nuevas)
+[20:24:08]   K racional: T ['-19818/1307', '-1', '3/7', '596/1123'], H ['0', '0', '493733/1000000', '493287/1000000'], área 0.256400564
+[20:24:14]   menú: 5040 colocaciones (rot extra 27), etiquetas kR 69 kL 67
+[20:24:21]     REPARACIÓN: árbol anterior de 50715 nodos; se reintentan 87 sin resolver y 546 en cola, con 14 colocaciones nuevas
+[20:25:14]     búsqueda: 50786 nodos, 610 en cola, 46 sin resolver, 0.9 min
+[20:26:14]     búsqueda: 50956 nodos, 615 en cola, 62 sin resolver, 1.9 min
+[20:27:15]     búsqueda: 51142 nodos, 627 en cola, 62 sin resolver, 2.9 min
+[20:28:15]     búsqueda: 51353 nodos, 567 en cola, 65 sin resolver, 3.9 min
+[20:29:15]     búsqueda: 51485 nodos, 535 en cola, 97 sin resolver, 4.9 min
+[20:30:16]     búsqueda: 51677 nodos, 524 en cola, 97 sin resolver, 5.9 min
+[20:31:16]     búsqueda: 51876 nodos, 471 en cola, 97 sin resolver, 6.9 min
+[20:32:16]     búsqueda: 52059 nodos, 457 en cola, 99 sin resolver, 7.9 min
+[20:33:16]     búsqueda: 52250 nodos, 458 en cola, 99 sin resolver, 8.9 min
+[20:34:17]     búsqueda: 52446 nodos, 428 en cola, 99 sin resolver, 9.9 min
+[20:35:17]     búsqueda: 52624 nodos, 418 en cola, 99 sin resolver, 10.9 min
+[20:36:18]     búsqueda: 52818 nodos, 354 en cola, 99 sin resolver, 11.9 min
+[20:37:18]     búsqueda: 52987 nodos, 357 en cola, 99 sin resolver, 12.9 min
+[20:38:18]     búsqueda: 53182 nodos, 326 en cola, 99 sin resolver, 14.0 min
+[20:39:18]     búsqueda: 53354 nodos, 316 en cola, 99 sin resolver, 15.0 min
+[20:40:18]     búsqueda: 53540 nodos, 271 en cola, 99 sin resolver, 16.0 min
+[20:41:18]     búsqueda: 53723 nodos, 275 en cola, 99 sin resolver, 17.0 min
+[20:42:18]     búsqueda: 53918 nodos, 262 en cola, 99 sin resolver, 18.0 min
+[20:43:19]     búsqueda: 54106 nodos, 215 en cola, 99 sin resolver, 19.0 min
+[20:44:19]     búsqueda: 54308 nodos, 158 en cola, 99 sin resolver, 20.0 min
+[20:45:19]     búsqueda: 54506 nodos, 121 en cola, 99 sin resolver, 21.0 min
+[20:46:19]     búsqueda: 54699 nodos, 117 en cola, 99 sin resolver, 22.0 min
+[20:47:19]     búsqueda: 54891 nodos, 129 en cola, 99 sin resolver, 23.0 min
+[20:48:19]     búsqueda: 55076 nodos, 102 en cola, 99 sin resolver, 24.0 min
+[20:49:19]     búsqueda: 55270 nodos, 20 en cola, 99 sin resolver, 25.0 min
+[20:49:31]   búsqueda: 55309 nodos, 27874 hojas, 99 sin resolver, 0 en cola, parada: None, 1510.5 s
+[20:49:35]   candidatos: 0 al banco, 1 rot y 4 vrot al menú; vuelta en 1527 s
+[20:49:35]   la vuelta siguiente será de reparación (faltan 99 nodos)
+[20:49:35] === VUELTA 16 (área objetivo 0.2564) ===
+[20:49:35]   VUELTA DE REPARACIÓN sobre el árbol de la vuelta 15 (mismo K; solo colocaciones vrot nuevas)
+[20:49:35]   K racional: T ['-19818/1307', '-1', '3/7', '596/1123'], H ['0', '0', '493733/1000000', '493287/1000000'], área 0.256400564
+[20:49:41]   menú: 5044 colocaciones (rot extra 28), etiquetas kR 69 kL 67
+[20:49:47]     REPARACIÓN: árbol anterior de 55309 nodos; se reintentan 99 sin resolver y 0 en cola, con 4 colocaciones nuevas
+[20:50:41]     búsqueda: 55365 nodos, 42 en cola, 56 sin resolver, 0.9 min
+[20:51:15]   búsqueda: 55408 nodos, 27874 hojas, 99 sin resolver, 0 en cola, parada: None, 88.0 s
+[20:51:18]   candidatos: 0 al banco, 0 rot y 0 vrot al menú; vuelta en 103 s
+[20:51:18] [2026-12-16 20:51:18] vuelta 16: PARADA REPARACION: la reparación con vrot no avanza; vuelta completa con las rot nuevas
+[20:51:19] === VUELTA 17 (área objetivo 0.2564) ===
+[20:53:47] inicio bucle 3: banco 982, vuelta 16, área objetivo 0.2564, cota de Gu 0.257574723013
+[20:53:47] === VUELTA 17 (área objetivo 0.2564) ===
+[20:53:47]   VUELTA DE REPARACIÓN sobre el árbol de la vuelta 16 (mismo K; solo colocaciones vrot nuevas)
+[20:53:47]   K racional: T ['-19818/1307', '-1', '3/7', '596/1123'], H ['0', '0', '493733/1000000', '493287/1000000'], área 0.256400564
+[20:53:53]   menú: 5212 colocaciones (rot extra 28), etiquetas kR 69 kL 67
+[20:54:00]     REPARACIÓN: árbol anterior de 55408 nodos; se reintentan 99 sin resolver y 0 en cola, con 168 colocaciones nuevas
+[20:54:53]     búsqueda: 55661 nodos, 327 en cola, 12 sin resolver, 0.9 min
+[20:55:53]     búsqueda: 55786 nodos, 364 en cola, 54 sin resolver, 1.9 min
+[20:56:53]     búsqueda: 55944 nodos, 370 en cola, 119 sin resolver, 2.9 min
+[20:57:54]     búsqueda: 56045 nodos, 346 en cola, 177 sin resolver, 3.9 min
+[20:58:55]     búsqueda: 56157 nodos, 369 en cola, 220 sin resolver, 4.9 min
+[20:59:55]     búsqueda: 56310 nodos, 376 en cola, 271 sin resolver, 5.9 min
+[21:00:55]     búsqueda: 56424 nodos, 370 en cola, 319 sin resolver, 6.9 min
+[21:01:55]     búsqueda: 56556 nodos, 406 en cola, 356 sin resolver, 7.9 min
+[21:02:55]     búsqueda: 56692 nodos, 387 en cola, 419 sin resolver, 8.9 min
+[21:03:56]     búsqueda: 56811 nodos, 338 en cola, 472 sin resolver, 9.9 min
+[21:04:56]     búsqueda: 56925 nodos, 365 en cola, 509 sin resolver, 10.9 min

@@ -1,0 +1,8 @@
+$ python3 python/verifica_certificado_alta.py lean_rigido/certificates/upper_rigido      (18 Dec 2026, 2 min 3 s)
+CERTIFICADO VÁLIDO: 13982 hojas, 369 colocaciones todas sin reflexión, etiquetas kR 54 kL 54
+T = ['-28076/1851', '-1', '856/1997', '337/635']
+H = ['0', '0', '98801/200000', '493577/1000000']
+área exacta = 317782408562042256759696368212683994370699/1237950246312769767926301266911000000000000
+          = 0.256700468786
+diagonal^2 máx = 1.073552
+vértices: [(0.0, 0.0), (0.7163981742007506, 0.0), (0.3127780531212641, 0.38430709218231063), (-0.08669871299376532, 0.6546658439424334)]
