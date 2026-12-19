@@ -1,0 +1,12 @@
+upper_bound : IsConvexRigidUniversalCover Kquad ∧ MeasureTheory.volume Kquad = ENNReal.ofReal ↑areaK
+optimalArea_upper_bound : optimalRigidArea ≤ ENNReal.ofReal ↑areaK
+'MoserWorm.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def MoserWorm.IsRigidMotion : Plane ≃ᵢ Plane → Prop :=
+fun g => ∃ u t, ‖u‖ = 1 ∧ ∀ (z : Plane), g z = u * z + t
+def MoserWorm.CoversRigid : Set Plane → (ℝ → Plane) → Prop :=
+fun K γ => ∃ g, IsRigidMotion g ∧ ⇑g '' trace γ ⊆ K
+def MoserWorm.IsConvexRigidUniversalCover : Set Plane → Prop :=
+fun K => Convex ℝ K ∧ IsRigidUniversalCover K
+317782408562042256759696368212683994370699 / 1237950246312769767926301266911000000000000
+(-28076 / 1851, -1, 856 / 1997, 337 / 635)
+(98801 / 200000, 493577 / 1000000)

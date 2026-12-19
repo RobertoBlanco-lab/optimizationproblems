@@ -72,3 +72,26 @@ sacado de `certificates/upper_rigido/` (= `cota_alta/bucle1/certificado_v07`).
 - Certificado: `certificates/upper_rigido/` (= `cota_alta/bucle3/certificado_v11_podado`): 13.982 hojas, 369 colocaciones,
   todas sin reflexión. Repetición exacta en Python: VÁLIDO. Comprobación con el núcleo de Lean: EN CURSO (véase
   `registros/LEAN_STATUS.md`); hasta que termine, la frase «comprobado por el núcleo de Lean» vale solo para la versión 1.
+
+## Actualización del 19 dic 2026: comprobación en Lean del 0,256700469 TERMINADA
+- Los 6.991 trozos (13.982 hojas) pasaron el núcleo de Lean; ninguno falló ni hubo que repetirlo. Los tres módulos
+  finales fallaron la primera vez en `Generated/Tree.lean` (`frontierEq`: «rfl failed … not definitionally equal»).
+- Causa: el exportador heredado corta el árbol del certificado a profundidad fija 32 (`kCutFrontier 32`,
+  `kCutTop … 32`, `checkCert_of_kernel … 32`). El árbol de este certificado tiene profundidad 46 (1.686 de sus hojas
+  están a más de 32): por debajo del corte la frontera de Lean son subárboles enteros y no las hojas que listan los
+  trozos. El árbol del cuadrilátero anterior (3.649 hojas) tiene profundidad 22 y por eso no se vio. Ningún trozo
+  quedó afectado.
+- Arreglo, solo en `scripts/upper/export.py` (no cambia ningún fichero `.lean` escrito a mano): el corte es la
+  profundidad del árbol, D = máx(32, profundidad). Si D > 32, `Tree.lean` define `kIsLeaf` y comprueba con el núcleo
+  `frontierLeaves` (toda la frontera son hojas), y `Assembly.lean` lleva el lema `checkTree_leaf_fuel` (en una hoja,
+  `checkTree` no depende del combustible mientras sea positivo) para pasar de las obligaciones de los trozos
+  (combustible 968) a las que pide `checkCert_of_kernel … D` (combustible 1000 − D = 954). Con D = 32 el exportador
+  escribe los mismos ficheros Lean que antes (comprobado con el certificado de la versión 1: los 1.840 módulos
+  generados salen idénticos byte a byte).
+- `scripts/upper/arregla_finales.py`: aplica ese mismo cambio a un `Tree.lean` y un `Assembly.lean` ya exportados con
+  el exportador antiguo, sin tocar ni recompilar los trozos (da ficheros idénticos byte a byte a los del exportador
+  nuevo). Es lo que se usó en la máquina donde corría la comprobación.
+- `Prueba/Enunciado.lean`: faltaba abrir `UpperBound.Certificate` para imprimir `tLit` y `hLit`.
+- Resultado (19 dic 2026, 20:56): `Tree` (734 s), `Assembly` y `Main` compilan; `#print axioms MoserWorm.upper_bound`:
+  propext, Classical.choice, Quot.sound. Registro completo: `registros/lean_0256700.log`; enunciado impreso:
+  `registros/lean_enunciado_0256700.txt`; explicación en inglés: `registros/LEAN_STATUS.md`.

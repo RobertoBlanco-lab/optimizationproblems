@@ -66,6 +66,22 @@ def export_sources():
     )
 
 
+def leaf_depths(tree):
+    """Profundidad de cada hoja: nodos `pl` y `split` que tiene por encima."""
+    out, stack = [], [(tree, 0, 0)]
+    while stack:
+        node, np_, ns = stack.pop()
+        if node[0] == "l":
+            out.append(np_ + ns)
+        elif node[0] == "p":
+            stack.append((node[2], np_ + 1, ns)); stack.append((node[3], np_ + 1, ns))
+        elif node[0] == "s":
+            stack.extend((child, np_, ns + 1) for _, child in node[1])
+        else:
+            raise ValueError("unknown tree node")
+    return out
+
+
 def export(certificates, output):
     # Publish incomplete before validation or overwriting any generated source.
     atomic_json(output / "manifest.json", {"schema": 1, "complete": False, "modules": []})
@@ -92,6 +108,9 @@ def export(certificates, output):
             raise ValueError("unknown tree node")
 
     collect_paths(tree, [], [0, metadata["kR"], 0, metadata["kL"]])
+    # Profundidad del corte de la frontera: la del árbol (como mínimo 32, el valor fijo del generador original).
+    # Con un corte menor que la profundidad, la frontera de Lean son subárboles y no las hojas de los trozos.
+    cut = max(32, max(leaf_depths(tree)))
     leaves = []
     for name in manifest["files"]:
         with gzip.open(certificates / name, "rt") as f:
@@ -268,10 +287,16 @@ def export(certificates, output):
         "Tree",
         [GEN + f".Shard{i}" for i in range(shard_count)],
         f"noncomputable def ktreeData : KTree := {skeleton(tree)}\n\n"
-        f"theorem topOK : kCutTop kctxData.eRows.length 32 ktreeData []\n"
+        f"theorem topOK : kCutTop kctxData.eRows.length {cut} ktreeData []\n"
         f"    (0, {geom.kR}, 0, {geom.kL}) = true := by decide +kernel\n\n"
-        f"theorem frontierEq : kCutFrontier 32 ktreeData [] (0, {geom.kR}, 0, {geom.kL}) =\n"
-        f"    {obs_sum} := by rfl\n",
+        f"theorem frontierEq : kCutFrontier {cut} ktreeData [] (0, {geom.kR}, 0, {geom.kL}) =\n"
+        f"    {obs_sum} := by rfl\n"
+        + ("" if cut == 32 else
+           "\n/-- Whether a kernel tree is a leaf. -/\n"
+           "def kIsLeaf : KTree → Bool\n  | .leaf _ => true\n  | _ => false\n\n"
+           "/-- The cut depth is at least the depth of the tree: every frontier obligation is a leaf. -/\n"
+           f"theorem frontierLeaves : (kCutFrontier {cut} ktreeData [] (0, {geom.kR}, 0, {geom.kL})).all\n"
+           "    (fun ob => kIsLeaf ob.1) = true := by decide +kernel\n"),
     )
     body = [
         "noncomputable def kCertData : KCert := ⟨"
@@ -302,7 +327,16 @@ def export(certificates, output):
         f"    (by decide +kernel) rowsAll{len(row_cuts)-1}"
     )
     body.append(
-        "private theorem all_obligations : ∀ ob ∈ kCutFrontier 32 ktreeData []\n"
+        ("" if cut == 32 else
+         "/-- On a leaf, `checkTree` does not depend on the (positive) fuel. -/\n"
+         "private theorem checkTree_leaf_fuel (ctx : Ctx) (f g : ℕ) (t : KTree) (h : kIsLeaf t = true)\n"
+         "    (as : List (ℕ × Fin 2)) (r : ℕ × ℕ × ℕ × ℕ) :\n"
+         "    checkTree ctx (f + 1) (decodeTree t) as r = checkTree ctx (g + 1) (decodeTree t) as r := by\n"
+         "  cases t with\n"
+         "  | leaf mu => rw [decodeTree]; simp only [checkTree]\n"
+         "  | pl m c0 c1 => simp [kIsLeaf] at h\n"
+         "  | split cells => simp [kIsLeaf] at h\n\n")
+        + f"private theorem all_obligations{'' if cut == 32 else '968'} : ∀ ob ∈ kCutFrontier {cut} ktreeData []\n"
         f"    (0, {geom.kR}, 0, {geom.kL}), checkTree (decodeCtx kctxData) 968\n"
         "      (decodeTree ob.1) ob.2.1 ob.2.2 = true := by\n"
         "  rw [frontierEq]\n"
@@ -311,6 +345,14 @@ def export(certificates, output):
             for i in range(shard_count - 1)
         )
         + f"  exact accepted{shard_count - 1}"
+        + ("" if cut == 32 else
+           f"\n\nprivate theorem all_obligations : ∀ ob ∈ kCutFrontier {cut} ktreeData []\n"
+           f"    (0, {geom.kR}, 0, {geom.kL}), checkTree (decodeCtx kctxData) {1000 - cut}\n"
+           "      (decodeTree ob.1) ob.2.1 ob.2.2 = true := by\n"
+           "  intro ob hob\n"
+           "  have hl : kIsLeaf ob.1 = true := (List.all_eq_true.mp frontierLeaves) ob hob\n"
+           f"  exact (checkTree_leaf_fuel (decodeCtx kctxData) {999 - cut} 967 ob.1 hl ob.2.1 ob.2.2).trans\n"
+           "    (all_obligations968 ob hob)")
     )
     body.append(
         "theorem rotOK : theCert.specs.all (fun p => isDetOne (specMap p)) = true := by\n"
@@ -319,7 +361,7 @@ def export(certificates, output):
     )
     body.append(
         "theorem certOK : checkCert theCert = true :=\n"
-        "  checkCert_of_kernel kCertData kctxData 32 (by omega)\n"
+        f"  checkCert_of_kernel kCertData kctxData {cut} (by omega)\n"
         "    (by decide +kernel) orthoOK buildOK (by rfl) (by rfl)\n"
         "    labelsOK_checked rows_identity rows_present (by rfl) topOK all_obligations"
     )

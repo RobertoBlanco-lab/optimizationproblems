@@ -1,7 +1,7 @@
-diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/LEEME_RIGIDO.md lean_rigido/LEEME_RIGIDO.md
+diff -ruN -x .git -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/LEEME_RIGIDO.md lean_rigido/LEEME_RIGIDO.md
 --- terceros/keller/LEEME_RIGIDO.md	1970-01-01 00:00:00.000000000 +0000
-+++ lean_rigido/LEEME_RIGIDO.md	2026-12-16 05:11:59.786926158 +0000
-@@ -0,0 +1,55 @@
++++ lean_rigido/LEEME_RIGIDO.md	2026-12-19 20:19:06.324653416 +0000
+@@ -0,0 +1,97 @@
 +# Cota alta del 13a en Lean: versión rígida (sin reflexiones) del proyecto de Keller
 +
 +Autor: Roberto Blanco Gómez, con su motor matemático SyntheticMind (creado por él). Claude: solo asistente.
@@ -11,8 +11,9 @@ diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ tercero
 +`MoserWorm.upper_bound : IsConvexRigidUniversalCover Kquad ∧ volume Kquad = ENNReal.ofReal areaK`
 +- `IsConvexRigidUniversalCover K`: K convexo y todo arco de longitud 1 cabe en K con un MOVIMIENTO RÍGIDO
 +  `z ↦ u * z + t`, `‖u‖ = 1` (giro + traslación, sin reflexiones): la definición de la constante 13a de la tabla de Tao.
-+- `Kquad`: el cuadrilátero de la vuelta 4 del bucle 3 (área fija), t = (−27625/1993, −1, 141/350, 966/1825),
-+  h = (0, 0, 248277/500000, 496333/1000000), área exacta `areaK` ≈ 0,257000237.
++- `Kquad`: el cuadrilátero de la vuelta 11 del bucle 3 (área fija), t = (−28076/1851, −1, 856/1997, 337/635),
++  h = (0, 0, 98801/200000, 493577/1000000), área exacta `areaK` ≈ 0,256700469. (La versión 1 de este registro
++  llevaba el de la vuelta 4, de área ≈ 0,257000237, comprobado entero por el núcleo de Lean.)
 +- `optimalArea_upper_bound : optimalRigidArea ≤ areaK`.
 +
 +## Cambios frente a Keller (todo lo demás es su código, sin tocar)
@@ -57,9 +58,50 @@ diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ tercero
 +- Comprobación con `scripts/upper/verifica_rigido.py certificates/upper_rigido 2`: 14 módulos previos, 1.825 trozos de
 +  2 hojas, Tree, Assembly y Main: todos bien, ninguno repetido. Registro: `lean_verifica_v04.log`.
 +- `#print axioms MoserWorm.upper_bound`: propext, Classical.choice, Quot.sound.
-diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/Common/Defs.lean lean_rigido/MoserWorm/Common/Defs.lean
++
++## Actualización del 17 dic 2026: cuadrilátero de área 0,256700469 (vuelta 11 del bucle 3)
++- `Spec.lean` (tLit, hLit, rayA, rayB), `Shape.lean` (vK, areaK) y `scripts/upper/exact.py` (T, H, RAYS) cambiados a
++  t = (−28076/1851, −1, 856/1997, 337/635), h = (0, 0, 98801/200000, 493577/1000000);
++  área exacta 317782408562042256759696368212683994370699/1237950246312769767926301266911000000000000.
++- `certificates/upper_rigido`: certificado podado de la vuelta 11 (13.982 hojas, 369 colocaciones, kR 54, kL 54),
++  comprobado en exacto con `verifica_certificado_alta.py`. Las huellas SHA256 de `manifest.json` están rehechas
++  (la poda no las actualizaba).
++- ESTADO: en la máquina de 2 núcleos se ha compilado la parte que depende del cuadrilátero
++  (`MoserWorm.UpperBound.Certificate.GeometricSound`, 2.642 módulos), la exportación (7.010 módulos, 6.991 trozos de
++  2 hojas) y el trozo 0 (15 s, menos de 2 GB). FALTA la comprobación completa: `bash lanza_lean_torre.sh 6`.
++  Hasta que termine con «TERMINADO BIEN», 0,256700469 NO está demostrado en Lean.
++
++## Actualización del 18 dic 2026: cuadrilátero de área 0,256700469
++- Constantes de `Spec.lean`, `Shape.lean` y `scripts/upper/exact.py` cambiadas al cuadrilátero de la vuelta 11 del bucle 3.
++- Certificado: `certificates/upper_rigido/` (= `cota_alta/bucle3/certificado_v11_podado`): 13.982 hojas, 369 colocaciones,
++  todas sin reflexión. Repetición exacta en Python: VÁLIDO. Comprobación con el núcleo de Lean: EN CURSO (véase
++  `registros/LEAN_STATUS.md`); hasta que termine, la frase «comprobado por el núcleo de Lean» vale solo para la versión 1.
++
++## Actualización del 19 dic 2026: comprobación en Lean del 0,256700469 TERMINADA
++- Los 6.991 trozos (13.982 hojas) pasaron el núcleo de Lean; ninguno falló ni hubo que repetirlo. Los tres módulos
++  finales fallaron la primera vez en `Generated/Tree.lean` (`frontierEq`: «rfl failed … not definitionally equal»).
++- Causa: el exportador heredado corta el árbol del certificado a profundidad fija 32 (`kCutFrontier 32`,
++  `kCutTop … 32`, `checkCert_of_kernel … 32`). El árbol de este certificado tiene profundidad 46 (1.686 de sus hojas
++  están a más de 32): por debajo del corte la frontera de Lean son subárboles enteros y no las hojas que listan los
++  trozos. El árbol del cuadrilátero anterior (3.649 hojas) tiene profundidad 22 y por eso no se vio. Ningún trozo
++  quedó afectado.
++- Arreglo, solo en `scripts/upper/export.py` (no cambia ningún fichero `.lean` escrito a mano): el corte es la
++  profundidad del árbol, D = máx(32, profundidad). Si D > 32, `Tree.lean` define `kIsLeaf` y comprueba con el núcleo
++  `frontierLeaves` (toda la frontera son hojas), y `Assembly.lean` lleva el lema `checkTree_leaf_fuel` (en una hoja,
++  `checkTree` no depende del combustible mientras sea positivo) para pasar de las obligaciones de los trozos
++  (combustible 968) a las que pide `checkCert_of_kernel … D` (combustible 1000 − D = 954). Con D = 32 el exportador
++  escribe los mismos ficheros Lean que antes (comprobado con el certificado de la versión 1: los 1.840 módulos
++  generados salen idénticos byte a byte).
++- `scripts/upper/arregla_finales.py`: aplica ese mismo cambio a un `Tree.lean` y un `Assembly.lean` ya exportados con
++  el exportador antiguo, sin tocar ni recompilar los trozos (da ficheros idénticos byte a byte a los del exportador
++  nuevo). Es lo que se usó en la máquina donde corría la comprobación.
++- `Prueba/Enunciado.lean`: faltaba abrir `UpperBound.Certificate` para imprimir `tLit` y `hLit`.
++- Resultado (19 dic 2026, 20:56): `Tree` (734 s), `Assembly` y `Main` compilan; `#print axioms MoserWorm.upper_bound`:
++  propext, Classical.choice, Quot.sound. Registro completo: `registros/lean_0256700.log`; enunciado impreso:
++  `registros/lean_enunciado_0256700.txt`; explicación en inglés: `registros/LEAN_STATUS.md`.
+diff -ruN -x .git -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/Common/Defs.lean lean_rigido/MoserWorm/Common/Defs.lean
 --- terceros/keller/MoserWorm/Common/Defs.lean	2026-12-14 22:59:41.298300923 +0000
-+++ lean_rigido/MoserWorm/Common/Defs.lean	2026-12-15 17:17:40.649015061 +0000
++++ lean_rigido/MoserWorm/Common/Defs.lean	2026-12-18 10:43:46.048861133 +0000
 @@ -34,6 +34,32 @@
  def IsConvexUniversalCover (K : Set Plane) : Prop :=
    Convex ℝ K ∧ IsUniversalCover K
@@ -93,9 +135,9 @@ diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ tercero
  /-- Extended area also handles unbounded convex covers. -/
  def coverAreas : Set ℝ≥0∞ :=
    {a | ∃ K : Set Plane, IsConvexUniversalCover K ∧ volume K = a}
-diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Certificate/GeometricSound.lean lean_rigido/MoserWorm/UpperBound/Certificate/GeometricSound.lean
+diff -ruN -x .git -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Certificate/GeometricSound.lean lean_rigido/MoserWorm/UpperBound/Certificate/GeometricSound.lean
 --- terceros/keller/MoserWorm/UpperBound/Certificate/GeometricSound.lean	2026-12-14 22:59:41.299475522 +0000
-+++ lean_rigido/MoserWorm/UpperBound/Certificate/GeometricSound.lean	2026-12-15 17:20:36.806241357 +0000
++++ lean_rigido/MoserWorm/UpperBound/Certificate/GeometricSound.lean	2026-12-18 10:43:46.049980582 +0000
 @@ -55,8 +55,9 @@
  arcs. All compactness, finite-witness, normalization, contact, prefix, and
  length inputs are constructed internally. The only parameter is the accepted
@@ -143,9 +185,9 @@ diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ tercero
 +  exact optimalRigidArea_le (checkCert_convexUniversalCover c hc hrot)
  
  end MoserWorm.UpperBound.Certificate
-diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Certificate/RealSound.lean lean_rigido/MoserWorm/UpperBound/Certificate/RealSound.lean
+diff -ruN -x .git -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Certificate/RealSound.lean lean_rigido/MoserWorm/UpperBound/Certificate/RealSound.lean
 --- terceros/keller/MoserWorm/UpperBound/Certificate/RealSound.lean	2026-12-14 22:59:41.299653295 +0000
-+++ lean_rigido/MoserWorm/UpperBound/Certificate/RealSound.lean	2026-12-15 17:20:36.802247994 +0000
++++ lean_rigido/MoserWorm/UpperBound/Certificate/RealSound.lean	2026-12-18 10:43:46.051069697 +0000
 @@ -654,11 +654,12 @@
  path has length at most one. Escape choices and a compatible accepted leaf
  are obtained from the actual uncovered compact set and the checked tree. -/
@@ -168,9 +210,9 @@ diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ tercero
        exact ⟨r, fun _ => hr⟩
      · exact ⟨0, fun h => (hj h).elim⟩
    choose β hβ using hex
-diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Certificate/Spec.lean lean_rigido/MoserWorm/UpperBound/Certificate/Spec.lean
+diff -ruN -x .git -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Certificate/Spec.lean lean_rigido/MoserWorm/UpperBound/Certificate/Spec.lean
 --- terceros/keller/MoserWorm/UpperBound/Certificate/Spec.lean	2026-12-14 22:59:41.299653295 +0000
-+++ lean_rigido/MoserWorm/UpperBound/Certificate/Spec.lean	2026-12-16 01:53:24.698075550 +0000
++++ lean_rigido/MoserWorm/UpperBound/Certificate/Spec.lean	2026-12-18 10:43:46.049918660 +0000
 @@ -20,19 +20,22 @@
  def unitFromHalftan (t : ℚ) : Q2 :=
    ((1 - t * t) / (1 + t * t), 2 * t / (1 + t * t))
@@ -178,24 +220,24 @@ diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ tercero
 -/-! ### The fixed quadrilateral -/
 +/-! ### The fixed quadrilateral
 +
-+Rigid (13a) version: the quadrilateral of round 4 of the fixed-area loop (bucle 3)
-+(Roberto Blanco Gómez, with his engine SyntheticMind), area ≈ 0.257000237. -/
++Rigid (13a) version: the quadrilateral of round 11 of the fixed-area loop (bucle 3)
++(Roberto Blanco Gómez, with his engine SyntheticMind), area ≈ 0.256700469. -/
  
  /-- Half-angle parameters of the four normals. -/
 -def tLit : Fin 4 → ℚ := ![-631/58, -1, 7/16, 37/56]
-+def tLit : Fin 4 → ℚ := ![-27625/1993, -1, 141/350, 966/1825]
++def tLit : Fin 4 → ℚ := ![-28076/1851, -1, 856/1997, 337/635]
  /-- Offsets of the four supporting lines. -/
 -def hLit : Fin 4 → ℚ := ![0, 0, 130783/250000, 446199/1000000]
-+def hLit : Fin 4 → ℚ := ![0, 0, 248277/500000, 496333/1000000]
++def hLit : Fin 4 → ℚ := ![0, 0, 98801/200000, 493577/1000000]
  /-- The four outward normals (computed from `tLit`). -/
  def nLit (i : Fin 4) : Q2 := unitFromHalftan (tLit i)
  
  /-- Ray `a = (a₀, a₁, 1, 0)` of (K2). -/
 -def rayA : Fin 4 → ℚ := ![5541045/8027539, 24427652/40137695, 1, 0]
-+def rayA : Fin 4 → ℚ := ![39360167746603/54045590509728, 31815113424725/54045590509728, 1, 0]
++def rayA : Fin 4 → ℚ := ![2577160495952721/3705008616503375, 2344901637629704/3705008616503375, 1, 0]
  /-- Ray `b = (b₀, b₁, 0, 1)` of (K2). -/
 -def rayB : Fin 4 → ℚ := ![47299645/118570699, 502233812/592853495, 0, 1]
-+def rayB : Fin 4 → ℚ := ![919564427711053/1618464275072928, 1206379689377075/1618464275072928, 0, 1]
++def rayB : Fin 4 → ℚ := ![114658586332956/202799158073275, 152897850056669/202799158073275, 0, 1]
  
  /-- The two rays as a function of the ray index (0 = a, 1 = b). -/
  def ray (r : Fin 2) : Fin 4 → ℚ := if r = 0 then rayA else rayB
@@ -210,9 +252,9 @@ diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ tercero
  /-- The four directions `u^M_i = M n_i` of a spec. -/
  def specDirs (p : PSpec) : Fin 4 → Q2 := fun i => mApply (specMap p) (nLit i)
  
-diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Escape.lean lean_rigido/MoserWorm/UpperBound/Escape.lean
+diff -ruN -x .git -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Escape.lean lean_rigido/MoserWorm/UpperBound/Escape.lean
 --- terceros/keller/MoserWorm/UpperBound/Escape.lean	2026-12-14 22:59:41.299653295 +0000
-+++ lean_rigido/MoserWorm/UpperBound/Escape.lean	2026-12-15 17:20:03.846676099 +0000
++++ lean_rigido/MoserWorm/UpperBound/Escape.lean	2026-12-18 10:43:46.049695692 +0000
 @@ -164,16 +164,17 @@
      simp only [inner_add_right, ht₀, ht₁]
      exact ⟨by linarith, by linarith, by linarith, by linarith⟩
@@ -247,9 +289,9 @@ diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ tercero
    rintro _ ⟨x, hx, rfl⟩
    exact ht ⟨M.symm x, mem_image_of_mem _ hx, rfl⟩
  
-diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/FiniteWitness.lean lean_rigido/MoserWorm/UpperBound/FiniteWitness.lean
+diff -ruN -x .git -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/FiniteWitness.lean lean_rigido/MoserWorm/UpperBound/FiniteWitness.lean
 --- terceros/keller/MoserWorm/UpperBound/FiniteWitness.lean	2026-12-14 22:59:41.299653295 +0000
-+++ lean_rigido/MoserWorm/UpperBound/FiniteWitness.lean	2026-12-15 17:18:30.397434169 +0000
++++ lean_rigido/MoserWorm/UpperBound/FiniteWitness.lean	2026-12-18 10:43:46.049543463 +0000
 @@ -4,6 +4,7 @@
  import Mathlib.Analysis.Normed.Affine.MazurUlam
  import Mathlib.LinearAlgebra.Complex.FiniteDimensional
@@ -496,9 +538,9 @@ diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ tercero
 +  pathLen_natExt_rev P.vertex
 +
  end MoserWorm.UpperBound
-diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Main.lean lean_rigido/MoserWorm/UpperBound/Main.lean
+diff -ruN -x .git -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Main.lean lean_rigido/MoserWorm/UpperBound/Main.lean
 --- terceros/keller/MoserWorm/UpperBound/Main.lean	2026-12-14 22:59:41.299653295 +0000
-+++ lean_rigido/MoserWorm/UpperBound/Main.lean	2026-12-15 17:20:36.810242507 +0000
++++ lean_rigido/MoserWorm/UpperBound/Main.lean	2026-12-18 10:43:46.052372812 +0000
 @@ -10,14 +10,16 @@
  
  open UpperBound UpperBound.Certificate
@@ -520,9 +562,9 @@ diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ tercero
  
  end MoserWorm
  
-diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/NormalForm.lean lean_rigido/MoserWorm/UpperBound/NormalForm.lean
+diff -ruN -x .git -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/NormalForm.lean lean_rigido/MoserWorm/UpperBound/NormalForm.lean
 --- terceros/keller/MoserWorm/UpperBound/NormalForm.lean	2026-12-14 22:59:41.299653295 +0000
-+++ lean_rigido/MoserWorm/UpperBound/NormalForm.lean	2026-12-15 18:30:53.168087855 +0000
++++ lean_rigido/MoserWorm/UpperBound/NormalForm.lean	2026-12-18 10:43:46.049620927 +0000
 @@ -297,6 +297,52 @@
        simp only [verticalReflection_im]
        exact hbounds i
@@ -800,9 +842,9 @@ diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ tercero
  
  /-- Evaluation at a contact rank agrees with the corresponding polygon vertex;
  this connects directly to `Length.completed_prefix_length_bound`. -/
-diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Rigid.lean lean_rigido/MoserWorm/UpperBound/Rigid.lean
+diff -ruN -x .git -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Rigid.lean lean_rigido/MoserWorm/UpperBound/Rigid.lean
 --- terceros/keller/MoserWorm/UpperBound/Rigid.lean	1970-01-01 00:00:00.000000000 +0000
-+++ lean_rigido/MoserWorm/UpperBound/Rigid.lean	2026-12-15 18:29:55.457564415 +0000
++++ lean_rigido/MoserWorm/UpperBound/Rigid.lean	2026-12-18 10:43:46.049365509 +0000
 @@ -0,0 +1,68 @@
 +import MoserWorm.Common.Defs
 +import Mathlib.Analysis.Complex.Isometry
@@ -872,9 +914,9 @@ diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ tercero
 +  ⟨u, t - u * x₀, hu, fun z => by rw [rigidMotionOf_apply]; ring⟩
 +
 +end MoserWorm
-diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Shape.lean lean_rigido/MoserWorm/UpperBound/Shape.lean
+diff -ruN -x .git -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/MoserWorm/UpperBound/Shape.lean lean_rigido/MoserWorm/UpperBound/Shape.lean
 --- terceros/keller/MoserWorm/UpperBound/Shape.lean	2026-12-14 22:59:41.299653295 +0000
-+++ lean_rigido/MoserWorm/UpperBound/Shape.lean	2026-12-16 01:53:24.699014531 +0000
++++ lean_rigido/MoserWorm/UpperBound/Shape.lean	2026-12-18 10:43:46.049475410 +0000
 @@ -29,13 +29,14 @@
  
  /-- Consecutive side intersections, beginning with walls 0 and 1. -/
@@ -883,14 +925,14 @@ diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ tercero
 -    (17120833/37500000, 813103273/2800000000),
 -    (-2452220315467/25111690600000, 52906127323101/100446762400000)]
 +  ![(0, 0),
-+    (35349927537/51309500000, 0),
-+    (3848212312163/11923251600000, 6809611867309783/17884877400000000),
-+    (-932110958244548069/9651037515016600000, 25103038407492861657/37699365293033593750)]
++    (93282865349/130210920000, 0),
++    (63013802398055759/201464910243000000, 8602710425806393/22384990027000000),
++    (-1657005852428363661/19112231257083625000, 4003880001773314187/6115914002266760000)]
  
  def vtx (i : Fin 4) : Plane := qPlane (vK i)
  
 -def areaK : ℚ := 7170601298323360123534337 / 29109471743520000000000000
-+def areaK : ℚ := 45521993650134585009493133019791463302431/177128216378403622048419159600000000000000
++def areaK : ℚ := 317782408562042256759696368212683994370699/1237950246312769767926301266911000000000000
  
  theorem qPlane_inner (u v : Q2) :
      inner ℝ (qPlane u) (qPlane v) = (qdot u v : ℝ) := by
@@ -976,29 +1018,218 @@ diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ tercero
    · refine ⟨0, ?_⟩
      simp only [he] at ha
      simpa [Fin.sum_univ_four, ray, rayA, Dray] using ha
-diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/scripts/upper/exact.py lean_rigido/scripts/upper/exact.py
+diff -ruN -x .git -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/lanza_lean_torre.sh lean_rigido/lanza_lean_torre.sh
+--- terceros/keller/lanza_lean_torre.sh	1970-01-01 00:00:00.000000000 +0000
++++ lean_rigido/lanza_lean_torre.sh	2026-12-18 10:43:46.343463968 +0000
+@@ -0,0 +1,51 @@
++#!/usr/bin/env bash
++# Cota alta del 13a, cuadrilátero de área 0,256700469: comprobación completa en Lean, pensada para la torre (WSL).
++#   bash lanza_lean_torre.sh [PROCESOS]      (6 si no se dice; cada proceso usa hasta unos 3 GB)
++# Se puede parar con Ctrl-C y volver a lanzar: lo ya compilado no se repite.
++# Autor: Roberto Blanco Gómez, con su motor matemático SyntheticMind (creado por él). Claude: solo asistente.
++set -u
++REGISTRO="lean_0256700.log"
++
++apunta() { echo "$(date '+%Y-%m-%d %H:%M')  $*" | tee -a "$REGISTRO"; return 0; }
++
++prepara_lean() {      # instala elan (el gestor de versiones de Lean) si no está; la versión la fija lean-toolchain
++  export PATH="$HOME/.elan/bin:$PATH"
++  if ! command -v lake >/dev/null 2>&1; then
++    apunta "instalando elan..."
++    curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none \
++      || { apunta "PARADA: no se pudo instalar elan (¿hay red?)"; return 1; }
++    export PATH="$HOME/.elan/bin:$PATH"
++  fi
++  lake --version >> "$REGISTRO" 2>&1 || { apunta "PARADA: lake no arranca"; return 1; }
++  return 0
++}
++
++prepara_mathlib() {   # baja Mathlib ya compilada (la revisión exacta de lake-manifest.json)
++  if [ ! -d .lake/packages/mathlib/.lake/build/lib ]; then
++    apunta "bajando Mathlib compilada (lake exe cache get)..."
++    lake exe cache get >> "$REGISTRO" 2>&1 || { apunta "PARADA: falló lake exe cache get; mira $REGISTRO"; return 1; }
++  fi
++  return 0
++}
++
++principal() {
++  local procesos="${1:-6}"
++  cd "$(dirname "$0")" || { echo "PARADA: no puedo entrar en la carpeta"; return 1; }
++  case "$procesos" in ''|*[!0-9]*) echo "PARADA: PROCESOS debe ser un número"; return 1 ;; esac
++  command -v python3 >/dev/null 2>&1 || { echo "PARADA: falta python3"; return 1; }
++  [ -f certificates/upper_rigido/header.json ] || { echo "PARADA: falta el certificado"; return 1; }
++  prepara_lean || return 1
++  prepara_mathlib || return 1
++  apunta "empiezo la comprobación con $procesos procesos"
++  python3 scripts/upper/verifica_rigido.py certificates/upper_rigido "$procesos" 2>&1 | tee -a "$REGISTRO"
++  local r="${PIPESTATUS[0]}"
++  if [ "$r" -eq 0 ]; then
++    apunta "TERMINADO BIEN. Enunciado y axiomas:"
++    lake env lean Prueba/Enunciado.lean 2>&1 | tee lean_enunciado_0256700.txt | tee -a "$REGISTRO"
++  else
++    apunta "PARADA: la comprobación no terminó (código $r). Se puede relanzar: sigue donde iba."
++  fi
++  return "$r"
++}
++
++principal "$@"
+diff -ruN -x .git -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/scripts/upper/arregla_finales.py lean_rigido/scripts/upper/arregla_finales.py
+--- terceros/keller/scripts/upper/arregla_finales.py	1970-01-01 00:00:00.000000000 +0000
++++ lean_rigido/scripts/upper/arregla_finales.py	2026-12-19 20:13:25.761267122 +0000
+@@ -0,0 +1,130 @@
++#!/usr/bin/env python3
++"""arregla_finales.py — corrige los módulos finales (Tree y Assembly) del certificado rígido en Lean.
++
++Autor: Roberto Blanco Gómez, con su motor matemático SyntheticMind (creado por él). Claude: solo asistente.
++
++Motivo (parada del 19 dic 2026 en la torre): los 6.991 trozos compilan, pero Tree falla en `frontierEq` con
++«rfl failed: not definitionally equal». Causa: el generador heredado corta el árbol a profundidad fija 32
++(`kCutFrontier 32`) y el árbol de este certificado tiene profundidad 46: por debajo del corte, la frontera de Lean son
++subárboles enteros y no las hojas que listan los trozos (1.686 de las 13.982 hojas están a más de 32).
++
++Arreglo, sin tocar ni recompilar ningún trozo:
++  1. el corte pasa a ser la profundidad real del árbol, D (se calcula de tree.json.gz);
++  2. el teorema de ensamblado pide las obligaciones con combustible 1000 − D, y los trozos las dan con 968. Para una
++     HOJA el combustible es indiferente mientras sea positivo (la rama `.leaf` de `checkTree` no lo usa): se demuestra
++     ese lema (`checkTree_leaf_fuel`), se comprueba con el núcleo que toda la frontera son hojas (`frontierLeaves`,
++     `decide +kernel`) y con eso se pasa de 968 a 1000 − D.
++Solo cambian Generated/Tree.lean y Generated/Assembly.lean (copia .antes de cada uno). Se puede repetir: si ya está
++aplicado, no hace nada.
++
++Uso: python3 scripts/upper/arregla_finales.py [CARPETA_DEL_PROYECTO]
++"""
++import gzip, json, sys
++from pathlib import Path
++
++
++def profundidad(arbol):
++    """Profundidad máxima del árbol (número de nodos internos sobre la hoja más honda), sin recursión."""
++    mayor, pila = 0, [(arbol, 0)]
++    while pila:
++        nodo, d = pila.pop()
++        if nodo[0] == "l":
++            mayor = max(mayor, d)
++        elif nodo[0] == "p":
++            pila.append((nodo[2], d + 1)); pila.append((nodo[3], d + 1))
++        elif nodo[0] == "s":
++            pila.extend((hijo, d + 1) for _, hijo in nodo[1])
++        else:
++            raise ValueError("nodo de árbol desconocido")
++    return mayor
++
++
++def cambia(texto, viejo, nuevo, veces=1):
++    if texto.count(viejo) != veces:
++        raise ValueError(f"esperaba {veces} vez/veces «{viejo[:60]}» y hay {texto.count(viejo)}")
++    return texto.replace(viejo, nuevo)
++
++
++LEMA_TREE = '''
++/-- Whether a kernel tree is a leaf. -/
++def kIsLeaf : KTree → Bool
++  | .leaf _ => true
++  | _ => false
++
++/-- The cut depth is at least the depth of the tree: every frontier obligation is a leaf. -/
++theorem frontierLeaves : (kCutFrontier {D} ktreeData [] {RECT}).all
++    (fun ob => kIsLeaf ob.1) = true := by decide +kernel
++'''
++
++LEMA_ASSEMBLY = '''/-- On a leaf, `checkTree` does not depend on the (positive) fuel. -/
++private theorem checkTree_leaf_fuel (ctx : Ctx) (f g : ℕ) (t : KTree) (h : kIsLeaf t = true)
++    (as : List (ℕ × Fin 2)) (r : ℕ × ℕ × ℕ × ℕ) :
++    checkTree ctx (f + 1) (decodeTree t) as r = checkTree ctx (g + 1) (decodeTree t) as r := by
++  cases t with
++  | leaf mu => rw [decodeTree]; simp only [checkTree]
++  | pl m c0 c1 => simp [kIsLeaf] at h
++  | split cells => simp [kIsLeaf] at h
++
++'''
++
++PUENTE = '''
++
++private theorem all_obligations : ∀ ob ∈ kCutFrontier {D} ktreeData []
++    {RECT}, checkTree (decodeCtx kctxData) {FUEL}
++      (decodeTree ob.1) ob.2.1 ob.2.2 = true := by
++  intro ob hob
++  have hl : kIsLeaf ob.1 = true := (List.all_eq_true.mp frontierLeaves) ob hob
++  exact (checkTree_leaf_fuel (decodeCtx kctxData) {FUEL1} 967 ob.1 hl ob.2.1 ob.2.2).trans
++    (all_obligations968 ob hob)
++'''
++
++
++def principal(raiz):
++    raiz = Path(raiz).resolve()
++    gen = raiz / "MoserWorm/UpperBound/Certificate/Generated"
++    f_tree, f_asm = gen / "Tree.lean", gen / "Assembly.lean"
++    f_arbol = raiz / "certificates/upper_rigido/tree.json.gz"
++    for f in (f_tree, f_asm, f_arbol):
++        if not f.exists():
++            print(f"PARADA: falta {f}"); return 1
++    with gzip.open(f_arbol, "rt") as f:
++        D = profundidad(json.load(f))
++    if not (1 <= D <= 900):
++        print(f"PARADA: profundidad {D} fuera de lo previsto"); return 1
++    tree, asm = f_tree.read_text(), f_asm.read_text()
++    if "frontierLeaves" in tree and "all_obligations968" in asm:
++        print(f"ya estaba aplicado (profundidad {D}); no cambio nada"); return 0
++    if D <= 32:
++        print(f"PARADA: la profundidad es {D} <= 32; el fallo no es este"); return 1
++    try:
++        import re
++        m = re.search(r"kCutFrontier 32 ktreeData \[\] (\(0, \d+, 0, \d+\)) =", tree)
++        if not m: raise ValueError("no encuentro el enunciado de frontierEq")
++        rect = m.group(1)
++        tree = cambia(tree, "theorem topOK : kCutTop kctxData.eRows.length 32 ktreeData []", f"theorem topOK : kCutTop kctxData.eRows.length {D} ktreeData []")
++        tree = cambia(tree, "theorem frontierEq : kCutFrontier 32 ktreeData []", f"theorem frontierEq : kCutFrontier {D} ktreeData []")
++        fin = "\nend MoserWorm.UpperBound.Certificate.Generated"
++        tree = cambia(tree, fin, LEMA_TREE.replace("{D}", str(D)).replace("{RECT}", rect) + fin)
++        viejo = ("private theorem all_obligations : ∀ ob ∈ kCutFrontier 32 ktreeData []\n"
++                 f"    {rect}, checkTree (decodeCtx kctxData) 968\n")
++        nuevo = (LEMA_ASSEMBLY + f"private theorem all_obligations968 : ∀ ob ∈ kCutFrontier {D} ktreeData []\n"
++                 f"    {rect}, checkTree (decodeCtx kctxData) 968\n")
++        asm = cambia(asm, viejo, nuevo)
++        # el puente va justo después de la demostración de all_obligations968, que acaba en «exact acceptedN»
++        m = re.search(r"\n  exact accepted(\d+)\n", asm)
++        if not m or len(re.findall(r"\n  exact accepted\d+\n", asm)) != 1: raise ValueError("no encuentro el final de all_obligations")
++        puente = PUENTE.rstrip("\n").replace("{D}", str(D)).replace("{RECT}", rect).replace("{FUEL1}", str(999 - D)).replace("{FUEL}", str(1000 - D))
++        asm = asm[:m.end() - 1] + puente + asm[m.end() - 1:]
++        asm = cambia(asm, "  checkCert_of_kernel kCertData kctxData 32 (by omega)\n", f"  checkCert_of_kernel kCertData kctxData {D} (by omega)\n")
++    except ValueError as e:
++        print(f"PARADA: {e}. No he cambiado nada."); return 1
++    for f, t in ((f_tree, tree), (f_asm, asm)):
++        copia = f.with_suffix(".lean.antes")
++        if not copia.exists(): copia.write_text(f.read_text())
++        f.write_text(t)
++    print(f"hecho: corte a profundidad {D}, combustible de las hojas {1000 - D}; copias .antes guardadas")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(principal(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]))
+diff -ruN -x .git -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/scripts/upper/exact.py lean_rigido/scripts/upper/exact.py
 --- terceros/keller/scripts/upper/exact.py	2026-12-14 22:59:41.359628252 +0000
-+++ lean_rigido/scripts/upper/exact.py	2026-12-16 01:53:24.701108265 +0000
++++ lean_rigido/scripts/upper/exact.py	2026-12-18 10:43:46.344671918 +0000
 @@ -43,11 +43,12 @@
      return fingerprint(actual), header, manifest
  
  
 -T = [Q("-631/58"), Q(-1), Q("7/16"), Q("37/56")]
 -H = [Q(0), Q(0), Q("130783/250000"), Q("446199/1000000")]
-+# Rigid (13a) version: quadrilateral of round 7 of the shape loop (Roberto Blanco Gómez, SyntheticMind).
-+T = [Q("-27625/1993"), Q("-1"), Q("141/350"), Q("966/1825")]
-+H = [Q("0"), Q("0"), Q("248277/500000"), Q("496333/1000000")]
++# Rigid (13a) version: quadrilateral of round 11 of the fixed-area loop (Roberto Blanco Gómez, SyntheticMind).
++T = [Q("-28076/1851"), Q("-1"), Q("856/1997"), Q("337/635")]
++H = [Q("0"), Q("0"), Q("98801/200000"), Q("493577/1000000")]
  RAYS = [
 -    [Q("5541045/8027539"), Q("24427652/40137695"), Q(1), Q(0)],
 -    [Q("47299645/118570699"), Q("502233812/592853495"), Q(0), Q(1)],
-+    [Q("39360167746603/54045590509728"), Q("31815113424725/54045590509728"), Q("1"), Q("0")],
-+    [Q("919564427711053/1618464275072928"), Q("1206379689377075/1618464275072928"), Q("0"), Q("1")],
++    [Q("2577160495952721/3705008616503375"), Q("2344901637629704/3705008616503375"), Q("1"), Q("0")],
++    [Q("114658586332956/202799158073275"), Q("152897850056669/202799158073275"), Q("0"), Q("1")],
  ]
  ZERO = (Q(0), Q(0))
  
-diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/scripts/upper/export.py lean_rigido/scripts/upper/export.py
+diff -ruN -x .git -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/scripts/upper/export.py lean_rigido/scripts/upper/export.py
 --- terceros/keller/scripts/upper/export.py	2026-12-14 22:59:41.360408513 +0000
-+++ lean_rigido/scripts/upper/export.py	2026-12-15 18:37:45.226789421 +0000
++++ lean_rigido/scripts/upper/export.py	2026-12-19 20:13:25.756506104 +0000
 @@ -17,7 +17,7 @@
  
  NS = "MoserWorm.UpperBound.Certificate"
@@ -1008,7 +1239,40 @@ diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ tercero
  
  
  def kq(q):
-@@ -177,7 +177,9 @@
+@@ -66,6 +66,22 @@
+     )
+ 
+ 
++def leaf_depths(tree):
++    """Profundidad de cada hoja: nodos `pl` y `split` que tiene por encima."""
++    out, stack = [], [(tree, 0, 0)]
++    while stack:
++        node, np_, ns = stack.pop()
++        if node[0] == "l":
++            out.append(np_ + ns)
++        elif node[0] == "p":
++            stack.append((node[2], np_ + 1, ns)); stack.append((node[3], np_ + 1, ns))
++        elif node[0] == "s":
++            stack.extend((child, np_, ns + 1) for _, child in node[1])
++        else:
++            raise ValueError("unknown tree node")
++    return out
++
++
+ def export(certificates, output):
+     # Publish incomplete before validation or overwriting any generated source.
+     atomic_json(output / "manifest.json", {"schema": 1, "complete": False, "modules": []})
+@@ -92,6 +108,9 @@
+             raise ValueError("unknown tree node")
+ 
+     collect_paths(tree, [], [0, metadata["kR"], 0, metadata["kL"]])
++    # Profundidad del corte de la frontera: la del árbol (como mínimo 32, el valor fijo del generador original).
++    # Con un corte menor que la profundidad, la frontera de Lean son subárboles y no las hojas de los trozos.
++    cut = max(32, max(leaf_depths(tree)))
+     leaves = []
+     for name in manifest["files"]:
+         with gzip.open(certificates / name, "rt") as f:
+@@ -177,7 +196,9 @@
          "Orientations",
          [GEN + ".Data"],
          "theorem orthoOK : (specsL.map decodePSpec).all\n"
@@ -1019,21 +1283,72 @@ diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ tercero
      )
      emit(
          "Header",
-@@ -311,6 +313,11 @@
-         + f"  exact accepted{shard_count - 1}"
+@@ -266,10 +287,16 @@
+         "Tree",
+         [GEN + f".Shard{i}" for i in range(shard_count)],
+         f"noncomputable def ktreeData : KTree := {skeleton(tree)}\n\n"
+-        f"theorem topOK : kCutTop kctxData.eRows.length 32 ktreeData []\n"
++        f"theorem topOK : kCutTop kctxData.eRows.length {cut} ktreeData []\n"
+         f"    (0, {geom.kR}, 0, {geom.kL}) = true := by decide +kernel\n\n"
+-        f"theorem frontierEq : kCutFrontier 32 ktreeData [] (0, {geom.kR}, 0, {geom.kL}) =\n"
+-        f"    {obs_sum} := by rfl\n",
++        f"theorem frontierEq : kCutFrontier {cut} ktreeData [] (0, {geom.kR}, 0, {geom.kL}) =\n"
++        f"    {obs_sum} := by rfl\n"
++        + ("" if cut == 32 else
++           "\n/-- Whether a kernel tree is a leaf. -/\n"
++           "def kIsLeaf : KTree → Bool\n  | .leaf _ => true\n  | _ => false\n\n"
++           "/-- The cut depth is at least the depth of the tree: every frontier obligation is a leaf. -/\n"
++           f"theorem frontierLeaves : (kCutFrontier {cut} ktreeData [] (0, {geom.kR}, 0, {geom.kL})).all\n"
++           "    (fun ob => kIsLeaf ob.1) = true := by decide +kernel\n"),
+     )
+     body = [
+         "noncomputable def kCertData : KCert := ⟨"
+@@ -300,7 +327,16 @@
+         f"    (by decide +kernel) rowsAll{len(row_cuts)-1}"
      )
      body.append(
+-        "private theorem all_obligations : ∀ ob ∈ kCutFrontier 32 ktreeData []\n"
++        ("" if cut == 32 else
++         "/-- On a leaf, `checkTree` does not depend on the (positive) fuel. -/\n"
++         "private theorem checkTree_leaf_fuel (ctx : Ctx) (f g : ℕ) (t : KTree) (h : kIsLeaf t = true)\n"
++         "    (as : List (ℕ × Fin 2)) (r : ℕ × ℕ × ℕ × ℕ) :\n"
++         "    checkTree ctx (f + 1) (decodeTree t) as r = checkTree ctx (g + 1) (decodeTree t) as r := by\n"
++         "  cases t with\n"
++         "  | leaf mu => rw [decodeTree]; simp only [checkTree]\n"
++         "  | pl m c0 c1 => simp [kIsLeaf] at h\n"
++         "  | split cells => simp [kIsLeaf] at h\n\n")
++        + f"private theorem all_obligations{'' if cut == 32 else '968'} : ∀ ob ∈ kCutFrontier {cut} ktreeData []\n"
+         f"    (0, {geom.kR}, 0, {geom.kL}), checkTree (decodeCtx kctxData) 968\n"
+         "      (decodeTree ob.1) ob.2.1 ob.2.2 = true := by\n"
+         "  rw [frontierEq]\n"
+@@ -309,10 +345,23 @@
+             for i in range(shard_count - 1)
+         )
+         + f"  exact accepted{shard_count - 1}"
++        + ("" if cut == 32 else
++           f"\n\nprivate theorem all_obligations : ∀ ob ∈ kCutFrontier {cut} ktreeData []\n"
++           f"    (0, {geom.kR}, 0, {geom.kL}), checkTree (decodeCtx kctxData) {1000 - cut}\n"
++           "      (decodeTree ob.1) ob.2.1 ob.2.2 = true := by\n"
++           "  intro ob hob\n"
++           "  have hl : kIsLeaf ob.1 = true := (List.all_eq_true.mp frontierLeaves) ob hob\n"
++           f"  exact (checkTree_leaf_fuel (decodeCtx kctxData) {999 - cut} 967 ob.1 hl ob.2.1 ob.2.2).trans\n"
++           "    (all_obligations968 ob hob)")
++    )
++    body.append(
 +        "theorem rotOK : theCert.specs.all (fun p => isDetOne (specMap p)) = true := by\n"
 +        "  rw [← Array.all_toList, specs_toList]\n"
 +        "  exact rotOK_list"
-+    )
-+    body.append(
+     )
+     body.append(
          "theorem certOK : checkCert theCert = true :=\n"
-         "  checkCert_of_kernel kCertData kctxData 32 (by omega)\n"
+-        "  checkCert_of_kernel kCertData kctxData 32 (by omega)\n"
++        f"  checkCert_of_kernel kCertData kctxData {cut} (by omega)\n"
          "    (by decide +kernel) orthoOK buildOK (by rfl) (by rfl)\n"
-diff -ruN -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/scripts/upper/verifica_rigido.py lean_rigido/scripts/upper/verifica_rigido.py
+         "    labelsOK_checked rows_identity rows_present (by rfl) topOK all_obligations"
+     )
+diff -ruN -x .git -x .lake -x Generated -x certificates -x Prueba -x __pycache__ terceros/keller/scripts/upper/verifica_rigido.py lean_rigido/scripts/upper/verifica_rigido.py
 --- terceros/keller/scripts/upper/verifica_rigido.py	1970-01-01 00:00:00.000000000 +0000
-+++ lean_rigido/scripts/upper/verifica_rigido.py	2026-12-15 18:41:34.639993381 +0000
++++ lean_rigido/scripts/upper/verifica_rigido.py	2026-12-18 10:43:46.344729469 +0000
 @@ -0,0 +1,113 @@
 +#!/usr/bin/env python3
 +"""Cota alta del 13a (versión rígida): comprueba con el núcleo de Lean (decide +kernel) el certificado exportado y

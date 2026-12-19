@@ -1,5 +1,5 @@
 import MoserWorm.UpperBound.Main
-open MoserWorm UpperBound
+open MoserWorm UpperBound UpperBound.Certificate
 #check @MoserWorm.upper_bound
 #check @MoserWorm.optimalArea_upper_bound
 #print axioms MoserWorm.upper_bound
